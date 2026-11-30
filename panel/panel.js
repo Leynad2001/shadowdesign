@@ -1080,7 +1080,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
   }
 
   async function guardarEnDisco() {
-    if (!puedeGuardarDisco || guardandoDisco) return;
+    if (!datos || !puedeGuardarDisco || guardandoDisco) return;
     guardandoDisco = true;
     pintarGuardado();
     datos.actualizado = hoy();
