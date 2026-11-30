@@ -2,7 +2,7 @@
 
 import { GITHUB } from './config.js';
 import { crearAlmacenLocal, AlmacenGitHub } from './almacen.js';
-import { probarAcceso } from './github.js';
+import { probarAcceso, leerArchivo } from './github.js';
 import { cifrarToken, descifrarToken } from './crypto.js';
 
 'use strict';
@@ -279,6 +279,13 @@ var CLAVE_GITHUB = 'sd_panel_github';
           token = $('#gh-token').value.trim();
           if (!token) throw new Error('Escribe el token de GitHub.');
           await probarAcceso({ owner: GITHUB.owner, repo: GITHUB.repo, token: token });
+          try {
+            await leerArchivo({ owner: GITHUB.owner, repo: GITHUB.repo, token: token, ruta: GITHUB.ruta });
+          } catch (e) {
+            if (e.codigo === 'token') {
+              throw new Error('Ese token no puede leer shadow-datos. Créalo con Contents: Read and write y Metadata: Read-only sobre ese repositorio.');
+            }
+          }
           var sobre = await cifrarToken(token, frase);
           localStorage.setItem(CLAVE_GITHUB, JSON.stringify({
             owner: GITHUB.owner, repo: GITHUB.repo, tokenSobre: sobre
@@ -306,7 +313,9 @@ var CLAVE_GITHUB = 'sd_panel_github';
 
   function errorToken(e) {
     if (MODO === 'github') {
-      volverAccesoGitHub('El token no sirve o no tiene permiso. Bórralo y entra con uno nuevo.');
+      localStorage.removeItem(CLAVE_GITHUB);
+      almacen = null;
+      volverAccesoGitHub('El token no puede leer el repositorio privado. Bórralo aquí abajo y entra con uno que tenga Contents: Read and write sobre shadow-datos.');
     } else {
       avisar('No se pudo guardar: ' + (e.message || 'token inválido'));
     }
