@@ -18,6 +18,7 @@ let almacen = null;
 let sha = null;
 let ultimaSync = null;
 let fraseUsada = '';
+let actualizando = false;
 
 var CLAVE_SESION = 'sd_panel_auth';
 var CLAVE_HASH = 'sd_panel_hash';
@@ -1174,8 +1175,38 @@ var CLAVE_GITHUB = 'sd_panel_github';
     setTimeout(function () { location.reload(); }, 600);
   }
 
+  async function actualizarDesdeRemoto() {
+    var btn = $('#btn-actualizar');
+    if (!almacen || actualizando) return;
+    var pendiente = localStorage.getItem(CLAVE_PENDIENTE) === '1';
+    if (pendiente && !window.confirm('Tienes cambios sin guardar. ¿Descartarlos y traer la última versión?')) return;
+    actualizando = true;
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Actualizando…';
+    try {
+      if (MODO === 'github') {
+        localStorage.removeItem(CLAVE_PENDIENTE);
+      } else {
+        localStorage.removeItem(CLAVE_DATOS);
+        localStorage.removeItem(CLAVE_PENDIENTE);
+      }
+      await cargarDatos(true);
+      ultimaSync = new Date();
+      actualizarUltimaSync();
+      avisar(MODO === 'github' ? 'Datos actualizados desde GitHub.' : 'Datos actualizados desde datos.json.');
+    } catch (e) {
+      avisar('No se pudo actualizar: ' + (e.message || e));
+    } finally {
+      actualizando = false;
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  }
+
   function conectarPanel() {
     $('#btn-guardar-disco').addEventListener('click', guardarEnDisco);
+    $('#btn-actualizar').addEventListener('click', actualizarDesdeRemoto);
     $('#btn-exportar').addEventListener('click', exportar);
     $('#btn-descartar').addEventListener('click', descartarLocal);
     $('#btn-clave').addEventListener('click', abrirCambioClave);
