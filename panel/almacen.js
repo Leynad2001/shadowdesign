@@ -38,13 +38,30 @@ export class AlmacenLocal {
   }
 
   async guardar(datos) {
-    globalThis.localStorage.setItem(CLAVE_DATOS, JSON.stringify(datos));
+    const texto = JSON.stringify(datos);
+    try {
+      const actual = await globalThis.fetch(this.url, { cache: 'no-store' });
+      if (actual.ok) {
+        try {
+          if (JSON.stringify(await actual.json()) === texto) {
+            globalThis.localStorage.setItem(CLAVE_DATOS, texto);
+            globalThis.localStorage.removeItem(CLAVE_PENDIENTE);
+            return { ok: true, sinCambios: true };
+          }
+        } catch {
+          // Archivo ilegible o distinto: se guarda igual.
+        }
+      }
+    } catch {
+      // Sin servidor: se intenta el POST y se informa el error.
+    }
+    globalThis.localStorage.setItem(CLAVE_DATOS, texto);
     globalThis.localStorage.setItem(CLAVE_PENDIENTE, '1');
     try {
       const res = await globalThis.fetch(this.api, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos),
+        body: texto,
       });
       if (!res.ok) {
         return { ok: false, error: `El servidor respondió ${res.status}` };
@@ -64,6 +81,17 @@ export class AlmacenLocal {
 
 export function crearAlmacenLocal(opciones) {
   return new AlmacenLocal(opciones);
+}
+
+// SHA-1 del blob de git: así se compara el contenido sin guardar nada.
+async function shaBlobGit(texto) {
+  const bytes = new TextEncoder().encode(texto);
+  const cabecera = new TextEncoder().encode(`blob ${bytes.length}\0`);
+  const total = new Uint8Array(cabecera.length + bytes.length);
+  total.set(cabecera);
+  total.set(bytes, cabecera.length);
+  const digest = await globalThis.crypto.subtle.digest('SHA-1', total);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export class AlmacenGitHub {
@@ -95,6 +123,7 @@ export class AlmacenGitHub {
   }
 
   async guardar(datos, { forzar = false } = {}) {
+    const texto = JSON.stringify(datos);
     const remoto = await leerArchivo({
       owner: this.owner,
       repo: this.repo,
@@ -102,12 +131,16 @@ export class AlmacenGitHub {
       ruta: this.ruta,
       api: this.api,
     });
+    if (remoto.sha && !forzar && remoto.sha === await shaBlobGit(texto)) {
+      this.sha = remoto.sha;
+      return { ok: true, sinCambios: true, sha: remoto.sha };
+    }
     if (remoto.sha && remoto.sha !== this.sha && !forzar) {
       const error = new Error('El archivo cambió en GitHub');
       error.codigo = 'conflicto';
       throw error;
     }
-    const sobre = await crearSobre(JSON.stringify(datos), this.frase);
+    const sobre = await crearSobre(texto, this.frase);
     const res = await escribirArchivo({
       owner: this.owner,
       repo: this.repo,

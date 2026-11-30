@@ -1086,6 +1086,14 @@ var CLAVE_GITHUB = 'sd_panel_github';
     datos.actualizado = hoy();
     try {
       var r = await almacen.guardar(datos);
+      if (r && r.sinCambios) {
+        localStorage.removeItem(CLAVE_PENDIENTE);
+        $('#aviso-local').hidden = true;
+        guardandoDisco = false;
+        pintarGuardado();
+        avisar('Sin cambios que guardar.');
+        return;
+      }
       if (!r || r.ok === false) throw new Error((r && r.error) || 'No se pudo guardar');
       localStorage.removeItem(CLAVE_PENDIENTE);
       $('#aviso-local').hidden = true;
