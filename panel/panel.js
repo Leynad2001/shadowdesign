@@ -155,6 +155,22 @@ var CLAVE_GITHUB = 'sd_panel_github';
   function cobradoCliente(c) {
     return proyectos(c).reduce(function (s, p) { return s + (Number(p.pagado) || 0); }, 0);
   }
+  // Un contrato mensual se cobra mes a mes: solo vence lo ya transcurrido.
+  // Los meses futuros del contrato no son deuda.
+  function mesesVencidos(p) {
+    var total = Math.max(1, Number(p.contratoMeses) || 1);
+    if (p.modalidad !== 'mensual') return total;
+    if (!p.inicio) return 0;
+    var d = new Date(p.inicio + 'T00:00:00');
+    if (isNaN(d.getTime())) return 0;
+    return Math.min(total, mesesDesde(p.inicio));
+  }
+  function debeProyecto(p) {
+    return Math.max(0, (Number(p.precio) || 0) * mesesVencidos(p) - (Number(p.pagado) || 0));
+  }
+  function debeCliente(c) {
+    return proyectos(c).reduce(function (s, p) { return s + debeProyecto(p); }, 0);
+  }
   function claseEstado(e) { return CLASE[e] || 'e-consulta'; }
   // ACTIVO solo mientras tenga un proyecto sin cerrar; si todo está entregado
   // o archivado, el cliente pasa a CONCLUIDO.
@@ -416,7 +432,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
       if (estadoCliente(c) === 'ACTIVO') activos++;
       cobrado += cobradoCliente(c);
       contratado += totalContrato(c);
-      porCobrar += Math.max(0, totalContrato(c) - cobradoCliente(c));
+      porCobrar += debeCliente(c);
       proyectos(c).forEach(function (p) {
         if (['APROBADO PARA PRODUCCIÓN', 'EN PRODUCCIÓN', 'CONTROL DE CALIDAD',
           'PENDIENTE DE APROBACIÓN HUMANA'].indexOf(p.estado) !== -1) prod++;
@@ -455,7 +471,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
   function pintarCliente(c) {
     var abierto = abiertos.has(c.id);
     var ps = proyectos(c);
-    var total = totalContrato(c), pagado = cobradoCliente(c), debe = total - pagado;
+    var total = totalContrato(c), pagado = cobradoCliente(c), debe = debeCliente(c);
     var abiertosCli = ps.filter(function (p) { return p.estado !== 'ENTREGADO' && p.estado !== 'ARCHIVADO'; });
     var actual = abiertosCli.filter(function (p) { return p.id === c.proyectoActual; })[0] || abiertosCli[0];
     var opciones = '<option value="">— Ninguno —</option>' + ps.map(function (p) {
@@ -494,7 +510,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
     var meses = Number(p.contratoMeses) || 1;
     var totalP = (Number(p.precio) || 0) * meses;
     var pagadoP = Number(p.pagado) || 0;
-    var debeP = totalP - pagadoP;
+    var debeP = debeProyecto(p);
     var saldoP = '<span class="saldo' + (debeP > 0 ? ' debe' : '') + '">Pagado <b>' + dinero(pagadoP) +
       '</b> · ' + (debeP > 0 ? 'Debe <b>' + dinero(debeP) + '</b>' : 'Al día') + '</span>';
     var tieneCatalogo = !!CATALOGO[p.paquete];
