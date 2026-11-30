@@ -329,9 +329,13 @@ var CLAVE_GITHUB = 'sd_panel_github';
       sha = r.sha;
       if (MODO === 'github' && r.datos) {
         var pendiente = localStorage.getItem(CLAVE_PENDIENTE) === '1';
-        if (pendiente && !forzarRemoto) {
-          if (!window.confirm('Hay cambios locales sin guardar. ¿Descartarlos y cargar la última versión de GitHub?')) {
-            try { datos = JSON.parse(localStorage.getItem(CLAVE_DATOS)); } catch (e) { datos = r.datos; }
+        var borrador = null;
+        try { borrador = JSON.parse(localStorage.getItem(CLAVE_DATOS)); } catch (e) { borrador = null; }
+        var nBorrador = borrador && Array.isArray(borrador.clientes) ? borrador.clientes.length : 0;
+        var nRemoto = Array.isArray(r.datos.clientes) ? r.datos.clientes.length : 0;
+        if (pendiente && !forzarRemoto && nBorrador > 0) {
+          if (!window.confirm('Hay cambios locales sin guardar (' + nBorrador + ' cliente(s)). ¿Descartarlos y cargar la última versión de GitHub?')) {
+            datos = borrador;
           } else {
             datos = r.datos;
             localStorage.setItem(CLAVE_DATOS, JSON.stringify(datos));
@@ -340,7 +344,10 @@ var CLAVE_GITHUB = 'sd_panel_github';
         } else {
           datos = r.datos;
           localStorage.setItem(CLAVE_DATOS, JSON.stringify(datos));
-          if (!pendiente) localStorage.removeItem(CLAVE_PENDIENTE);
+          if (nRemoto > 0) localStorage.removeItem(CLAVE_PENDIENTE);
+          if (pendiente && nBorrador === 0 && nRemoto > 0) {
+            avisar('Se cargó la copia de GitHub (' + nRemoto + ' cliente(s)); el borrador local estaba vacío.');
+          }
         }
       } else if (r.datos) {
         datos = r.datos;
@@ -1113,9 +1120,13 @@ var CLAVE_GITHUB = 'sd_panel_github';
     var el = $('#ultima-sync');
     if (!el) return;
     if (MODO === 'github') {
+      var cuenta = datos && Array.isArray(datos.clientes) ? datos.clientes.length : 0;
+      var proyectos = datos && Array.isArray(datos.clientes)
+        ? datos.clientes.reduce(function (a, c) { return a + ((c.proyectos || []).length); }, 0)
+        : 0;
       el.textContent = 'Última sincronización: ' + (ultimaSync
         ? ultimaSync.toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
-        : '—');
+        : '—') + ' · ' + cuenta + ' cliente(s) · ' + proyectos + ' proyecto(s)';
       return;
     }
     fetch('../AGENCIA/panel/sincronizacion.json', { cache: 'no-store' })
