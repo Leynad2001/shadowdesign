@@ -1102,6 +1102,9 @@ var CLAVE_GITHUB = 'sd_panel_github';
       if (e.codigo === 'conflicto') {
         if (window.confirm('Los datos cambiaron en GitHub. ¿Recargar la última versión?')) {
           await cargarDatos(true);
+          ultimaSync = new Date();
+          actualizarUltimaSync();
+          avisar('Datos recargados desde GitHub.');
         } else if (window.confirm('¿Sobrescribir los cambios de GitHub con los de este navegador?')) {
           try {
             var f = await almacen.guardar(datos, { forzar: true });
@@ -1113,6 +1116,8 @@ var CLAVE_GITHUB = 'sd_panel_github';
             actualizarUltimaSync();
             avisar('Guardado en GitHub (sobrescrito).');
           } catch (err) { avisar('No se pudo sobrescribir: ' + err.message); }
+        } else {
+          avisar('No se guardó. Tus cambios siguen solo en este navegador.');
         }
       } else if (e.codigo === 'token') {
         errorToken(e);
