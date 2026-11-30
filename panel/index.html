@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel — ShaDow_DeSign</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05050A">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css?v=20261128">
+</head>
+<body>
+
+<section class="acceso" id="acceso" aria-labelledby="acceso-titulo">
+  <div class="acceso-card">
+    <div class="acceso-logo" aria-hidden="true">S</div>
+    <h1 id="acceso-titulo">ShaDow_DeSign</h1>
+    <p class="sub">Panel privado de proyectos</p>
+    <form id="form-acceso" novalidate>
+      <label class="campo" for="pass">
+        <span>Contraseña</span>
+        <input type="password" id="pass" name="pass" autocomplete="current-password" required>
+      </label>
+      <p class="error-acceso" id="error-acceso" role="alert"></p>
+      <button class="btn btn--primary" id="btn-entrar" type="submit">Entrar</button>
+    </form>
+    <p class="nota-privacidad">Acceso privado del estudio. La clave protege de miradas casuales; no es un sistema de seguridad.</p>
+  </div>
+</section>
+
+<section class="acceso" id="acceso-github" aria-labelledby="gh-titulo" hidden>
+  <div class="acceso-card">
+    <div class="acceso-logo" aria-hidden="true">S</div>
+    <h1 id="gh-titulo">ShaDow_DeSign</h1>
+    <p class="sub">Panel privado · GitHub</p>
+    <form id="form-github" novalidate>
+      <label class="campo" for="gh-token">
+        <span>Token de GitHub</span>
+        <input type="password" id="gh-token" name="token" autocomplete="off" required>
+      </label>
+      <label class="campo" for="gh-frase">
+        <span>Frase de paso</span>
+        <input type="password" id="gh-frase" name="frase" autocomplete="current-password" required>
+      </label>
+      <p class="error-acceso" id="gh-error" role="alert"></p>
+      <button class="btn btn--primary" id="gh-entrar" type="submit">Entrar</button>
+      <button class="btn btn--ghost" id="gh-borrar-token" type="button" hidden>Borrar token guardado</button>
+    </form>
+    <p class="nota-privacidad">El token se guarda cifrado con tu frase en este dispositivo. Sin la frase no se puede abrir; si la olvidas, usa una copia exportada.</p>
+  </div>
+</section>
+
+<main class="panel" id="panel" hidden inert>
+  <header class="panel-head">
+    <a class="marca" href="../index.html">
+      <span class="marca-sello" aria-hidden="true">S</span>
+      <span class="marca-txt"><b>ShaDow_DeSign</b><small>Control de clientes</small></span>
+    </a>
+    <div class="acciones">
+      <span class="ultima-sync" id="ultima-sync">Última sincronización: —</span>
+      <button class="btn btn--primary" id="btn-guardar-disco" type="button" disabled>Guardar en disco</button>
+      <button class="btn" id="btn-exportar" type="button">Exportar copia</button>
+      <label class="btn btn--ghost" for="importar">Importar</label>
+      <input type="file" id="importar" accept="application/json,.json" hidden>
+      <button class="btn btn--ghost" id="btn-clave" type="button">Cambiar contraseña</button>
+      <button class="btn btn--ghost" id="btn-salir" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <section class="resumen" aria-label="Resumen">
+    <div class="kpi"><small>Clientes activos</small><strong id="kpi-clientes">0</strong></div>
+    <div class="kpi"><small>Proyectos en curso</small><strong id="kpi-produccion">0</strong></div>
+    <div class="kpi"><small>Cobrado</small><strong id="kpi-cobrado">USD 0</strong></div>
+    <div class="kpi"><small>Valor contratado</small><strong id="kpi-contratado">USD 0</strong></div>
+    <div class="kpi"><small>Por cobrar</small><strong id="kpi-porcobrar">USD 0</strong></div>
+  </section>
+
+  <div class="aviso-local" id="aviso-local" hidden>
+    <p>Hay cambios guardados solo en este navegador. Usa <b>Guardar en disco</b> para escribirlos en <code>datos.json</code>, o exporta el JSON.</p>
+    <button class="btn btn--mini btn--ghost" id="btn-descartar" type="button">Descartar cambios locales</button>
+  </div>
+
+  <div class="barra">
+    <label class="buscador campo" for="buscar"><span class="sr-only">Buscar</span>
+      <input type="search" id="buscar" placeholder="Buscar cliente o proyecto…">
+    </label>
+    <select id="filtro-estado" aria-label="Filtrar por estado"></select>
+    <button class="btn btn--primary" id="btn-nuevo-cliente" type="button">+ Nuevo cliente</button>
+  </div>
+
+  <div class="lista" id="lista"></div>
+
+  <footer class="pie">
+    <span>Datos: AGENCIA/panel/datos.json</span>
+    <span>Los cambios se guardan en este navegador; usa Guardar en disco para llevarlos al JSON.</span>
+  </footer>
+</main>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+  <form id="modal-form" method="dialog">
+    <h2 id="modal-titulo">Título</h2>
+    <div class="modal-campos" id="modal-campos"></div>
+    <div class="modal-acciones">
+      <button class="btn btn--ghost" id="modal-cancelar" type="button">Cancelar</button>
+      <button class="btn btn--primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="panel.js?v=20261128"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">ShaDow_DeSign</title>
+  <defs>
+    <linearGradient id="s-grad" x1="34" y1="16" x2="102" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAD7FF"/>
+      <stop offset=".32" stop-color="#B86BFF"/>
+      <stop offset=".66" stop-color="#9B34F2"/>
+      <stop offset="1" stop-color="#E42BB4"/>
+    </linearGradient>
+    <linearGradient id="orbit-grad" x1="12" y1="104" x2="118" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B2FE8" stop-opacity=".1"/>
+      <stop offset=".3" stop-color="#B14BFF" stop-opacity=".85"/>
+      <stop offset=".68" stop-color="#F02FB8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="s-glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.69  0 0 0 0 0.2  0 0 0 0 0.92  0 0 0 .5 0" result="tint"/>
+      <feMerge>
+        <feMergeNode in="tint"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="sheen" x1="30" y1="20" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="s-clip">
+      <path d="M101 28H47V62H99V96H45" fill="none" stroke="#fff" stroke-width="21" stroke-linejoin="miter" stroke-linecap="butt"/>
+    </clipPath>
+  </defs>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M15 84C5 54 22 24 52 12c25-10 50-4 66 12" stroke="url(#orbit-grad)" stroke-width="8" opacity=".85"/>
+    <path d="M15 84c-2 7-2.4 13-1.4 19" stroke="url(#orbit-grad)" stroke-width="4" opacity=".4"/>
+  </g>
+
+  <g transform="skewX(-8) translate(5 0)" filter="url(#s-glow)">
+    <path d="M101 28H47V62H99V96H45" fill="none" stroke="url(#s-grad)" stroke-width="21" stroke-linejoin="miter" stroke-linecap="butt"/>
+    <g clip-path="url(#s-clip)">
+      <path d="M20 17H110V31H20Z" fill="url(#sheen)" opacity=".55"/>
+      <path d="M20 51H110V64H20Z" fill="url(#sheen)" opacity=".4"/>
+      <path d="M20 85H110V99H20Z" fill="url(#sheen)" opacity=".22"/>
+      <path d="M18 18h94v2.6H18Z" fill="#FFFFFF" opacity=".62"/>
+      <path d="M18 52h94v2.2H18Z" fill="#FFFFFF" opacity=".45"/>
+      <path d="M18 86h94v2H18Z" fill="#FFFFFF" opacity=".3"/>
+      <path d="M-18 108 76 6h26L8 118Z" fill="#FFFFFF" opacity=".07"/>
+    </g>
+    <path d="M101 28H47" stroke="#2A0B4A" stroke-width="1.2" opacity=".35"/>
+    <path d="M99 96H45" stroke="#2A0B4A" stroke-width="1.2" opacity=".35"/>
+  </g>
+
+  <circle cx="117" cy="26" r="3" fill="#22D3EE" opacity=".9"/>
+</svg>
