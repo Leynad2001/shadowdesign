@@ -31,8 +31,18 @@ function errorToken() {
   return error;
 }
 
+async function pedir(url, opciones) {
+  try {
+    return await fetch(url, opciones);
+  } catch (e) {
+    const error = new Error('No se pudo conectar con api.github.com. Revisa la conexión o si el sitio está bloqueado en tu red.');
+    error.codigo = 'red';
+    throw error;
+  }
+}
+
 export async function leerArchivo({ owner, repo, token, ruta, api = API }) {
-  const res = await fetch(`${api}/repos/${owner}/${repo}/contents/${rutaUrl(ruta)}`, {
+  const res = await pedir(`${api}/repos/${owner}/${repo}/contents/${rutaUrl(ruta)}`, {
     headers: CABECERAS(token),
     cache: 'no-store',
   });
@@ -59,7 +69,7 @@ export async function escribirArchivo({ owner, repo, token, ruta, contenido, sha
   if (sha) {
     cuerpo.sha = sha;
   }
-  const res = await fetch(`${api}/repos/${owner}/${repo}/contents/${rutaUrl(ruta)}`, {
+  const res = await pedir(`${api}/repos/${owner}/${repo}/contents/${rutaUrl(ruta)}`, {
     method: 'PUT',
     headers: { ...CABECERAS(token), 'Content-Type': 'application/json' },
     body: JSON.stringify(cuerpo),
@@ -80,7 +90,7 @@ export async function escribirArchivo({ owner, repo, token, ruta, contenido, sha
 }
 
 export async function probarAcceso({ owner, repo, token, api = API }) {
-  const res = await fetch(`${api}/repos/${owner}/${repo}`, {
+  const res = await pedir(`${api}/repos/${owner}/${repo}`, {
     headers: CABECERAS(token),
     cache: 'no-store',
   });
