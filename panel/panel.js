@@ -1255,7 +1255,16 @@ var CLAVE_GITHUB = 'sd_panel_github';
     navigator.serviceWorker.register('./sw.js').catch(function () { /* sin PWA, el panel sigue */ });
   }
 
+  function textoAviso() {
+    var p = $('#aviso-texto');
+    if (!p) return;
+    p.innerHTML = MODO === 'github'
+      ? 'Tienes cambios guardados solo en este navegador. Pulsa <b>Guardar en GitHub</b> para subirlos cifrados; si no, se pierden al limpiar el navegador.'
+      : 'Hay cambios guardados solo en este navegador. Usa <b>Guardar en disco</b> para escribirlos en <code>datos.json</code>, o exporta el JSON.';
+  }
+
   function init() {
+    textoAviso();
     registrarServiceWorker();
     conectarModal(); conectarPanel(); conectarLista();
     if (MODO === 'github') {
