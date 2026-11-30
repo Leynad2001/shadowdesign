@@ -17,6 +17,7 @@ const MODO = (() => {
 let almacen = null;
 let sha = null;
 let ultimaSync = null;
+let fraseUsada = '';
 
 var CLAVE_SESION = 'sd_panel_auth';
 var CLAVE_HASH = 'sd_panel_hash';
@@ -268,7 +269,8 @@ var CLAVE_GITHUB = 'sd_panel_github';
       error.textContent = '';
       btn.disabled = true;
       try {
-        var frase = $('#gh-frase').value;
+        var frase = $('#gh-frase').value.trim();
+        fraseUsada = frase;
         if (!frase) throw new Error('Escribe la frase de paso.');
         var token;
         var guardado = leerTokenGuardado();
@@ -382,7 +384,11 @@ var CLAVE_GITHUB = 'sd_panel_github';
         var texto = aviso.querySelector('p');
         if (texto) {
           texto.textContent = 'No se pudieron cargar los datos: ' + e.message +
-            ' Revisa la frase de paso y vuelve a entrar.';
+            ' Revisa la frase de paso y vuelve a entrar.' +
+            (MODO === 'github'
+              ? ' La frase enviada tenía ' + fraseUsada.length + ' caracteres' +
+                (MODO === 'github' && fraseUsada.length !== fraseUsada.trim().length ? ' (con espacios alrededor)' : '') + '.'
+              : '');
         }
         aviso.hidden = false;
       }
