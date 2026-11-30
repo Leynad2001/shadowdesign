@@ -114,6 +114,15 @@ var CLAVE_GITHUB = 'sd_panel_github';
     } catch (e) { /* ruta inválida */ }
     return '';
   }
+  // Plan cifrado dentro de los datos (sirve también en el panel online) o, si no
+  // hay copia descifrada, el HTML suelto que solo existe en local.
+  function destinoPlan(p) {
+    var clave = String(p.planClave || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
+    if (clave && datos && datos.planes && Object.prototype.hasOwnProperty.call(datos.planes, clave)) {
+      return 'ver-plan.html?p=' + encodeURIComponent(clave);
+    }
+    return urlPlan(p.planUrl);
+  }
   function dinero(n) { return 'USD ' + (Number(n) || 0).toLocaleString('es-ES'); }
   function fecha(iso) {
     if (!iso) return '—';
@@ -352,6 +361,15 @@ var CLAVE_GITHUB = 'sd_panel_github';
       abiertos = new Set();
       pintarTodo();
       avisar('No se pudo cargar: ' + e.message);
+      var aviso = $('#aviso-local');
+      if (aviso) {
+        var texto = aviso.querySelector('p');
+        if (texto) {
+          texto.textContent = 'No se pudieron cargar los datos: ' + e.message +
+            ' Revisa la frase de paso y vuelve a entrar.';
+        }
+        aviso.hidden = false;
+      }
     }
   }
 
@@ -458,7 +476,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
       '</b> · ' + (debeP > 0 ? 'Debe <b>' + dinero(debeP) + '</b>' : 'Al día') + '</span>';
     var tieneCatalogo = !!CATALOGO[p.paquete];
     // Los planes de trabajo viven solo en el PC: no se publican en GitHub Pages.
-    var planUrl = MODO === 'github' ? '' : urlPlan(p.planUrl);
+    var planUrl = destinoPlan(p);
     var nodos = ESTADOS.map(function (n, i) {
       var k = (idx !== -1 && i < idx) ? 'is-done' : (idx !== -1 && i === idx ? 'is-actual' : '');
       return '<li class="' + k + '"><button type="button" data-accion="estado" data-cliente="' + esc(idC) +
