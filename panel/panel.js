@@ -1179,7 +1179,10 @@ var CLAVE_GITHUB = 'sd_panel_github';
     var btn = $('#btn-actualizar');
     if (!almacen || actualizando) return;
     var pendiente = localStorage.getItem(CLAVE_PENDIENTE) === '1';
-    if (pendiente && !window.confirm('Tienes cambios sin guardar. ¿Descartarlos y traer la última versión?')) return;
+    if (pendiente && !window.confirm('Tienes cambios sin guardar. ¿Descartarlos y traer la última versión?')) {
+      avisar('No se actualizó: sigues con tus cambios locales.');
+      return;
+    }
     actualizando = true;
     btn.disabled = true;
     var original = btn.textContent;
