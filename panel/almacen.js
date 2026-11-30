@@ -103,6 +103,7 @@ export class AlmacenGitHub {
     this.ruta = ruta;
     this.api = api;
     this.sha = null;
+    this.hashCargado = null;
   }
 
   async cargar() {
@@ -119,6 +120,7 @@ export class AlmacenGitHub {
     }
     const sobre = JSON.parse(contenido);
     const texto = await abrirSobre(sobre, this.frase);
+    this.hashCargado = await shaBlobGit(texto);
     return { datos: JSON.parse(texto), sha, origen: 'github' };
   }
 
@@ -131,8 +133,8 @@ export class AlmacenGitHub {
       ruta: this.ruta,
       api: this.api,
     });
-    if (remoto.sha && !forzar && remoto.sha === await shaBlobGit(texto)) {
-      this.sha = remoto.sha;
+    if (remoto.sha && !forzar && remoto.sha === this.sha && this.hashCargado
+        && (await shaBlobGit(texto)) === this.hashCargado) {
       return { ok: true, sinCambios: true, sha: remoto.sha };
     }
     if (remoto.sha && remoto.sha !== this.sha && !forzar) {
@@ -152,10 +154,12 @@ export class AlmacenGitHub {
       api: this.api,
     });
     this.sha = res.sha;
+    this.hashCargado = await shaBlobGit(texto);
     return { ok: true, sha: res.sha, commit: res.commit };
   }
 
   descartar() {
     this.sha = null;
+    this.hashCargado = null;
   }
 }
