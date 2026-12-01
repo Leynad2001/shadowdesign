@@ -3,7 +3,8 @@
    Usa los tokens de panel.css. Sin dependencias.
    ========================================================================== */
 
-html { scroll-behavior: smooth; }
+html {
+  color-scheme: dark; scroll-behavior: smooth; }
 
 .plan-page {
   background: var(--bg);
@@ -313,6 +314,67 @@ html { scroll-behavior: smooth; }
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
 }
+
+/* ---------- Tema claro — plan ---------- */
+html[data-tema="claro"]{
+  color-scheme: light;
+}
+html[data-tema="claro"] .plan-page{
+  background:var(--bg);
+  color:var(--text);
+}
+html[data-tema="claro"] .plan-top{
+  background:rgba(247,243,248,.9);
+  border-bottom-color:var(--line);
+}
+html[data-tema="claro"] .plan-back{color:var(--muted)}
+html[data-tema="claro"] .plan-back:hover{color:var(--text)}
+html[data-tema="claro"] .plan-brand{color:var(--muted)}
+html[data-tema="claro"] .plan-kicker{color:var(--cyan)}
+html[data-tema="claro"] .plan-aside-sub{color:var(--muted)}
+html[data-tema="claro"] .plan-toc{border-top-color:var(--line)}
+html[data-tema="claro"] .plan-toc-list a{color:var(--muted)}
+html[data-tema="claro"] .plan-toc-list a:hover,
+html[data-tema="claro"] .plan-toc-list a:focus-visible{
+  color:var(--text);
+  background:rgba(139,75,255,.08);
+  border-left-color:var(--violet-2);
+}
+html[data-tema="claro"] .plan-article{
+  background:linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(140deg, rgba(177,75,255,.4), rgba(196,35,142,.14) 55%, rgba(14,156,178,.12)) border-box;
+  box-shadow:var(--sombra);
+}
+html[data-tema="claro"] .plan-article h3{color:var(--text)}
+html[data-tema="claro"] .plan-article p{color:var(--muted)}
+html[data-tema="claro"] .plan-article li{color:var(--muted)}
+html[data-tema="claro"] .plan-article blockquote{color:var(--text)}
+html[data-tema="claro"] .plan-article code{color:var(--cyan);background:rgba(14,156,178,.10)}
+html[data-tema="claro"] .plan-article pre{
+  background:#F2EDF3;
+  border-color:rgba(153,132,180,.45);
+}
+html[data-tema="claro"] .plan-article pre code{color:var(--muted)}
+html[data-tema="claro"] .plan-article hr{background:var(--line)}
+html[data-tema="claro"] .plan-article a{color:var(--cyan)}
+html[data-tema="claro"] .plan-meta{
+  background:rgba(139,75,255,.07);
+  border-color:rgba(139,75,255,.22);
+}
+html[data-tema="claro"] .plan-meta p{color:var(--muted)}
+html[data-tema="claro"] .plan-meta strong{color:var(--text)}
+html[data-tema="claro"] .tabla{border-color:rgba(153,132,180,.45)}
+html[data-tema="claro"] .tabla th{
+  background:rgba(139,75,255,.12);
+  color:var(--text);
+  border-bottom-color:rgba(153,132,180,.45);
+}
+html[data-tema="claro"] .tabla td{
+  color:var(--text);
+  border-bottom-color:rgba(153,132,180,.30);
+}
+html[data-tema="claro"] .tabla tbody tr:hover{background:rgba(139,75,255,.06)}
+html[data-tema="claro"] .plan-foot{color:var(--muted)}
 
 @media print {
   .plan-top,
