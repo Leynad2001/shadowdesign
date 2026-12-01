@@ -1,7 +1,7 @@
 // Service worker del panel: guarda el armazón para abrirlo sin conexión.
 // Nunca toca la API de GitHub: los datos siempre vienen de la red.
 
-const CACHE = 'sd-panel-v15';
+const CACHE = 'sd-panel-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,8 @@ const ASSETS = [
   './github.js',
   './config.js',
   './manifest.webmanifest',
+  '../assets/js/tema.js',
+  '../assets/img/logo-mark.svg',
   '../assets/img/favicon.svg',
 ];
 
