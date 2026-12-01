@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" role="img" aria-labelledby="completo-title">
+  <title id="completo-title">Logotipo ShaDow_DeSign</title>
+  <defs>
+    <!-- S isométrica: violeta → magenta → cian -->
+    <linearGradient id="cs-grad-s" x1="22" y1="30" x2="106" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B2FE8"/>
+      <stop offset=".42" stop-color="#B14BFF"/>
+      <stop offset=".78" stop-color="#F02FB8"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <!-- Arco superior: magenta → violeta -->
+    <linearGradient id="cs-grad-arco-sup" x1="16" y1="16" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F02FB8"/>
+      <stop offset="1" stop-color="#8B2FE8"/>
+    </linearGradient>
+    <!-- Arco inferior: cian → violeta -->
+    <linearGradient id="cs-grad-arco-inf" x1="16" y1="16" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B2FE8"/>
+    </linearGradient>
+    <!-- Brillo neón -->
+    <linearGradient id="cs-sheen" x1="30" y1="30" x2="98" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cs-glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Símbolo (izquierda), escalado dentro de un cuadrado ~170 -->
+  <g transform="translate(40 15) scale(1.33)">
+    <!-- Arco superior -->
+    <path d="M20 30 Q64 12 108 30" fill="none" stroke="url(#cs-grad-arco-sup)" stroke-width="10" stroke-linecap="round" opacity=".92"/>
+    <!-- S isométrica -->
+    <g transform="skewX(-10) translate(4 2)" filter="url(#cs-glow)">
+      <path d="M101 28H47V62H99V96H45" fill="none" stroke="url(#cs-grad-s)" stroke-width="20" stroke-linejoin="miter" stroke-linecap="butt"/>
+      <path d="M101 28H47" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>
+      <path d="M99 96H45" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>
+      <path d="M56 36H98V42H54Z" fill="#FFFFFF" opacity=".35"/>
+      <path d="M56 72H98V78H54Z" fill="#FFFFFF" opacity=".25"/>
+    </g>
+    <!-- Arco inferior -->
+    <path d="M20 98 Q64 116 108 98" fill="none" stroke="url(#cs-grad-arco-inf)" stroke-width="10" stroke-linecap="round" opacity=".92"/>
+    <!-- Brillos -->
+    <path d="M22 28H106V34H22Z" fill="url(#cs-sheen)" opacity=".55"/>
+    <path d="M22 94H106V100H22Z" fill="url(#cs-sheen)" opacity=".4"/>
+    <!-- Contorno claro -->
+    <path d="M16 24H112V104H16Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".38"/>
+  </g>
+
+  <!-- Texto lockup: ShaDow (blanco) + _DESIGN (magenta #F02FB8) -->
+  <text x="250" y="138" font-family="Montserrat, ui-sans-serif, system-ui, sans-serif"
+        font-weight="900" font-style="italic" font-size="78" letter-spacing="-0.015em"
+        fill="#FFFFFF" text-anchor="start" dominant-baseline="alphabetic">
+    ShaDow
+    <tspan x="250" dy="0" fill="#F02FB8" font-weight="900" font-style="italic">_DESIGN</tspan>
+  </text>
+</svg>
