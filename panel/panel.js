@@ -594,7 +594,7 @@ var CLAVE_GITHUB = 'sd_panel_github';
         '<label class="campo campo-check"><input type="checkbox" data-accion="continuo" data-cliente="' + esc(idC) + '" data-proyecto="' + esc(p.id) + '"' +
           (continuo ? ' checked' : '') + '><span>Servicio continuo</span></label>' +
         '<div class="campo campo-readonly"><span>Total contrato</span><input type="text" value="' + dinero(totalP) + '" readonly></div>' +
-        '<div class="campo campo-readonly"><span>Debe</span><input type="text" value="' + dinero(Math.max(0, debeP)) + '" readonly></div>' +
+        '<div class="campo campo-readonly"><span>Debe vencido</span><input type="text" value="' + dinero(Math.max(0, debeP)) + '" readonly title="Solo los meses ya transcurridos: los meses futuros del contrato no son deuda"></div>' +
       '</div>' +
       '<div class="bloque-titulo">Entregables</div>' +
       (entregables ? '<ul class="entregables">' + entregables + '</ul>' : '<p class="vacio">Sin entregables todavía.</p>') +
