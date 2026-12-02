@@ -965,10 +965,10 @@ html[data-tema="claro"]{
   color-scheme: light;
 }
 html[data-tema="claro"]{
-  --bg:#F1ECF4;
-  --bg-2:#E7DFEE;
+  --bg:#FFFFFF;
+  --bg-2:#F7F5FA;
   --card:#FFFFFF;
-  --card-2:#F6F1F9;
+  --card-2:#F7F5FA;
   --text:#140F1D;
   --muted:#4A3D5C;
   --line:rgba(83,60,112,.24);
@@ -998,12 +998,9 @@ html[data-tema="claro"] body{
 }
 html[data-tema="claro"] body::before{
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(107,46,163,.12), transparent 45%),
-    radial-gradient(circle at 82% 6%, rgba(14,156,178,.06), transparent 40%),
-    radial-gradient(circle at 60% 95%, rgba(196,35,142,.08), transparent 45%),
-    linear-gradient(rgba(83,60,112,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(83,60,112,.08) 1px, transparent 1px);
-  opacity:.65;
+    linear-gradient(rgba(83,60,112,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83,60,112,.07) 1px, transparent 1px);
+  opacity:.6;
 }
 html[data-tema="claro"] :focus-visible{outline-color:var(--cyan)}
 html[data-tema="claro"] ::selection{background:rgba(196,35,142,.25);color:#140F1D}
@@ -1021,7 +1018,7 @@ html[data-tema="claro"] .btn-tema[aria-pressed="true"]{
 
 /* Acceso */
 html[data-tema="claro"] .acceso{
-  background:radial-gradient(circle at 50% 0%, rgba(107,46,163,.16), transparent 55%), var(--bg);
+  background:#FFFFFF;
 }
 html[data-tema="claro"] .acceso-card{
   background:linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box;
