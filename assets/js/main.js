@@ -170,6 +170,24 @@
     });
   });
 
+  /* ---------- 5b. Volver arriba ---------- */
+  const enlacesArriba = document.querySelectorAll('.footer-up, [data-volver-arriba]');
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  enlacesArriba.forEach(function (enlace) {
+    enlace.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      const suave = !sinMovimiento.matches && 'scrollBehavior' in document.documentElement.style;
+      window.scrollTo({ top: 0, left: 0, behavior: suave ? 'smooth' : 'auto' });
+      const primero = document.querySelector('a.skip-link, .site-header a.brand, .hero h1');
+      if (primero) {
+        primero.setAttribute('tabindex', '-1');
+        primero.focus({ preventScroll: true });
+      }
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
   /* ---------- 6. Enlace activo en la navegación ---------- */
   const navLinks = Array.from(document.querySelectorAll('.nav-desktop a[href^="#"]'));
   const sections = navLinks
