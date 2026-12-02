@@ -241,7 +241,6 @@ input,select,textarea{font:inherit;color:inherit}
 .brand{display:inline-flex;align-items:center;gap:11px;flex:none}
 .brand-mark{
   width:40px;height:40px;
-  filter:drop-shadow(0 0 14px rgba(139,47,232,.55));
   transition:transform .4s cubic-bezier(.2,.7,.3,1);
 }
 .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.04)}
@@ -1905,6 +1904,22 @@ html[data-tema="claro"] ::selection{background:rgba(240,47,184,.25);color:#1A142
 html[data-tema="claro"] :focus-visible{outline-color:#0E9CB2}
 
 /* Botón tema */
+.btn-tema{
+  display:inline-grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  flex:0 0 auto;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-tema:hover{background:rgba(139,75,255,.16);border-color:var(--violet-2)}
+.btn-tema:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.tema-ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 html[data-tema="claro"] .btn-tema{
   background:rgba(0,0,0,.07);
   border-color:rgba(153,132,180,.5);
@@ -1915,6 +1930,14 @@ html[data-tema="claro"] .btn-tema[aria-pressed="true"]{
   border-color:transparent;
 }
 html[data-tema="claro"] .btn-tema[aria-pressed="true"] svg{filter:none}
+html[data-tema="claro"] .stat-num{
+  background:linear-gradient(96deg,#1A1424,#6B2EA3 45%,#C4238E 105%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+html[data-tema="claro"] .site-header:not(.is-scrolled)::before{
+  display:none;
+}
 
 /* Skip link */
 html[data-tema="claro"] .skip-link{
@@ -1945,7 +1968,7 @@ html[data-tema="claro"] .btn--ghost:hover{
 
 /* Cabecera */
 html[data-tema="claro"] .site-header::before{
-  background:linear-gradient(180deg,rgba(10,8,16,.30),rgba(10,8,16,.14) 70%,transparent);
+  background:linear-gradient(180deg,rgba(247,243,248,.60),rgba(247,243,248,.28) 70%,transparent);
 }
 html[data-tema="claro"] .site-header.is-scrolled{
   background:rgba(247,243,248,.88);
@@ -2128,7 +2151,7 @@ html[data-tema="claro"] .tool{
 }
 html[data-tema="claro"] .tool-badge{
   background:rgba(0,0,0,.05);
-  border-color:rgba(var(--violet-2),.45);
+  border-color:rgba(139,75,255,.45);
   box-shadow:0 0 18px -6px var(--violet-2) inset;
 }
 html[data-tema="claro"] .quote>article{

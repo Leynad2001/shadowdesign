@@ -108,7 +108,7 @@ a { color: var(--violet-2); }
   margin: 0 auto 18px;
   display: block;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(139, 47, 232, 0.45);
+  object-fit: contain;
 }
 
 .acceso h1 { font-size: 1.5rem; margin-bottom: 6px; }
@@ -941,6 +941,23 @@ dialog.modal::backdrop {
 /* ============================================================
    Panel — Tema claro (overrides de tokens y ajustes puntuales)
    ============================================================ */
+/* Botón de tema */
+.btn-tema{
+  display:inline-grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  flex:0 0 auto;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  cursor:pointer;
+}
+.btn-tema:hover{background:rgba(139,75,255,.16);border-color:var(--violet-2)}
+.btn-tema:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.tema-ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
 html[data-tema="claro"]{
   color-scheme: light;
 }
@@ -956,13 +973,22 @@ html[data-tema="claro"]{
   --violet-2:#8B4BFF;
   --magenta:#C4238E;
   --cyan:#0E9CB2;
-  --ok:#2E9E8C;
+  --ok:#187A5E;
   --warn:#B86E00;
   --danger:#B83252;
   --sombra:0 24px 60px rgba(0,0,0,.10);
   --radio:18px;
   --grad:linear-gradient(120deg,#6B2EA3 0%,#8B4BFF 42%,#C4238E 100%);
 }
+html[data-tema="claro"] .pill{background:rgba(0,0,0,.05)}
+html[data-tema="claro"] .pill.e-consulta{color:#5B4F6E}
+html[data-tema="claro"] .pill.e-aprobado{color:#12705A}
+html[data-tema="claro"] .pill.e-archivado{color:#6B6279}
+html[data-tema="claro"] .pill.e-brief,
+html[data-tema="claro"] .pill.e-presupuesto{color:#8A5200}
+html[data-tema="claro"] .pill.e-calidad{color:#0B6F80}
+html[data-tema="claro"] .pill.e-aprobado-prod,
+html[data-tema="claro"] .pill.e-produccion{color:#5C1FA8}
 html[data-tema="claro"] body{
   color:var(--text);
   background:var(--bg);
@@ -1034,7 +1060,12 @@ html[data-tema="claro"] .btn:hover{
 }
 html[data-tema="claro"] .btn--primary{
   color:#fff;
+  background:var(--grad);
   box-shadow:0 10px 26px rgba(107,46,163,.3);
+}
+html[data-tema="claro"] .btn--primary:hover{
+  background:var(--grad);
+  filter:brightness(1.06);
 }
 html[data-tema="claro"] .btn--ghost{
   border-color:rgba(153,132,180,.45);
@@ -1049,7 +1080,7 @@ html[data-tema="claro"] .btn--ghost:hover{
 html[data-tema="claro"] .btn--plan{
   background:rgba(14,156,178,.10);
   border-color:rgba(14,156,178,.45);
-  color:#0E9CB2;
+  color:#0B6F80;
 }
 html[data-tema="claro"] .btn--plan:hover{
   background:rgba(14,156,178,.18);

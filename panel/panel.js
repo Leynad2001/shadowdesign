@@ -370,6 +370,8 @@ var CLAVE_GITHUB = 'sd_panel_github';
         }
       } else if (r.datos) {
         datos = r.datos;
+        // Copia descifrada para el visor de planes (ver-plan.html) en otra pestaña.
+        try { localStorage.setItem(CLAVE_DATOS, JSON.stringify(datos)); } catch (e) { /* cuota */ }
       } else {
         datos = { version: 1, actualizado: hoy(), clientes: [] };
         if (MODO === 'github' && localStorage.getItem(CLAVE_PENDIENTE) === '1') {

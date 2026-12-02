@@ -1,7 +1,7 @@
 // Service worker del panel: guarda el armazón para abrirlo sin conexión.
 // Nunca toca la API de GitHub: los datos siempre vienen de la red.
 
-const CACHE = 'sd-panel-v17';
+const CACHE = 'sd-panel-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -16,8 +16,8 @@ const ASSETS = [
   './config.js',
   './manifest.webmanifest',
   '../assets/js/tema.js',
-  '../assets/img/logo-mark.svg',
-  '../assets/img/favicon.svg',
+  '../assets/img/logo-simbolo.png',
+  '../assets/img/favicon.png',
 ];
 
 self.addEventListener('install', (evento) => {

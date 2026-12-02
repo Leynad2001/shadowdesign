@@ -69,21 +69,28 @@ function pintar(datos) {
   $('#plan-cuerpo').innerHTML = plan.cuerpo || '<p>El plan está vacío.</p>';
 }
 
+function tienePlan(datos) {
+  return !!(datos && datos.planes && Object.prototype.hasOwnProperty.call(datos.planes, clave));
+}
+
 async function iniciar() {
   var local = leerLocal();
-  if (local && local.planes && Object.prototype.hasOwnProperty.call(local.planes, clave)) {
+  if (tienePlan(local)) {
     pintar(local);
     return;
   }
-  // Sin copia descifrada en el navegador: en local se puede leer el JSON del
-  // proyecto. En el panel online esto da 404 y se muestra el aviso.
+  // El JSON del proyecto solo existe en el equipo de trabajo. En el sitio
+  // publicado pedirlo daría 404, así que allí no se intenta.
+  var esLocal = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
   var archivo = null;
-  try {
-    archivo = await leerArchivo();
-  } catch (e) {
-    archivo = null;
+  if (esLocal) {
+    try {
+      archivo = await leerArchivo();
+    } catch (e) {
+      archivo = null;
+    }
   }
-  if (archivo && archivo.planes && Object.prototype.hasOwnProperty.call(archivo.planes, clave)) {
+  if (tienePlan(archivo)) {
     pintar(archivo);
     return;
   }
