@@ -351,8 +351,8 @@ html[data-tema="claro"] .plan-article li{color:var(--muted)}
 html[data-tema="claro"] .plan-article blockquote{color:var(--text)}
 html[data-tema="claro"] .plan-article code{color:var(--cyan);background:rgba(14,156,178,.10)}
 html[data-tema="claro"] .plan-article pre{
-  background:#F2EDF3;
-  border-color:rgba(153,132,180,.45);
+  background:#FFFFFF;
+  border-color:rgba(83,60,112,.45);
 }
 html[data-tema="claro"] .plan-article pre code{color:var(--muted)}
 html[data-tema="claro"] .plan-article hr{background:var(--line)}
@@ -363,15 +363,15 @@ html[data-tema="claro"] .plan-meta{
 }
 html[data-tema="claro"] .plan-meta p{color:var(--muted)}
 html[data-tema="claro"] .plan-meta strong{color:var(--text)}
-html[data-tema="claro"] .tabla{border-color:rgba(153,132,180,.45)}
+html[data-tema="claro"] .tabla{border-color:rgba(83,60,112,.45)}
 html[data-tema="claro"] .tabla th{
   background:rgba(139,75,255,.12);
   color:var(--text);
-  border-bottom-color:rgba(153,132,180,.45);
+  border-bottom-color:rgba(83,60,112,.45);
 }
 html[data-tema="claro"] .tabla td{
   color:var(--text);
-  border-bottom-color:rgba(153,132,180,.30);
+  border-bottom-color:rgba(83,60,112,.30);
 }
 html[data-tema="claro"] .tabla tbody tr:hover{background:rgba(139,75,255,.06)}
 html[data-tema="claro"] .plan-foot{color:var(--muted)}

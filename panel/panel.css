@@ -280,13 +280,8 @@ textarea { min-height: 96px; resize: vertical; }
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--grad);
-  display: grid;
-  place-items: center;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  color: #fff;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .marca-txt { display: grid; line-height: 1.15; }
@@ -962,17 +957,17 @@ html[data-tema="claro"]{
   color-scheme: light;
 }
 html[data-tema="claro"]{
-  --bg:#F7F3F8;
-  --bg-2:#EFEAF3;
-  --card:#EDE7F0;
-  --card-2:#E3DCE6;
-  --text:#1A1424;
-  --muted:#5B4F6E;
-  --line:rgba(153,132,180,.42);
-  --violet:#6B2EA3;
+  --bg:#F1ECF4;
+  --bg-2:#E7DFEE;
+  --card:#FFFFFF;
+  --card-2:#F6F1F9;
+  --text:#140F1D;
+  --muted:#4A3D5C;
+  --line:rgba(83,60,112,.24);
+  --violet:#5A1D91;
   --violet-2:#8B4BFF;
-  --magenta:#C4238E;
-  --cyan:#0E9CB2;
+  --magenta:#B01B7F;
+  --cyan:#0A6E80;
   --ok:#187A5E;
   --warn:#B86E00;
   --danger:#B83252;
@@ -980,7 +975,7 @@ html[data-tema="claro"]{
   --radio:18px;
   --grad:linear-gradient(120deg,#6B2EA3 0%,#8B4BFF 42%,#C4238E 100%);
 }
-html[data-tema="claro"] .pill{background:rgba(0,0,0,.05)}
+html[data-tema="claro"] .pill{background:#FFFFFF}
 html[data-tema="claro"] .pill.e-consulta{color:#5B4F6E}
 html[data-tema="claro"] .pill.e-aprobado{color:#12705A}
 html[data-tema="claro"] .pill.e-archivado{color:#6B6279}
@@ -998,17 +993,17 @@ html[data-tema="claro"] body::before{
     radial-gradient(circle at 18% 12%, rgba(107,46,163,.12), transparent 45%),
     radial-gradient(circle at 82% 6%, rgba(14,156,178,.06), transparent 40%),
     radial-gradient(circle at 60% 95%, rgba(196,35,142,.08), transparent 45%),
-    linear-gradient(rgba(153,132,180,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(153,132,180,.08) 1px, transparent 1px);
+    linear-gradient(rgba(83,60,112,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83,60,112,.08) 1px, transparent 1px);
   opacity:.65;
 }
 html[data-tema="claro"] :focus-visible{outline-color:var(--cyan)}
-html[data-tema="claro"] ::selection{background:rgba(196,35,142,.25);color:#1A1424}
+html[data-tema="claro"] ::selection{background:rgba(196,35,142,.25);color:#140F1D}
 
 /* Botón tema */
 html[data-tema="claro"] .btn-tema{
   background:rgba(0,0,0,.07);
-  border-color:rgba(153,132,180,.5);
+  border-color:rgba(83,60,112,.5);
 }
 html[data-tema="claro"] .btn-tema[aria-pressed="true"]{
   background:var(--violet-2);
@@ -1034,8 +1029,8 @@ html[data-tema="claro"] input[type="date"],
 html[data-tema="claro"] input[type="search"],
 html[data-tema="claro"] select,
 html[data-tema="claro"] textarea{
-  background:#F2EDF3;
-  border-color:rgba(153,132,180,.45);
+  background:#FFFFFF;
+  border-color:rgba(83,60,112,.45);
   color:var(--text);
 }
 html[data-tema="claro"] input:hover,html[data-tema="claro"] select:hover,html[data-tema="claro"] textarea:hover{
@@ -1050,8 +1045,8 @@ html[data-tema="claro"] .error-acceso{color:var(--danger)}
 
 /* Botones */
 html[data-tema="claro"] .btn{
-  border-color:rgba(153,132,180,.5);
-  background:rgba(0,0,0,.05);
+  border-color:rgba(83,60,112,.5);
+  background:#FFFFFF;
   color:var(--text);
 }
 html[data-tema="claro"] .btn:hover{
@@ -1068,14 +1063,14 @@ html[data-tema="claro"] .btn--primary:hover{
   filter:brightness(1.06);
 }
 html[data-tema="claro"] .btn--ghost{
-  border-color:rgba(153,132,180,.45);
+  border-color:rgba(83,60,112,.45);
   color:var(--muted);
   background:transparent;
 }
 html[data-tema="claro"] .btn--ghost:hover{
   color:var(--text);
   border-color:var(--muted);
-  background:rgba(0,0,0,.05);
+  background:#FFFFFF;
 }
 html[data-tema="claro"] .btn--plan{
   background:rgba(14,156,178,.10);
@@ -1103,25 +1098,25 @@ html[data-tema="claro"] .aviso-local{
   border:1px solid rgba(184,110,0,.35);
   color:#7a5200;
 }
-html[data-tema="claro"] .aviso-local code{background:rgba(0,0,0,.06);color:#5a3d00}
+html[data-tema="claro"] .aviso-local code{background:#FFFFFF;color:#5a3d00}
 
 /* KPI / tarjetas */
-html[data-tema="claro"] .cliente-head{background:rgba(0,0,0,.03)}
+html[data-tema="claro"] .cliente-head{background:#FFFFFF}
 html[data-tema="claro"] .cliente-head:hover{background:rgba(139,75,255,.07)}
 html[data-tema="claro"] .saldo.debe b{color:var(--warn)}
 html[data-tema="claro"] .saldo b{color:var(--text)}
 
 /* Tablas y planes */
 html[data-tema="claro"] .tabla{
-  border-color:rgba(153,132,180,.45);
+  border-color:rgba(83,60,112,.45);
 }
 html[data-tema="claro"] .tabla th{
   background:rgba(139,75,255,.12);
   color:var(--text);
-  border-bottom-color:rgba(153,132,180,.45);
+  border-bottom-color:rgba(83,60,112,.45);
 }
 html[data-tema="claro"] .tabla td{
-  border-bottom-color:rgba(153,132,180,.30);
+  border-bottom-color:rgba(83,60,112,.30);
   color:var(--text);
 }
 html[data-tema="claro"] .tabla tbody tr:hover{background:rgba(139,75,255,.06)}
@@ -1134,15 +1129,15 @@ html[data-tema="claro"] .plan-meta strong{color:var(--text)}
 
 /* Entregables y meses */
 html[data-tema="claro"] .entregable{
-  background:rgba(0,0,0,.04);
+  background:#FFFFFF;
   color:var(--text);
 }
 html[data-tema="claro"] .entregable:hover{background:rgba(139,75,255,.08)}
 html[data-tema="claro"] .entregable.hecho span{color:var(--muted)}
 html[data-tema="claro"] .entregable.hecho .mini-pill{color:var(--ok)}
 html[data-tema="claro"] .mes-chip{
-  background:#F2EDF3;
-  border-color:rgba(153,132,180,.4);
+  background:#FFFFFF;
+  border-color:rgba(83,60,112,.4);
   color:var(--muted);
 }
 html[data-tema="claro"] .mes-chip:hover{border-color:var(--violet-2);color:var(--text)}
@@ -1151,7 +1146,7 @@ html[data-tema="claro"] .mes-chip.marcado{
   color:#fff;
 }
 html[data-tema="claro"] .mes-limpiar{
-  border-color:rgba(153,132,180,.4);
+  border-color:rgba(83,60,112,.4);
   color:var(--muted);
   background:transparent;
 }
@@ -1160,7 +1155,7 @@ html[data-tema="claro"] .mes-limpiar:hover:not(:disabled){
   color:var(--text);
   background:rgba(196,35,142,.10);
 }
-html[data-tema="claro"] .meses-grid{border-top-color:rgba(153,132,180,.25)}
+html[data-tema="claro"] .meses-grid{border-top-color:rgba(83,60,112,.25)}
 
 /* Notas y vacía */
 html[data-tema="claro"] .nota{
@@ -1170,7 +1165,7 @@ html[data-tema="claro"] .nota{
 }
 html[data-tema="claro"] .nota time{color:var(--muted)}
 html[data-tema="claro"] .vacio{
-  border-color:rgba(153,132,180,.35);
+  border-color:rgba(83,60,112,.35);
   color:var(--muted);
 }
 
@@ -1187,7 +1182,7 @@ html[data-tema="claro"] dialog.modal::backdrop{
   background:rgba(10,8,16,.45);
 }
 html[data-tema="claro"] .toast{
-  background:#F2EDF3;
+  background:#FFFFFF;
   border-color:rgba(139,75,255,.5);
   color:var(--text);
   box-shadow:0 14px 40px rgba(0,0,0,.12);
@@ -1195,12 +1190,12 @@ html[data-tema="claro"] .toast{
 
 /* Stepper */
 html[data-tema="claro"] .stepper .nodo{
-  background:#F2EDF3;
-  border-color:rgba(153,132,180,.5);
+  background:#FFFFFF;
+  border-color:rgba(83,60,112,.5);
   color:var(--text);
 }
 html[data-tema="claro"] .stepper li::before{
-  background:rgba(153,132,180,.3);
+  background:rgba(83,60,112,.3);
 }
 html[data-tema="claro"] .stepper li.is-done::before,
 html[data-tema="claro"] .stepper li.is-actual::before{background:var(--violet)}

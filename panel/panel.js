@@ -106,24 +106,15 @@ var CLAVE_GITHUB = 'sd_panel_github';
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  // Solo rutas http(s) o relativas; nunca javascript: ni esquemas raros.
-  function urlPlan(v) {
-    var u = String(v == null ? '' : v).trim();
-    if (!u || /^javascript:/i.test(u)) return '';
-    try {
-      var parsed = new URL(u, window.location.href);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return u;
-    } catch (e) { /* ruta inválida */ }
-    return '';
-  }
-  // Plan cifrado dentro de los datos (sirve también en el panel online) o, si no
-  // hay copia descifrada, el HTML suelto que solo existe en local.
+  // Siempre el visor: nunca se enlaza a panel/planes/, que no se publica.
   function destinoPlan(p) {
-    var clave = String(p.planClave || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
-    if (clave && datos && datos.planes && Object.prototype.hasOwnProperty.call(datos.planes, clave)) {
-      return 'ver-plan.html?p=' + encodeURIComponent(clave);
+    var clave = String(p.planClave || '').trim();
+    if (!clave) {
+      var m = /([^/\\]+)\.html?$/i.exec(String(p.planUrl || ''));
+      clave = m ? m[1] : '';
     }
-    return urlPlan(p.planUrl);
+    clave = clave.replace(/[^a-zA-Z0-9._-]/g, '');
+    return clave ? 'ver-plan.html?p=' + encodeURIComponent(clave) : '';
   }
   function dinero(n) { return 'USD ' + (Number(n) || 0).toLocaleString('es-ES'); }
   function fecha(iso) {
@@ -382,6 +373,29 @@ var CLAVE_GITHUB = 'sd_panel_github';
         }
       }
       if (!Array.isArray(datos.clientes)) datos.clientes = [];
+      // Si la copia remota no trae los planes, se toman del datos.json local para
+      // poder guardarlos en GitHub (el cifrado ocurre en este navegador).
+      if (MODO === 'github' && ES_LOCAL && (!datos.planes || !Object.keys(datos.planes).length)) {
+        try {
+          var ref = await fetch('../AGENCIA/panel/datos.json', { cache: 'no-store' });
+          if (ref.ok) {
+            var plano = await ref.json();
+            if (plano && plano.planes && Object.keys(plano.planes).length) {
+              datos.planes = plano.planes;
+              datos.clientes.forEach(function (c) {
+                (c.proyectos || []).forEach(function (p) {
+                  if (!p.planClave && p.planUrl) {
+                    var m = /([^/\\]+)\.html?$/i.exec(String(p.planUrl));
+                    if (m) p.planClave = m[1];
+                  }
+                });
+              });
+              localStorage.setItem(CLAVE_PENDIENTE, '1');
+              avisar('Planes tomados de datos.json. Pulsa Guardar en GitHub para subirlos.');
+            }
+          }
+        } catch (e) { /* sin archivo local: se sigue sin planes */ }
+      }
       abiertos = new Set(datos.clientes.map(function (c) { return c.id; }));
       pintarTodo();
       $('#aviso-local').hidden = !(localStorage.getItem(CLAVE_PENDIENTE) === '1' && localStorage.getItem(CLAVE_DATOS));
