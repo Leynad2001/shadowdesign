@@ -174,11 +174,31 @@
   const enlacesArriba = document.querySelectorAll('.footer-up, [data-volver-arriba]');
   const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // El desplazamiento suave nativo ({behavior:'smooth'}) no funciona en todos
+  // los navegadores/ajustes de Windows, así que se anima a mano.
+  function subirArriba() {
+    const desde = window.scrollY || document.documentElement.scrollTop || 0;
+    if (desde <= 0) return;
+    if (sinMovimiento.matches || !window.requestAnimationFrame) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const duracion = Math.min(600, 180 + desde * 0.1);
+    const inicio = performance.now();
+    function paso(ahora) {
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const suave = 1 - Math.pow(1 - t, 3);
+      window.scrollTo(0, Math.round(desde * (1 - suave)));
+      if (t < 1) window.requestAnimationFrame(paso);
+      else window.scrollTo(0, 0);
+    }
+    window.requestAnimationFrame(paso);
+  }
+
   enlacesArriba.forEach(function (enlace) {
     enlace.addEventListener('click', function (ev) {
       ev.preventDefault();
-      const suave = !sinMovimiento.matches && 'scrollBehavior' in document.documentElement.style;
-      window.scrollTo({ top: 0, left: 0, behavior: suave ? 'smooth' : 'auto' });
+      subirArriba();
       const primero = document.querySelector('a.skip-link, .site-header a.brand, .hero h1');
       if (primero) {
         primero.setAttribute('tabindex', '-1');
