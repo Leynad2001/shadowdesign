@@ -1872,10 +1872,10 @@ html[data-tema="claro"]{
   color-scheme: light;
 }
 html[data-tema="claro"]:root{
-  --bg:#F1ECF4;
-  --bg-soft:#E7DFEE;
+  --bg:#FFFFFF;
+  --bg-soft:#F7F5FA;
   --panel:#FFFFFF;
-  --panel-2:#F6F1F9;
+  --panel-2:#F7F5FA;
   --line:rgba(83,60,112,.24);
   --line-strong:rgba(83,60,112,.44);
   --violet:#5A1D91;
@@ -1895,10 +1895,7 @@ html[data-tema="claro"]:root{
 /* Base */
 html[data-tema="claro"] body{
   color:#140F1D;
-  background:
-    radial-gradient(1100px 620px at 82% -10%,rgba(90,29,145,.06),transparent 62%),
-    radial-gradient(820px 540px at 4% 6%,rgba(10,110,128,.035),transparent 60%),
-    #F2EEF5;
+  background:#FFFFFF;
 }
 html[data-tema="claro"] body::before{
   background-image:
@@ -2036,7 +2033,7 @@ html[data-tema="claro"] .mh-pills i:first-child{
   background:linear-gradient(102deg,#6B2EA3,#C4238E);
   border-color:transparent;
 }
-html[data-tema="claro"] .map{background:radial-gradient(120% 120% at 50% 40%,rgba(107,46,163,.10),rgba(247,243,248,.92) 70%)}
+html[data-tema="claro"] .map{background:#FFFFFF}
 html[data-tema="claro"] .map-scan{
   background:linear-gradient(180deg,transparent,rgba(14,156,178,.06) 55%,rgba(14,156,178,.16) 98%,transparent);
 }
@@ -2049,7 +2046,8 @@ html[data-tema="claro"] .fc-value{background:linear-gradient(96deg,#140F1D,#5A1D
 html[data-tema="claro"] .typing{background:#FFFFFF}
 html[data-tema="claro"] .seal{color:#140F1D;text-shadow:none}
 html[data-tema="claro"] .credibility{
-  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));
+  background:#FFFFFF;
+  border-block:1px solid var(--line);
 }
 html[data-tema="claro"] .cred-ico{
   border-color:rgba(14,156,178,.30);
@@ -2057,9 +2055,8 @@ html[data-tema="claro"] .cred-ico{
   color:var(--cyan);
 }
 html[data-tema="claro"] .section--tint{
-  background:
-    linear-gradient(180deg,rgba(107,46,163,.05),rgba(107,46,163,0) 42%),
-    linear-gradient(0deg,rgba(14,156,178,.03),rgba(14,156,178,0) 55%);
+  background:#F7F5FA;
+  border-block:1px solid var(--line);
 }
 
 /* Servicios */
@@ -2210,7 +2207,7 @@ html[data-tema="claro"] .contact-list a,html[data-tema="claro"] .contact-list li
 }
 html[data-tema="claro"] .contact-list a:hover{color:#140F1D;text-decoration-color:rgba(139,75,255,.5)}
 html[data-tema="claro"] .contact-note{
-  background:linear-gradient(150deg,rgba(107,46,163,.06),rgba(196,35,142,.03));
+  background:#F7F5FA;
   border-color:rgba(83,60,112,.30);
 }
 html[data-tema="claro"] .contact-note-script{color:#140F1D;text-shadow:none}
@@ -2325,11 +2322,12 @@ html[data-tema="claro"] .credibility{
   border-color:var(--line);
 }
 html[data-tema="claro"] .section--tint{
-  background:linear-gradient(180deg,rgba(107,46,163,.08),rgba(255,255,255,0) 55%),#FAF7FC;
+  background:#F7F5FA;
   border-block:1px solid var(--line);
 }
 html[data-tema="claro"] .site-footer{
-  background:linear-gradient(180deg,#F4EFF7,#EBE3F1);
+  background:#F7F5FA;
+  border-top:1px solid var(--line);
 }
 html[data-tema="claro"] .hero-tag{
   background:#FFFFFF;
