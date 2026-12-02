@@ -457,6 +457,14 @@ textarea { min-height: 96px; resize: vertical; }
   color: #cfc8e2;
 }
 
+html[data-tema="claro"] .cliente-nota {
+  background: rgba(90, 29, 145, 0.05);
+  border-left-color: var(--violet);
+  color: var(--muted);
+}
+html[data-tema="claro"] .cliente-nota b,
+html[data-tema="claro"] .cliente-nota strong { color: var(--text); }
+
 /* ----------------------------------------------------------------- PILL --- */
 
 .pill {
@@ -969,7 +977,7 @@ html[data-tema="claro"]{
   --magenta:#B01B7F;
   --cyan:#0A6E80;
   --ok:#187A5E;
-  --warn:#B86E00;
+  --warn:#8A5200;
   --danger:#B83252;
   --sombra:0 24px 60px rgba(0,0,0,.10);
   --radio:18px;
