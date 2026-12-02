@@ -1999,51 +1999,50 @@ html[data-tema="claro"] .hero-tag{
 html[data-tema="claro"] .pulse-dot{box-shadow:0 0 10px rgba(14,156,178,.35)}
 html[data-tema="claro"] .pulse-dot::after{border-color:rgba(14,156,178,.45)}
 html[data-tema="claro"] .grad-word{filter:none}
+/* Modo claro: el mockup del hero se queda oscuro para resaltar sobre el blanco */
 html[data-tema="claro"] .browser{
-  background:#FFFFFF;
-  border-color:rgba(83,60,112,.30);
+  background:#0B0913;
+  color:#EDE8F7;
+  border-color:rgba(20,15,29,.55);
   box-shadow:
-    0 50px 110px -35px rgba(0,0,0,.08),
-    0 0 0 1px #FFFFFF inset,
-    0 0 70px -30px rgba(107,46,163,.18);
+    0 44px 90px -38px rgba(20,15,29,.55),
+    0 0 0 1px rgba(255,255,255,.06) inset;
 }
 html[data-tema="claro"] .browser-top{
-  border-bottom-color:rgba(83,60,112,.20);
-  background:#FFFFFF;
+  border-bottom-color:rgba(255,255,255,.09);
+  background:#141020;
 }
-html[data-tema="claro"] .b-dots i{background:#C8BFD6}
-html[data-tema="claro"] .b-dots i:first-child{background:var(--magenta);opacity:.8}
-html[data-tema="claro"] .b-dots i:nth-child(2){background:var(--violet-2);opacity:.8}
-html[data-tema="claro"] .b-dots i:last-child{background:var(--cyan);opacity:.7}
+html[data-tema="claro"] .b-dots i{background:rgba(255,255,255,.22)}
 html[data-tema="claro"] .b-url{
-  color:var(--dim);
-  background:rgba(0,0,0,.08);
-  border-color:rgba(83,60,112,.18);
+  color:#B9B1CC;
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.12);
 }
-html[data-tema="claro"] .b-live{color:var(--cyan)}
-html[data-tema="claro"] .b-live i{background:#2E9E8C;box-shadow:none}
-html[data-tema="claro"] .mini-logo{filter:drop-shadow(0 0 6px rgba(107,46,163,.22))}
-html[data-tema="claro"] .mh-line{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.08))}
-html[data-tema="claro"] .mh-line--2{background:rgba(110,98,128,.30)}
+html[data-tema="claro"] .b-live{color:#5FD8EA}
+html[data-tema="claro"] .b-live i{background:#35E0B4;box-shadow:0 0 8px rgba(53,224,180,.6)}
+html[data-tema="claro"] .mini-logo{filter:drop-shadow(0 0 8px rgba(139,47,232,.55))}
+html[data-tema="claro"] .mh-line{background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.12))}
+html[data-tema="claro"] .mh-line--2{background:rgba(255,255,255,.20)}
 html[data-tema="claro"] .mh-pills i{
-  background:rgba(0,0,0,.07);
-  border-color:rgba(83,60,112,.22);
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.14);
 }
 html[data-tema="claro"] .mh-pills i:first-child{
-  background:linear-gradient(102deg,#6B2EA3,#C4238E);
+  background:linear-gradient(102deg,#8B2FE8,#F02FB8);
   border-color:transparent;
 }
-html[data-tema="claro"] .map{background:#FFFFFF}
+html[data-tema="claro"] .map{background:radial-gradient(120% 120% at 50% 40%,rgba(139,47,232,.22),rgba(4,4,9,.92) 70%)}
 html[data-tema="claro"] .map-scan{
-  background:linear-gradient(180deg,transparent,rgba(14,156,178,.06) 55%,rgba(14,156,178,.16) 98%,transparent);
+  background:linear-gradient(180deg,transparent,rgba(34,211,238,.08) 55%,rgba(34,211,238,.22) 98%,transparent);
 }
 html[data-tema="claro"] .float-card{
-  background:#FFFFFF;
-  border-color:rgba(83,60,112,.30);
-  box-shadow:0 26px 60px -22px rgba(0,0,0,.08),0 0 0 1px #FFFFFF inset;
+  background:#120E1E;
+  color:#EDE8F7;
+  border-color:rgba(255,255,255,.10);
+  box-shadow:0 26px 60px -24px rgba(20,15,29,.55),0 0 0 1px rgba(255,255,255,.05) inset;
 }
-html[data-tema="claro"] .fc-value{background:linear-gradient(96deg,#140F1D,#5A1D91)}
-html[data-tema="claro"] .typing{background:#FFFFFF}
+html[data-tema="claro"] .fc-value{background:linear-gradient(96deg,#FFFFFF,#C8B6FF 55%,#F02FB8)}
+html[data-tema="claro"] .typing{background:#120E1E;color:#EDE8F7}
 html[data-tema="claro"] .seal{color:#140F1D;text-shadow:none}
 html[data-tema="claro"] .credibility{
   background:#FFFFFF;
@@ -2305,8 +2304,6 @@ html[data-tema="claro"] .pkg,
 html[data-tema="claro"] .work-card,
 html[data-tema="claro"] .quote>article,
 html[data-tema="claro"] .how,
-html[data-tema="claro"] .browser,
-html[data-tema="claro"] .float-card,
 html[data-tema="claro"] .form-card,
 html[data-tema="claro"] .portrait-inner,
 html[data-tema="claro"] .contact-note,
