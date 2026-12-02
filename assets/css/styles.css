@@ -906,6 +906,9 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
   background:linear-gradient(180deg,rgba(5,5,10,0) 40%,rgba(5,5,10,.55));
   z-index:1;
 }
+.work-shot{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:0;
+}
 .art{position:absolute;inset:0;z-index:0;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
 .work-card:hover .art{transform:scale(1.05)}
 .thumb-mark{
@@ -955,6 +958,11 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
   width:62%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,rgba(34,211,238,.32),transparent 66%);
   filter:blur(10px);
+}
+.thumb--romay:has(.work-shot) .t-grid,
+.thumb--romay:has(.work-shot) .t-sheen,
+.thumb--romay:has(.work-shot) .t-flare{
+  display:none;
 }
 
 .thumb--nebula{background:radial-gradient(120% 130% at 18% 8%,#42281A,#22150D 58%,#0D0906)}
@@ -1975,7 +1983,7 @@ html[data-tema="claro"] .site-header.is-scrolled{
   border-bottom-color:var(--line);
   box-shadow:0 18px 50px -30px rgba(0,0,0,.12);
 }
-html[data-tema="claro"] .brand-mark{filter:drop-shadow(0 0 12px rgba(107,46,163,.25))}
+html[data-tema="claro"] .brand-mark{filter:none}
 html[data-tema="claro"] .menu-toggle{
   border-color:var(--line);
   background:#FFFFFF;
@@ -1994,7 +2002,7 @@ html[data-tema="claro"] .hero-tag{
 }
 html[data-tema="claro"] .pulse-dot{box-shadow:0 0 10px rgba(14,156,178,.35)}
 html[data-tema="claro"] .pulse-dot::after{border-color:rgba(14,156,178,.45)}
-html[data-tema="claro"] .grad-word{filter:drop-shadow(0 0 20px rgba(196,35,142,.14))}
+html[data-tema="claro"] .grad-word{filter:none}
 html[data-tema="claro"] .browser{
   background:#FFFFFF;
   border-color:rgba(83,60,112,.30);
@@ -2017,7 +2025,7 @@ html[data-tema="claro"] .b-url{
   border-color:rgba(83,60,112,.18);
 }
 html[data-tema="claro"] .b-live{color:var(--cyan)}
-html[data-tema="claro"] .b-live i{background:#2E9E8C;box-shadow:0 0 8px #2E9E8C}
+html[data-tema="claro"] .b-live i{background:#2E9E8C;box-shadow:none}
 html[data-tema="claro"] .mini-logo{filter:drop-shadow(0 0 6px rgba(107,46,163,.22))}
 html[data-tema="claro"] .mh-line{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.08))}
 html[data-tema="claro"] .mh-line--2{background:rgba(110,98,128,.30)}
@@ -2038,9 +2046,9 @@ html[data-tema="claro"] .float-card{
   border-color:rgba(83,60,112,.30);
   box-shadow:0 26px 60px -22px rgba(0,0,0,.08),0 0 0 1px #FFFFFF inset;
 }
-html[data-tema="claro"] .fc-value{background:linear-gradient(96deg,#140F1D,#C4238E)}
+html[data-tema="claro"] .fc-value{background:linear-gradient(96deg,#140F1D,#5A1D91)}
 html[data-tema="claro"] .typing{background:#FFFFFF}
-html[data-tema="claro"] .seal{color:#140F1D;text-shadow:0 0 20px rgba(196,35,142,.14)}
+html[data-tema="claro"] .seal{color:#140F1D;text-shadow:none}
 html[data-tema="claro"] .credibility{
   background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));
 }
@@ -2060,42 +2068,51 @@ html[data-tema="claro"] .svc{
   background:#FFFFFF;
 }
 html[data-tema="claro"] .svc::before{
-  background:linear-gradient(150deg,rgba(177,75,255,.45),rgba(196,35,142,.18) 45%,rgba(14,156,178,.18) 100%);
+  background:linear-gradient(150deg,rgba(107,46,163,.20),rgba(14,156,178,.12) 60%);
 }
 html[data-tema="claro"] .svc::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent);opacity:.5}
 html[data-tema="claro"] .svc:hover{
-  box-shadow:0 30px 70px -28px rgba(0,0,0,.08),0 0 50px -24px rgba(107,46,163,.28);
+  box-shadow:0 12px 24px -8px rgba(0,0,0,.06);
+}
+html[data-tema="claro"] .hex::before{
+  background:#FFFFFF;
+}
+html[data-tema="claro"] .hex{
+  color:var(--violet);
 }
 html[data-tema="claro"] .svc:hover .hex{
-  background:linear-gradient(160deg,rgba(177,75,255,.5),rgba(196,35,142,.22));
-  color:#140F1D;
+  background:linear-gradient(160deg,var(--violet),var(--cyan));
+  color:#fff;
 }
 html[data-tema="claro"] .svc-num{
   background:linear-gradient(120deg,rgba(0,0,0,.22),rgba(110,98,128,.18));
 }
 html[data-tema="claro"] .svc-list li::before{
-  box-shadow:0 0 8px rgba(177,75,255,.25);
+  box-shadow:none;
 }
 
 /* Proceso */
 html[data-tema="claro"] .step-num{
-  background:linear-gradient(120deg,#140F1D,#8B4BFF 60%,#C4238E 110%);
-  color:#fff;
-  filter:drop-shadow(0 0 16px rgba(107,46,163,.16));
+  background:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  -webkit-text-fill-color:currentColor;
+  color:var(--text);
+  filter:none;
 }
 html[data-tema="claro"] .step-rail{background:linear-gradient(90deg,rgba(110,98,128,.35),rgba(110,98,128,.06))}
 html[data-tema="claro"] .step-rail::after{
   background:var(--violet-2);
-  box-shadow:0 0 10px rgba(177,75,255,.25);
+  box-shadow:none;
 }
-html[data-tema="claro"] .step:last-child .step-rail::after{background:var(--cyan);box-shadow:0 0 10px rgba(14,156,178,.25)}
+html[data-tema="claro"] .step:last-child .step-rail::after{background:var(--cyan);box-shadow:none}
 
 /* Portafolio */
 html[data-tema="claro"] .work-card{
   background:#FFFFFF;
 }
 html[data-tema="claro"] .work-card:hover{
-  box-shadow:0 40px 90px -34px rgba(0,0,0,.08),0 0 60px -30px rgba(107,46,163,.22);
+  box-shadow:0 12px 24px -8px rgba(0,0,0,.06);
 }
 html[data-tema="claro"] .work-thumb::after{
   background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.30));
@@ -2107,7 +2124,7 @@ html[data-tema="claro"] .badge--live{
   border:1px solid rgba(46,158,140,.22);
   background:rgba(46,158,140,.07);
 }
-html[data-tema="claro"] .badge--live i{background:#2E9E8C;box-shadow:0 0 8px #2E9E8C}
+html[data-tema="claro"] .badge--live i{background:#2E9E8C;box-shadow:none}
 html[data-tema="claro"] .tags{
   background:#FFFFFF;
   border-color:var(--line);
@@ -2127,12 +2144,12 @@ html[data-tema="claro"] .portrait-inner{
     #FFFFFF;
 }
 html[data-tema="claro"] .portrait-shade{
-  background:linear-gradient(to top,rgba(0,0,0,.18) 0%,#FFFFFF 38%,rgba(0,0,0,0) 62%);
+  background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 45%);
 }
-html[data-tema="claro"] .portrait-brand{color:rgba(0,0,0,.62)}
+html[data-tema="claro"] .portrait-brand{color:#FFFFFF}
 html[data-tema="claro"] .portrait-brand b{background:linear-gradient(96deg,#8B4BFF,#C4238E)}
 html[data-tema="claro"] .corner{border-color:rgba(14,156,178,.55)}
-html[data-tema="claro"] .portrait-dot{background:#2E9E8C;box-shadow:0 0 10px #2E9E8C}
+html[data-tema="claro"] .portrait-dot{background:#2E9E8C;box-shadow:none}
 
 /* Credibilidad / herramientas / testimonios */
 html[data-tema="claro"] .pillars li{
@@ -2147,12 +2164,13 @@ html[data-tema="claro"] .pillar-ico{
 }
 html[data-tema="claro"] .tool{
   background:#FFFFFF;
-  border-color:var(--line);
+  border-color:rgba(20,15,29,.14);
 }
 html[data-tema="claro"] .tool-badge{
+  color:var(--tool);
   background:#FFFFFF;
-  border-color:rgba(139,75,255,.45);
-  box-shadow:0 0 18px -6px var(--violet-2) inset;
+  border:1px solid rgba(20,15,29,.16);
+  box-shadow:0 1px 2px rgba(20,15,29,.10);
 }
 html[data-tema="claro"] .quote>article{
   background:#FFFFFF;
@@ -2163,7 +2181,7 @@ html[data-tema="claro"] .quote blockquote{color:rgba(0,0,0,.65)}
 html[data-tema="claro"] .quote blockquote::before{color:rgba(139,75,255,.42)}
 html[data-tema="claro"] .quote-avatar{
   background:linear-gradient(150deg,#8B4BFF,#C4238E);
-  box-shadow:0 0 16px -6px rgba(196,35,142,.3);
+  box-shadow:none;
 }
 html[data-tema="claro"] .faq-item{
   background:#FFFFFF;
@@ -2187,7 +2205,7 @@ html[data-tema="claro"] .contact-note{
   background:linear-gradient(150deg,rgba(107,46,163,.06),rgba(196,35,142,.03));
   border-color:rgba(83,60,112,.30);
 }
-html[data-tema="claro"] .contact-note-script{color:#140F1D;text-shadow:0 0 18px rgba(196,35,142,.18)}
+html[data-tema="claro"] .contact-note-script{color:#140F1D;text-shadow:none}
 html[data-tema="claro"] .form-card{
   background:#FFFFFF;
   box-shadow:var(--shadow-lg),0 0 70px -40px rgba(107,46,163,.25);
@@ -2347,3 +2365,7 @@ html[data-tema="claro"] .work-thumb::after{
 }
 
 
+
+/* Bordes de las herramientas en claro: nítidos, no lilas */
+html[data-tema="claro"] .tool{border-color:rgba(20,15,29,.16);box-shadow:0 10px 24px -18px rgba(20,15,29,.35),0 1px 0 rgba(255,255,255,.9) inset}
+html[data-tema="claro"] .tool:hover{border-color:rgba(20,15,29,.32)}
