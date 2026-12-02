@@ -2375,3 +2375,11 @@ html[data-tema="claro"] .work-thumb::after{
 /* Bordes de las herramientas en claro: nítidos, no lilas */
 html[data-tema="claro"] .tool{border-color:rgba(20,15,29,.16);box-shadow:0 10px 24px -18px rgba(20,15,29,.35),0 1px 0 rgba(255,255,255,.9) inset}
 html[data-tema="claro"] .tool:hover{border-color:rgba(20,15,29,.32)}
+/* Modo claro: fuera las manchas de color del hero y del formulario */
+html[data-tema="claro"] .hero-orb,
+html[data-tema="claro"] .beam,
+html[data-tema="claro"] .contact-glow,
+html[data-tema="claro"] .form-card::before{display:none}
+html[data-tema="claro"] .form-card{box-shadow:0 22px 55px -34px rgba(58,26,92,.30),0 1px 0 rgba(255,255,255,.9) inset}
+html[data-tema="claro"] .hero-visual::before,
+html[data-tema="claro"] .hero-visual::after{display:none}
