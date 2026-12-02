@@ -1896,10 +1896,9 @@ html[data-tema="claro"]:root{
 html[data-tema="claro"] body{
   color:#140F1D;
   background:
-    radial-gradient(1100px 620px at 82% -10%,rgba(139,47,232,.10),transparent 62%),
-    radial-gradient(820px 540px at 4% 6%,rgba(34,211,238,.04),transparent 60%),
-    radial-gradient(900px 700px at 50% 108%,rgba(240,47,184,.04),transparent 65%),
-    #F1ECF4;
+    radial-gradient(1100px 620px at 82% -10%,rgba(90,29,145,.06),transparent 62%),
+    radial-gradient(820px 540px at 4% 6%,rgba(10,110,128,.035),transparent 60%),
+    #F2EEF5;
 }
 html[data-tema="claro"] body::before{
   background-image:
@@ -2081,13 +2080,22 @@ html[data-tema="claro"] .hex{
   color:var(--violet);
 }
 html[data-tema="claro"] .svc:hover .hex{
-  background:linear-gradient(160deg,var(--violet),var(--cyan));
+  background:none;
+  filter:none;
   color:#fff;
 }
+html[data-tema="claro"] .svc:hover .hex::before{
+  background:linear-gradient(160deg,var(--violet),var(--cyan));
+}
 html[data-tema="claro"] .svc-num{
-  background:linear-gradient(120deg,rgba(0,0,0,.22),rgba(110,98,128,.18));
+  color:var(--violet);
+  background:none;
+  -webkit-background-clip:border-box;
+  background-clip:border-box;
+  -webkit-text-fill-color:currentcolor;
 }
 html[data-tema="claro"] .svc-list li::before{
+  background:var(--violet);
   box-shadow:none;
 }
 
