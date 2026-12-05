@@ -103,3 +103,9 @@ export function iniciarFicha() {
     });
   }
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciarFicha, { once: true });
+} else {
+  iniciarFicha();
+}

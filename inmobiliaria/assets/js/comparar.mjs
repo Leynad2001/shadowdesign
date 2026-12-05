@@ -68,11 +68,15 @@ export function iniciarComparar() {
       : '—')))
   ].join('');
 
-  contenedor.innerHTML = `<div class="comparar__scroll"><table class="comparar__tabla">
-    <thead><tr><td></td>${cabecera}</tr></thead>
-    <tbody>${filas}</tbody>
-  </table></div>`;
+  contenedor.innerHTML = `<thead><tr><th scope="col"></th>${cabecera}</tr></thead>
+    <tbody>${filas}</tbody>`;
 
   const limpiar = document.getElementById('comparar-limpiar');
   if (limpiar) limpiar.hidden = false;
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciarComparar, { once: true });
+} else {
+  iniciarComparar();
 }
