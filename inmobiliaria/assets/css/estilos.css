@@ -2236,17 +2236,33 @@ input:hover {
 
 .franja-imagen {
   position: relative;
-  height: clamp(170px, 24vw, 260px);
+  height: clamp(240px, 34vw, 380px);
   overflow: hidden;
-  background: linear-gradient(165deg, #0b4e6b 0%, #106a91 55%, #1b8fb4 100%);
+  background: var(--marca-oscuro);
 }
 
-.franja-imagen svg {
+.franja-imagen__foto {
   position: absolute;
-  inset: auto 0 -1px 0;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Velo tenue: del color del bloque anterior arriba a transparente hacia la mitad. */
+.franja-imagen__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0b4e6b 0%,
+    rgba(11, 78, 107, 0.82) 16%,
+    rgba(11, 78, 107, 0.35) 36%,
+    rgba(11, 78, 107, 0) 54%
+  );
+  pointer-events: none;
 }
 
 /* ---------- Pie más amplio ---------- */
@@ -2278,3 +2294,124 @@ input:hover {
   justify-content: center;
   gap: 0.35rem;
 }
+
+/* ---------- Submenús del árbol de navegación ---------- */
+
+.nav-grupo {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--borde);
+}
+
+.nav-grupo > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.nav-grupo > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-grupo > summary:hover,
+.nav-grupo[open] > summary {
+  color: var(--marca);
+}
+
+.nav-grupo__flecha {
+  transition: transform 0.15s ease;
+}
+
+.nav-grupo[open] .nav-grupo__flecha {
+  transform: rotate(180deg);
+}
+
+.nav-grupo ul {
+  margin-top: 0.3rem;
+  padding-bottom: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-grupo__flecha {
+    transition: none;
+  }
+}
+
+/* ---------- Submenús laterales (escritorio) ---------- */
+
+@media (min-width: 1200px) and (hover: hover) {
+  .nav-grupo {
+    position: relative;
+    border-top: 0;
+    margin-top: 0.15rem;
+  }
+
+  .nav-grupo > summary {
+    padding: 0.5rem 0.4rem;
+    border-radius: var(--radio-chico);
+  }
+
+  .nav-grupo > summary:hover,
+  .nav-grupo[open] > summary {
+    background: var(--fondo-suave, #f4f7f9);
+  }
+
+  .nav-grupo__flecha {
+    transform: rotate(-90deg);
+  }
+
+  .nav-grupo[open] .nav-grupo__flecha {
+    transform: rotate(90deg);
+  }
+
+  .nav-grupo > ul {
+    position: absolute;
+    top: -0.9rem;
+    left: 100%;
+    right: auto;
+    z-index: 60;
+    width: max-content;
+    min-width: 380px;
+    max-width: min(460px, 46vw);
+    max-height: 72vh;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--acento);
+    border-radius: var(--radio);
+    box-shadow: 0 18px 40px rgba(11, 78, 107, 0.18);
+  }
+
+  /* Si el panel no cabe a la derecha, se voltea a la izquierda (lo decide nav.mjs). */
+  .nav-grupo--izquierda > ul {
+    left: auto;
+    right: 100%;
+  }
+
+  .nav-grupo > ul ul {
+    columns: 2;
+    column-gap: 1.6rem;
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-grupo > ul {
+    animation: nav-lateral 0.14s ease-out;
+  }
+
+  @keyframes nav-lateral {
+    from { opacity: 0; transform: translateX(4px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+

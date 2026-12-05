@@ -165,6 +165,7 @@ function pintarListados() {
 
   contenedor.innerHTML = grupos.map((grupo) => {
     const total = vivas.filter((i) => grupo.tipos.includes(String(i.tipo || '').toLowerCase())).length;
+    if (total === 0) return '';
     const nota = total === 1 ? '1 inmueble publicado' : `${total} inmuebles publicados`;
     return `<a class="listado" href="./catalogo.html?tipo=${escaparAtributo(grupo.enlace)}">
       <span class="listado__num">${total}</span>
