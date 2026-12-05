@@ -140,6 +140,7 @@ function iniciar() {
   cifras();
   montarReel({ datos: inmuebles });
   pintarNuevos();
+pintarListados();
   pintarMunicipios();
   revelar();
 }
@@ -148,4 +149,27 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', iniciar);
 } else {
   iniciar();
+}
+
+function pintarListados() {
+  const contenedor = document.getElementById('listados-lista');
+  if (!contenedor) return;
+
+  const vivas = disponibles(inmuebles);
+  const grupos = [
+    { nombre: 'Casas', tipos: ['casa'], enlace: 'casa' },
+    { nombre: 'Apartamentos', tipos: ['apartamento'], enlace: 'apartamento' },
+    { nombre: 'Solares', tipos: ['solar'], enlace: 'solar' },
+    { nombre: 'Locales y oficinas', tipos: ['local', 'oficina'], enlace: 'local' }
+  ];
+
+  contenedor.innerHTML = grupos.map((grupo) => {
+    const total = vivas.filter((i) => grupo.tipos.includes(String(i.tipo || '').toLowerCase())).length;
+    const nota = total === 1 ? '1 inmueble publicado' : `${total} inmuebles publicados`;
+    return `<a class="listado" href="./catalogo.html?tipo=${escaparAtributo(grupo.enlace)}">
+      <span class="listado__num">${total}</span>
+      <span class="listado__tipo">${escaparHtml(grupo.nombre)}</span>
+      <span class="listado__nota">${escaparHtml(nota)}</span>
+    </a>`;
+  }).join('');
 }

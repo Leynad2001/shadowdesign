@@ -13,6 +13,11 @@ export function formatearPrecio(n) {
   return `USD ${entero < 0 ? '-' : ''}${formateado}`;
 }
 
+export function plural(n, singular, plural_) {
+  const numero = Number(n);
+  return `${numero} ${numero === 1 ? singular : plural_}`;
+}
+
 export function normalizar(texto) {
   if (texto == null) return '';
   return String(texto)

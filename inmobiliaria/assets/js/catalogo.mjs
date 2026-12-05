@@ -142,14 +142,18 @@ function marcarAcciones() {
     const dentro = esFavorito(id);
     boton.setAttribute('aria-pressed', String(dentro));
     boton.classList.toggle('es-activo', dentro);
-    boton.textContent = dentro ? 'Guardado' : 'Guardar';
+    const etiqueta = boton.querySelector('.btn__texto');
+    if (etiqueta) etiqueta.textContent = dentro ? 'Guardado' : 'Guardar';
+    else boton.textContent = dentro ? 'Guardado' : 'Guardar';
   }
   for (const boton of document.querySelectorAll('[data-comparar]')) {
     const id = boton.dataset.comparar;
     const dentro = esComparado(id);
     boton.setAttribute('aria-pressed', String(dentro));
     boton.classList.toggle('es-activo', dentro);
-    boton.textContent = dentro ? 'En comparación' : 'Comparar';
+    const etiqueta = boton.querySelector('.btn__texto');
+    if (etiqueta) etiqueta.textContent = dentro ? 'En comparación' : 'Comparar';
+    else boton.textContent = dentro ? 'En comparación' : 'Comparar';
   }
   actualizarBarra();
 }

@@ -2125,3 +2125,156 @@ input:hover {
     font-size: 0.78rem;
   }
 }
+
+/* ---------- Iconos ---------- */
+
+.icono {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.18em;
+  color: var(--marca);
+}
+
+.tarjeta__datos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.tarjeta__datos .icono {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--tenue);
+}
+
+.caracteristicas-lista li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ficha-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.4rem;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--borde);
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ficha-resumen li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ficha-resumen .icono {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* ---------- Nav: Inmuebles en mayúsculas ---------- */
+
+.cabecera-nav .nav-rama__boton {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--tenue);
+}
+
+/* ---------- Listados residenciales ---------- */
+
+.listados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.listado {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.5rem 1.3rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--acento);
+  border-radius: var(--radio);
+  color: var(--texto);
+}
+
+.listado:hover {
+  border-color: var(--marca);
+  border-top-color: var(--marca);
+  text-decoration: none;
+  box-shadow: var(--sombra);
+}
+
+.listado__num {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--marca);
+}
+
+.listado__tipo {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.listado__nota {
+  font-size: 0.84rem;
+  color: var(--tenue);
+}
+
+/* ---------- Franja de imagen antes del pie ---------- */
+
+.franja-imagen {
+  position: relative;
+  height: clamp(170px, 24vw, 260px);
+  overflow: hidden;
+  background: linear-gradient(165deg, #0b4e6b 0%, #106a91 55%, #1b8fb4 100%);
+}
+
+.franja-imagen svg {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Pie más amplio ---------- */
+
+.sitio-pie {
+  padding-top: 3.6rem;
+  padding-bottom: 2.4rem;
+}
+
+.pie-columnas {
+  gap: 2.2rem;
+}
+
+.pie-legal {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+}
+
+.btn .icono,
+.tarjeta__accion .icono {
+  width: 1.05em;
+  height: 1.05em;
+  color: currentColor;
+}
+
+.tarjeta__accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}

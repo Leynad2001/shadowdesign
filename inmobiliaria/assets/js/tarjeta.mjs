@@ -1,6 +1,7 @@
 // Tarjeta de un inmueble para la portada y el catálogo.
-import { formatearPrecio, idPublico, slugDe } from './formato.mjs';
+import { formatearPrecio, idPublico, plural, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
+import { icono } from './iconos.mjs';
 
 const ETIQUETAS = { reservado: 'Reservado' };
 
@@ -23,18 +24,18 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const acciones = opciones.acciones === true
     ? `
   <div class="tarjeta__acciones">
-    <button type="button" class="tarjeta__accion" data-favorito="${escaparAtributo(idPublico(ref))}" aria-pressed="false">Guardar</button>
-    <button type="button" class="tarjeta__accion" data-comparar="${escaparAtributo(idPublico(ref))}" aria-pressed="false">Comparar</button>
+    <button type="button" class="tarjeta__accion" data-favorito="${escaparAtributo(idPublico(ref))}" aria-pressed="false">${icono('corazon')}<span class="btn__texto">Guardar</span></button>
+    <button type="button" class="tarjeta__accion" data-comparar="${escaparAtributo(idPublico(ref))}" aria-pressed="false">${icono('comparar')}<span class="btn__texto">Comparar</span></button>
   </div>`
     : '';
 
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
 
   const datos = [
-    inmueble.habitaciones ? `${inmueble.habitaciones} cuartos` : '',
-    inmueble.banos ? `${inmueble.banos} baños` : '',
-    inmueble.metros ? `${inmueble.metros} m²` : ''
-  ].filter(Boolean).map((dato) => `<li>${escaparHtml(dato)}</li>`).join('');
+    inmueble.habitaciones ? ['cama', plural(inmueble.habitaciones, 'cuarto', 'cuartos')] : null,
+    inmueble.banos ? ['bano', plural(inmueble.banos, 'baño', 'baños')] : null,
+    inmueble.metros ? ['metros', plural(inmueble.metros, 'm²', 'm²')] : null
+  ].filter(Boolean).map(([nombre, texto]) => `<li>${icono(nombre)}${escaparHtml(texto)}</li>`).join('');
 
   const zona = [...new Set([inmueble.zona, inmueble.municipio].filter(Boolean))].join(', ');
 
