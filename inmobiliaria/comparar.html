@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparar inmuebles | Casa a la Vista</title>
+  <meta name="description" content="Compara hasta tres inmuebles de Casa a la Vista lado a lado: precio, zona, metros, cuartos y características.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/jpeg" href="./assets/img/logo.jpg">
+  <link rel="stylesheet" href="./assets/css/estilos.css">
+  <link rel="stylesheet" href="./assets/css/tema.css">
+</head>
+<body>
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>Venta y alquiler en La Habana · Precios en USD</span>
+      <nav aria-label="Accesos rápidos">
+        <a href="./catalogo.html">Ver inmuebles</a>
+        <a href="./index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="sitio-cabecera">
+    <a class="marca" href="./index.html">
+      <img class="marca__logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+    </a>
+    <nav class="cabecera-nav" aria-label="Principal">
+      <a href="./index.html">Inicio</a>
+      <div class="nav-rama" data-nav-rama>
+        <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
+        <div class="nav-arbol" id="menu-inmuebles" hidden>
+          <ul>
+            <li><a href="./catalogo.html">Todos los inmuebles</a></li>
+            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+            <li><span>Por municipio</span>
+              <ul>
+              <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
+              <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
+              <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
+              <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
+              <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
+              <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
+              <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
+              <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
+              <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+              <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
+              <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
+              <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+              <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
+              <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
+              <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
+              </ul>
+            </li>
+            <li><span>Por tipo</span>
+              <ul>
+              <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
+              <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
+              <li><a href="./catalogo.html?tipo=solar">Solar</a></li>
+              <li><a href="./catalogo.html?tipo=local">Local</a></li>
+              <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
+              </ul>
+            </li>
+            <li><span>Más</span>
+              <ul>
+                <li><a href="./index.html#municipios">Mapa de municipios</a></li>
+                <li><a href="./mapa.html">Mapa del sitio</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <a href="./index.html#municipios">Municipios</a>
+      <a href="./index.html#preguntas">Preguntas</a>
+      <a href="./index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="./index.html">Inicio</a> / <a href="./catalogo.html">Inmuebles</a> / <span>Comparar</span>
+      </nav>
+
+      <div class="resultados__cabeza">
+        <div>
+          <h1>Comparar inmuebles</h1>
+          <p>Hasta tres viviendas, lado a lado, con sus datos y su precio por metro cuadrado.</p>
+        </div>
+        <button class="btn btn-secundario" type="button" id="comparar-limpiar" hidden>Quitar selección</button>
+      </div>
+
+      <p id="comparar-vacio" hidden>No hay inmuebles seleccionados. En el <a href="./catalogo.html">catálogo</a>, pulsa «Comparar» en las tarjetas que quieras enfrentar.</p>
+
+      <div class="comparar-envoltura">
+        <table class="comparar-tabla" id="comparar-tabla"></table>
+      </div>
+
+      <p class="nota-privacidad">La comparación se guarda solo en este navegador. Los datos vienen de la ficha de cada inmueble; si algo no cuadra, escríbenos por WhatsApp.</p>
+    </div>
+  </main>
+
+  <footer class="sitio-pie" id="contacto">
+    <div class="contenedor">
+      <div class="pie-columnas">
+        <div>
+          <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+          <p>Inmuebles en venta y alquiler en La Habana. Atención directa, precios en USD y visitas coordinadas.</p>
+        </div>
+        <div>
+          <h2>Inmuebles</h2>
+          <ul>
+            <li><a href="./catalogo.html">Catálogo completo</a></li>
+            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="#aviso-legal">Aviso legal</a></li>
+            <li><a href="#informacion-legal">Información legal</a></li>
+            <li><a href="#terminos">Términos y condiciones</a></li>
+            <li><a href="#pagos">Formas de pago</a></li>
+            <li><a href="#politica">Política de trabajo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="https://wa.me/5359729996">Escribir por WhatsApp</a></li>
+            <li>La Habana, Cuba</li>
+            <li>Visitas con cita previa</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <p>&copy; 2026 Casa a la Vista</p>
+        <p>Precios en USD. No se publica la dirección exacta de los inmuebles.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./assets/js/comparar.mjs"></script>
+  <script type="module" src="./assets/js/nav.mjs"></script>
+</body>
+</html>

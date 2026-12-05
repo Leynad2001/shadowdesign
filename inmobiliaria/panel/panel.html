@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de la inmobiliaria</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+  <link rel="stylesheet" href="./panel.css">
+</head>
+<body class="panel-cuerpo">
+  <header class="barra">
+    <div class="barra-marca">
+      <img class="barra-logo" src="../assets/img/logo.jpg" alt="Casa a la Vista" width="150" height="150">
+      <strong>Panel de la inmobiliaria</strong>
+      <span id="sesion-repo" class="barra-repo"></span>
+      <span id="modo-panel" class="modo-panel" hidden></span>
+    </div>
+    <nav class="barra-nav" aria-label="Panel">
+      <a href="./ayuda.html">Ayuda</a>
+      <button type="button" id="btn-recargar" class="enlace">Recargar</button>
+      <button type="button" id="btn-salir" class="enlace">Salir</button>
+    </nav>
+  </header>
+
+  <main class="panel">
+    <p id="estado-panel" class="estado-panel" role="status" aria-live="polite">Cargando el catálogo…</p>
+    <p id="zona-reintentar" hidden>
+      <button type="button" id="btn-reintentar">Volver a intentar</button>
+    </p>
+
+    <section id="vista-lista" class="vista" hidden aria-labelledby="titulo-lista">
+      <div class="lista-cabecera">
+        <div>
+          <h1 id="titulo-lista">Inmuebles</h1>
+          <p id="nota-demo" class="nota" hidden>Este catálogo es de demostración. Los inmuebles nuevos quedan marcados como demostración hasta que retires los de ejemplo.</p>
+        </div>
+        <button type="button" id="btn-nuevo">Nuevo inmueble</button>
+      </div>
+
+      <div class="filtros-panel">
+        <div class="campo">
+          <label for="buscar">Buscar</label>
+          <input id="buscar" type="search" placeholder="Título, zona o ID" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado">
+            <option value="">Todos</option>
+            <option value="disponible">Disponible</option>
+            <option value="reservado">Reservado</option>
+            <option value="vendido">Vendido</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="resumen-lista" class="resumen" role="status" aria-live="polite"></p>
+      <ul id="lista-inmuebles" class="lista"></ul>
+    </section>
+
+    <section id="vista-form" class="vista" hidden aria-labelledby="form-titulo">
+      <div class="form-cabecera">
+        <h1 id="form-titulo">Inmueble</h1>
+        <button type="button" id="btn-volver" class="enlace">Volver a la lista</button>
+      </div>
+
+      <form id="form-inmueble" novalidate>
+        <fieldset class="bloque">
+          <legend>Datos del inmueble</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="f-ref">ID</label>
+              <input id="f-ref" name="ref" type="text" placeholder="001" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div class="campo campo-ancho">
+              <label for="f-titulo">Título</label>
+              <input id="f-titulo" name="titulo" type="text" required>
+            </div>
+            <div class="campo">
+              <label for="f-tipo">Tipo</label>
+              <select id="f-tipo" name="tipo"></select>
+            </div>
+            <div class="campo">
+              <label for="f-operacion">Operación</label>
+              <select id="f-operacion" name="operacion">
+                <option value="venta">Venta</option>
+                <option value="alquiler">Alquiler</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-precio">Precio (USD)</label>
+              <input id="f-precio" name="precio" type="number" min="1" step="1" inputmode="numeric" required>
+            </div>
+            <div class="campo">
+              <label for="f-estado">Estado</label>
+              <select id="f-estado" name="estado">
+                <option value="disponible">Disponible</option>
+                <option value="reservado">Reservado</option>
+                <option value="vendido">Vendido</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-zona">Zona</label>
+              <input id="f-zona" name="zona" type="text" required>
+            </div>
+            <div class="campo">
+              <label for="f-municipio">Municipio</label>
+              <input id="f-municipio" name="municipio" type="text" required>
+            </div>
+            <div class="campo">
+              <label for="f-habitaciones">Habitaciones</label>
+              <input id="f-habitaciones" name="habitaciones" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="f-banos">Baños</label>
+              <input id="f-banos" name="banos" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="f-metros">Metros cuadrados</label>
+              <input id="f-metros" name="metros" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="f-plantas">Plantas</label>
+              <input id="f-plantas" name="plantas" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="f-asesor">Asesor</label>
+              <input id="f-asesor" name="asesor" type="text" required>
+            </div>
+            <div class="campo">
+              <label for="f-alta">Fecha de publicación</label>
+              <input id="f-alta" name="alta" type="date">
+            </div>
+            <div class="campo campo-ancho">
+              <label for="f-caracteristicas">Características (separadas por comas)</label>
+              <input id="f-caracteristicas" name="caracteristicas" type="text" placeholder="patio, parqueo, terraza">
+            </div>
+            <div class="campo campo-ancho">
+              <label for="f-descripcion">Descripción</label>
+              <textarea id="f-descripcion" name="descripcion" rows="5" required></textarea>
+            </div>
+            <label class="casilla campo-ancho" for="f-destacado">
+              <input id="f-destacado" name="destacado" type="checkbox">
+              <span>Destacar en la portada</span>
+            </label>
+            <label class="casilla campo-ancho" for="f-masbuscada">
+              <input id="f-masbuscada" name="masBuscada" type="checkbox">
+              <span>Mostrar en «Las más buscadas»</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bloque">
+          <legend>Fotos</legend>
+          <p class="ayuda">Al subirlas se reducen y se les quitan los metadatos, incluidos el GPS y la fecha. La primera foto es la principal.</p>
+          <div class="campo">
+            <label for="f-fotos">Añadir fotos</label>
+            <input id="f-fotos" name="fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          </div>
+          <ul id="fotos-lista" class="fotos-lista"></ul>
+          <p id="fotos-vacio" class="fotos-vacio" hidden>Todavía no hay fotos. Se puede guardar sin fotos solo si el inmueble es de demostración.</p>
+        </fieldset>
+
+        <div id="errores-validacion" class="errores" role="alert" hidden></div>
+
+        <div class="barra-guardar">
+          <button type="submit" id="btn-guardar">Guardar</button>
+          <button type="button" id="btn-vendido">Marcar vendido</button>
+          <button type="button" id="btn-borrar" class="peligro">Borrar inmueble</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./panel.mjs"></script>
+</body>
+</html>

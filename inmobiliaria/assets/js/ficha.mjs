@@ -1,0 +1,105 @@
+// Acciones de la ficha: visitas, favorito, comparar, compartir y pedir visita.
+import { formatearVisitas, sumarVisita } from './visitas.mjs';
+import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './favoritos.mjs';
+
+function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
+  boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
+  boton.classList.toggle('es-activo', dentro);
+  const etiqueta = boton.querySelector('.btn__texto');
+  if (etiqueta) etiqueta.textContent = dentro ? dentroTexto : fueraTexto;
+}
+
+export async function compartir({ titulo = '', texto = '', url = location.href } = {}) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: titulo, text: texto, url });
+      return 'compartido';
+    } catch {
+      // el usuario canceló: se intenta copiar
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    return 'copiado';
+  } catch {
+    return 'sin-copiar';
+  }
+}
+
+export function iniciarFicha() {
+  const raiz = document.querySelector('[data-ficha]');
+  if (!raiz) return;
+
+  const ref = raiz.getAttribute('data-ref') || '';
+  const id = raiz.getAttribute('data-id') || ref;
+  const titulo = raiz.getAttribute('data-titulo') || document.title;
+
+  const visitas = document.getElementById('ficha-visitas');
+  if (visitas) {
+    sumarVisita(ref).then((numero) => {
+      const texto = formatearVisitas(numero);
+      visitas.textContent = texto ? `${texto} de esta vivienda` : '';
+    }).catch(() => {});
+  }
+
+  const favorito = document.querySelector('[data-accion="favorito"]');
+  if (favorito) {
+    textoBoton(favorito, esFavorito(id), 'Guardado', 'Guardar');
+    favorito.addEventListener('click', () => {
+      const { dentro } = alternarFavorito(id);
+      textoBoton(favorito, dentro, 'Guardado', 'Guardar');
+    });
+  }
+
+  const comparar = document.querySelector('[data-accion="comparar"]');
+  if (comparar) {
+    textoBoton(comparar, esComparado(id), 'En la comparación', 'Comparar');
+    comparar.addEventListener('click', () => {
+      const { dentro } = alternarComparado(id);
+      textoBoton(comparar, dentro, 'En la comparación', 'Comparar');
+      const aviso = document.getElementById('comparar-aviso');
+      if (aviso) {
+        aviso.hidden = false;
+        aviso.innerHTML = dentro
+          ? 'Añadido a la comparación. <a href="./comparar.html">Ver comparación</a>'
+          : 'Quitado de la comparación.';
+      }
+    });
+  }
+
+  const botonCompartir = document.querySelector('[data-accion="compartir"]');
+  if (botonCompartir) {
+    botonCompartir.addEventListener('click', async () => {
+      const resultado = await compartir({ titulo, texto: titulo, url: location.href });
+      const aviso = document.getElementById('compartir-aviso');
+      if (!aviso) return;
+      aviso.hidden = false;
+      aviso.textContent = resultado === 'copiado'
+        ? 'Enlace copiado al portapapeles.'
+        : resultado === 'compartido'
+          ? 'Enlace compartido.'
+          : `Copia este enlace: ${location.href}`;
+    });
+  }
+
+  const formulario = document.getElementById('ficha-pedir');
+  if (formulario) {
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const datos = new FormData(formulario);
+      const nombre = String(datos.get('nombre') || '').trim();
+      const dia = String(datos.get('dia') || '').trim();
+      const hora = String(datos.get('hora') || '').trim();
+      const cuando = [dia, hora].filter(Boolean).join(' a las ');
+      const mensaje = [
+        `Hola, soy ${nombre || 'un interesado'}.`,
+        `Quisiera visitar el inmueble con ID ${id} (${titulo}).`,
+        cuando ? `Me viene bien el ${cuando}.` : '¿Qué día y hora le vienen bien?',
+        'Entiendo que la visita se acuerda con el propietario.'
+      ].join(' ');
+      const numero = formulario.getAttribute('data-whatsapp') || '';
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+
+Sitemap: https://leynad2001.github.io/shadowdesign/inmobiliaria/sitemap.xml

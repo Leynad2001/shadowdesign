@@ -1,0 +1,643 @@
+/* Estilos mínimos del panel de la inmobiliaria: formulario legible, foco
+   visible y contraste AA. El resto del panel llega en la tarea siguiente. */
+
+:root {
+  --fondo: #f2f7fa;
+  --superficie: #ffffff;
+  --texto: #1b2330;
+  --texto-suave: #4b5565;
+  --borde: #c9d1db;
+  --marca: #106a91;
+  --marca-oscuro: #0b4e6b;
+  --acento: #06aed9;
+  --error: #a1121f;
+  --ok: #14532d;
+  --foco: #b8860b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.acceso {
+  width: min(100%, 30rem);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--marca);
+}
+
+.entrada {
+  margin: 0 0 1.25rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo input:hover {
+  border-color: var(--texto-suave);
+}
+
+.grupo {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+}
+
+.grupo legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+
+.nota {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border-left: 3px solid var(--marca);
+  background: #eef2f7;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.ayuda {
+  margin: 0.35rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.ayuda a,
+.pie a,
+.enlace {
+  color: var(--marca);
+  font-weight: 600;
+}
+
+button {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--marca);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--marca-oscuro);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.enlace {
+  display: inline;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--marca);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.enlace:hover {
+  background: none;
+  color: var(--marca-oscuro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.estado {
+  margin: 0.9rem 0 0;
+  min-height: 1.4em;
+  font-weight: 600;
+}
+
+.estado[data-tipo="error"] {
+  color: var(--error);
+}
+
+.estado[data-tipo="ok"] {
+  color: var(--ok);
+}
+
+.pie {
+  margin: 1rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Página del panel (después del acceso) ---------- */
+
+.panel-cuerpo {
+  display: block;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2rem);
+  background: var(--marca);
+  color: #fff;
+}
+
+.barra-marca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  min-width: 0;
+}
+
+.barra-repo {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.modo-panel {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.barra-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.barra a {
+  color: #fff;
+}
+
+.barra .enlace {
+  color: #fff;
+}
+
+.panel {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+.estado-panel {
+  margin: 0 0 1rem;
+  min-height: 1.4em;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.estado-panel:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.estado-panel[data-tipo="error"] {
+  color: var(--error);
+}
+
+.estado-panel[data-tipo="ok"] {
+  color: var(--ok);
+}
+
+.lista-cabecera,
+.form-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lista-cabecera h1,
+.form-cabecera h1 {
+  margin: 0 0 0.35rem;
+}
+
+.lista-cabecera .nota {
+  margin: 0;
+  max-width: 46rem;
+}
+
+.filtros-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.filtros-panel .campo {
+  margin: 0;
+}
+
+.resumen {
+  margin: 0.85rem 0 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.fila-datos {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.fila-titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fila-meta {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #eef2f7;
+  color: var(--texto);
+}
+
+.chip--disponible {
+  background: #e3f3e8;
+  color: #14532d;
+}
+
+.chip--reservado {
+  background: #fff3cd;
+  color: #674f00;
+}
+
+.chip--vendido {
+  background: #f7e3e5;
+  color: #7d1019;
+}
+
+.chip--demo {
+  background: #e6edf7;
+  color: #1f3a5f;
+  margin-left: 0.35rem;
+}
+
+.lista-vacia {
+  padding: 1rem;
+  border: 1px dashed var(--borde);
+  border-radius: 0.5rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.boton-secundario {
+  width: auto;
+  margin-left: auto;
+  background: var(--superficie);
+  color: var(--marca);
+  border: 1px solid var(--marca);
+}
+
+.boton-secundario:hover {
+  background: #eef2f7;
+}
+
+.bloque {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.bloque legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 1rem;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.casilla input {
+  width: auto;
+  margin: 0;
+}
+
+.fotos-lista {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.foto {
+  flex: 0 1 11rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.foto-marco {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #e7ecf2;
+}
+
+.foto-marco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.88rem;
+}
+
+.foto-numero {
+  font-weight: 700;
+}
+
+.foto-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.foto-botones .enlace:disabled {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: none;
+}
+
+.fotos-vacio {
+  margin: 0.75rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.errores {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--error);
+  border-left-width: 4px;
+  border-radius: 0.35rem;
+  background: #fdf1f2;
+  color: var(--error);
+}
+
+.errores ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.errores li {
+  margin-bottom: 0.2rem;
+}
+
+.barra-guardar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.barra-guardar button {
+  width: auto;
+}
+
+.peligro {
+  background: var(--error);
+}
+
+.peligro:hover {
+  background: #7d1019;
+}
+
+.peligro-texto {
+  color: var(--error);
+}
+
+.ayuda-pagina {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.ayuda-pagina h1 {
+  margin-top: 0;
+}
+
+.ayuda-pagina h2 {
+  margin: 1.75rem 0 0.6rem;
+  font-size: 1.15rem;
+  color: var(--marca);
+}
+
+.ayuda-pagina p,
+.ayuda-pagina li {
+  color: var(--texto);
+}
+
+.ayuda-pagina code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: #eef2f7;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.aviso-importante {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #d9a300;
+  border-left-width: 4px;
+  border-radius: 0.35rem;
+  background: #fff8e1;
+}
+
+.aviso-importante h2 {
+  margin-top: 0;
+  color: #674f00;
+}
+
+.pasos,
+.lista-ayuda {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.3rem;
+}
+
+.pasos li,
+.lista-ayuda li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .barra {
+    align-items: flex-start;
+  }
+
+  .barra-guardar button {
+    flex: 1 1 100%;
+  }
+
+  .foto {
+    flex-basis: calc(50% - 0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.barra-logo {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--marca);
+}
+
+.barra-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+img.barra-logo {
+  object-fit: contain;
+  border-radius: 4px;
+  background: #fff;
+}

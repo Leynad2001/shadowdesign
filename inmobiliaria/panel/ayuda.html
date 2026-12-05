@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda del panel | Inmobiliaria</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Cpath d='M32 14 10 33h6v17h11V39h10v11h11V33h6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./panel.css">
+</head>
+<body class="panel-cuerpo">
+  <header class="barra">
+    <div class="barra-marca">
+      <strong>Ayuda del panel</strong>
+    </div>
+    <nav class="barra-nav" aria-label="Ayuda">
+      <a href="./index.html">Volver al acceso</a>
+    </nav>
+  </header>
+
+  <main class="panel">
+    <article class="tarjeta ayuda-pagina">
+      <h1>Cómo crear el token de GitHub</h1>
+      <p>El panel no guarda los datos en ningún servidor propio: los escribe en el repositorio del sitio, en GitHub. Para eso necesita un <strong>token fino</strong> (fine-grained token) con permiso de contenido. Son cinco pasos y se hace una sola vez por navegador.</p>
+
+      <div class="aviso-importante">
+        <h2>La seguridad real es la contraseña</h2>
+        <p>Este panel es una <strong>barrera de privacidad, no un sistema seguro</strong>. La contraseña y el token protegen el acceso, pero el sitio es estático y cualquiera con la contraseña o el token puede editar el catálogo. No lo uses para datos confidenciales ni desde equipos públicos. Si alguien conoce tu contraseña o tu token, cambia la contraseña y revoca el token en GitHub.</p>
+      </div>
+
+      <h2>Los cinco pasos</h2>
+      <ol class="pasos">
+        <li>
+          <strong>Abre los tokens finos.</strong> Entra en GitHub con la cuenta dueña del repositorio, abre tu foto de perfil y ve a <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens</em>. Pulsa <em>Generate new token</em>.
+        </li>
+        <li>
+          <strong>Nombra el token y ponle caducidad.</strong> Un nombre claro, por ejemplo «Panel inmobiliaria». Elige una caducidad (90 días o un año) y, en <em>Repository access</em>, marca <em>Only select repositories</em> y selecciona solo el repositorio del sitio.
+        </li>
+        <li>
+          <strong>Da permiso solo a Contents.</strong> En <em>Permissions → Repository permissions</em>, abre <em>Contents</em> y ponlo en <em>Read and write</em>. No hace falta ningún otro permiso; deja el resto sin tocar.
+        </li>
+        <li>
+          <strong>Genera y copia el token.</strong> Pulsa <em>Generate token</em> y copia el valor, que empieza por <code>github_pat_</code>. Solo se muestra una vez; si lo pierdes, crea otro y revoca el anterior.
+        </li>
+        <li>
+          <strong>Pégalo en el panel la primera vez.</strong> En la pantalla de acceso, escribe la contraseña, el token, una frase de paso (que debes recordar) y el usuario, el repositorio y la rama. El token se cifra con esa frase en este navegador; después solo hace falta la contraseña. Si el token caduca, repite estos pasos y vuelve a configurar el panel en este navegador.
+        </li>
+      </ol>
+
+      <h2>Si algo falla</h2>
+      <ul class="lista-ayuda">
+        <li><strong>«El token no es válido o caducó».</strong> Revisa que el token siga activo y que tenga <em>Contents: Read and write</em> sobre ese repositorio. Si caducó, crea otro y vuelve a configurar el panel.</li>
+        <li><strong>«Sin conexión con GitHub».</strong> Comprueba la conexión a internet y vuelve a intentar. No se guarda nada a medias: o entra todo en un solo cambio, o no entra nada.</li>
+        <li><strong>«Otro dispositivo guardó antes».</strong> Alguien cambió el catálogo desde otro equipo. Vuelve a cargar los datos y repite la edición.</li>
+        <li><strong>«No se encontró datos/inmuebles.json».</strong> El usuario, el repositorio o la rama no son los correctos, o el token no tiene acceso a ese repositorio.</li>
+      </ul>
+
+      <h2>Qué hace el panel con las fotos</h2>
+      <p>Al subir una foto se reduce a 1600 px y se guarda también una miniatura de 640 px. Al volver a codificarla se pierden todos los metadatos, incluidos la fecha y el GPS. La primera foto de la lista es la principal. Al marcar un inmueble como vendido, su página sale del sitio; al borrarlo, se quitan también sus fotos del repositorio.</p>
+
+      <p class="pie"><a href="./index.html">Volver al acceso del panel</a></p>
+    </article>
+  </main>
+</body>
+</html>

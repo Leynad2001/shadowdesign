@@ -1,0 +1,4 @@
+Montserrat — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Montserrat
+Dancing Script — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Dancing+Script
+
+Descargadas de Google Fonts y servidas desde este mismo sitio (sin CDN externo).
