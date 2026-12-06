@@ -8,6 +8,9 @@ function iniciar() {
     const cerrar = () => {
       menu.hidden = true;
       boton.setAttribute('aria-expanded', 'false');
+      menu.style.removeProperty('top');
+      menu.style.removeProperty('height');
+      document.body.classList.remove('nav-abierto');
     };
 
     boton.addEventListener('click', (evento) => {
@@ -18,6 +21,13 @@ function iniciar() {
       } else {
         menu.hidden = false;
         boton.setAttribute('aria-expanded', 'true');
+        if (window.matchMedia('(max-width: 979px)').matches) {
+          const cabecera = rama.closest('.sitio-cabecera');
+          const alto = cabecera ? Math.round(cabecera.getBoundingClientRect().bottom) : 0;
+          menu.style.top = `${Math.max(0, alto)}px`;
+          menu.style.height = `${Math.max(240, window.innerHeight - alto)}px`;
+          document.body.classList.add('nav-abierto');
+        }
       }
     });
 
@@ -32,30 +42,32 @@ function iniciar() {
       }
     });
 
-    const puntero = window.matchMedia('(min-width: 1200px) and (hover: hover)');
+    const puntero = window.matchMedia('(min-width: 980px)');
 
     const acomodar = (grupo) => {
-      if (!puntero.matches) {
-        grupo.classList.remove('nav-grupo--izquierda');
-        return;
-      }
-      const panel = grupo.querySelector(':scope > ul');
-      if (!panel) return;
+      const ul = grupo.querySelector(':scope > ul');
+      if (!ul) return;
       grupo.classList.remove('nav-grupo--izquierda');
-      const caja = panel.getBoundingClientRect();
-      if (caja.right > window.innerWidth - 8) {
-        grupo.classList.add('nav-grupo--izquierda');
-      }
+      ul.style.removeProperty('width');
+      if (!puntero.matches) return;
+      // Abre siempre hacia la derecha, con el ancho que quepa en pantalla.
+      const cajaMenu = menu.getBoundingClientRect();
+      const disponible = Math.floor(window.innerWidth - cajaMenu.right - 12);
+      const ancho = Math.max(210, Math.min(440, disponible));
+      ul.style.width = ancho + 'px';
+      grupo.classList.toggle('nav-grupo--angosto', ancho < 300);
     };
+
+    const conHover = window.matchMedia('(hover: hover)');
 
     for (const grupo of menu.querySelectorAll('details.nav-grupo')) {
       grupo.addEventListener('mouseenter', () => {
-        if (!puntero.matches) return;
+        if (!puntero.matches || !conHover.matches) return;
         grupo.open = true;
         acomodar(grupo);
       });
       grupo.addEventListener('mouseleave', () => {
-        if (puntero.matches) grupo.open = false;
+        if (puntero.matches && conHover.matches) grupo.open = false;
       });
     }
 

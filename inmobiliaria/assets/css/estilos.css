@@ -2347,7 +2347,13 @@ input:hover {
 
 /* ---------- Submenús laterales (escritorio) ---------- */
 
-@media (min-width: 1200px) and (hover: hover) {
+@media (min-width: 980px) {
+  /* El panel cuelga hacia la izquierda del botón para dejar sitio al submenú. */
+  .nav-arbol {
+    left: 50%;
+    transform: translateX(-100%);
+  }
+
   .nav-grupo {
     position: relative;
     border-top: 0;
@@ -2379,12 +2385,13 @@ input:hover {
     right: auto;
     z-index: 60;
     width: max-content;
-    min-width: 380px;
-    max-width: min(460px, 46vw);
+    min-width: 0;
+    max-width: min(440px, 44vw);
     max-height: 72vh;
     margin: 0;
     padding: 1rem 1.2rem;
     overflow: auto;
+    overscroll-behavior: contain;
     background: #fff;
     border: 1px solid var(--borde);
     border-top: 3px solid var(--acento);
@@ -2392,10 +2399,14 @@ input:hover {
     box-shadow: 0 18px 40px rgba(11, 78, 107, 0.18);
   }
 
-  /* Si el panel no cabe a la derecha, se voltea a la izquierda (lo decide nav.mjs). */
-  .nav-grupo--izquierda > ul {
-    left: auto;
-    right: 100%;
+  /* El contenido siempre sale por la derecha; el ancho lo ajusta nav.mjs. */
+  .nav-grupo > ul {
+    left: 100%;
+    right: auto;
+  }
+
+  .nav-grupo--angosto > ul ul {
+    columns: 1;
   }
 
   .nav-grupo > ul ul {
@@ -2404,7 +2415,7 @@ input:hover {
   }
 }
 
-@media (min-width: 1200px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 980px) and (prefers-reduced-motion: no-preference) {
   .nav-grupo > ul {
     animation: nav-lateral 0.14s ease-out;
   }
@@ -2415,3 +2426,51 @@ input:hover {
   }
 }
 
+/* ---------- Cajón de navegación en móvil y tableta ---------- */
+
+@media (max-width: 979px) {
+  .nav-arbol {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 90;
+    width: min(88vw, 360px);
+    min-width: 0;
+    height: 100dvh;
+    max-height: none;
+    padding: 1.1rem 1.15rem 2.4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: none;
+    border-radius: 0;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 3px solid var(--acento);
+    box-shadow: -18px 0 44px rgba(11, 78, 107, 0.24);
+    font-size: 0.95rem;
+  }
+
+  .nav-arbol ul ul {
+    columns: 1;
+  }
+
+  .nav-arbol a {
+    padding: 0.5rem 0.15rem;
+  }
+
+  .nav-grupo > summary {
+    padding: 0.85rem 0.15rem;
+    font-size: 0.72rem;
+  }
+
+  .nav-grupo > ul {
+    padding-bottom: 0.5rem;
+  }
+
+  body.nav-abierto {
+    overflow: hidden;
+  }
+}
