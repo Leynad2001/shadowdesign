@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{marca.nombre}} — Casas y apartamentos en venta y alquiler en La Habana</title>
+  <meta name="description" content="Inmuebles en venta y alquiler en La Habana. Busca por zona, tipo y precio, mira las fotos y escribe por WhatsApp. Precios en USD.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{marca.nombre}} — Inmuebles en La Habana">
+  <meta property="og:description" content="Casas y apartamentos en venta y alquiler. Filtra por zona, tipo y precio.">
+  <link rel="icon" type="image/jpeg" href="./assets/img/logo.jpg">
+  <link rel="stylesheet" href="./assets/css/estilos.css">
+  <link rel="stylesheet" href="./assets/css/tema.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#106a91">
+</head>
+<body>
+
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>Venta y alquiler en La Habana · Precios en USD</span>
+      <nav aria-label="Accesos rápidos">
+        <a href="./catalogo.html">Ver inmuebles</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="sitio-cabecera">
+    <a class="marca" href="./index.html">
+      <img class="marca__logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+    </a>
+    <nav class="cabecera-nav" aria-label="Principal">
+      <a href="./index.html" aria-current="page">Inicio</a>
+      <div class="nav-rama" data-nav-rama>
+        <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
+        <div class="nav-arbol" id="menu-inmuebles" hidden>
+          <ul>
+            <li><a href="./catalogo.html">Todos los inmuebles</a></li>
+            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+            <li><details class="nav-grupo"><summary><span>Por municipio</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
+              <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
+              <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
+              <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
+              <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
+              <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
+              <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
+              <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
+              <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
+              <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+              <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
+              <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
+              <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+              <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
+              <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
+              <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
+              </ul></details></li>
+            <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
+              <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
+              <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
+              <li><a href="./catalogo.html?tipo=solar">Solar</a></li>
+              <li><a href="./catalogo.html?tipo=local">Local</a></li>
+              <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
+              </ul></details></li>
+            <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
+                <li><a href="./index.html#municipios">Mapa de municipios</a></li>
+                <li><a href="./mapa.html">Mapa del sitio</a></li>
+              </ul></details></li>
+          </ul>
+        </div>
+      </div>
+      <a href="./index.html#municipios">Municipios</a>
+      <a href="./index.html#preguntas">Preguntas</a>
+      <a href="./index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-hero">
+      <img class="hero__foto" src="./assets/img/portada.jpg" alt=""
+           width="1600" height="1067" fetchpriority="high" decoding="async">
+      <span class="hero__velo"></span>
+      <div class="contenedor">
+        <div class="hero__texto">
+          <h1 id="titulo-hero">Encuentre su hogar en La Habana, su felicidad a la vista</h1>
+          <p class="hero__entrada">Venta y alquiler · Precios en USD · Sin dirección exacta publicada</p>
+        </div>
+
+        <form class="buscador" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
+          <label for="b-zona">Zona
+            <select id="b-zona" name="zona">
+              <option value="">Todas las zonas</option>
+            </select>
+          </label>
+          <label for="b-tipo">Tipo
+            <select id="b-tipo" name="tipo">
+              <option value="">Todos los tipos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="solar">Solar</option>
+              <option value="local">Local</option>
+              <option value="oficina">Oficina</option>
+            </select>
+          </label>
+          <label for="b-operacion">Operación
+            <select id="b-operacion" name="operacion">
+              <option value="">Venta y alquiler</option>
+              <option value="venta">Venta</option>
+              <option value="alquiler">Alquiler</option>
+            </select>
+          </label>
+          <label for="b-max">Precio máximo (USD)
+            <input type="number" id="b-max" name="max" min="0" step="500" inputmode="numeric" placeholder="Sin límite">
+          </label>
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+
+        <ul class="hero__cifras">
+          <li><strong id="cifra-inmuebles">0</strong><span>Inmuebles</span></li>
+          <li><strong id="cifra-zonas">0</strong><span>Zonas</span></li>
+          <li><strong id="cifra-venta">0</strong><span>En venta</span></li>
+          <li><strong id="cifra-alquiler">0</strong><span>En alquiler</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="banda contenedor" id="seccion-visitadas" aria-labelledby="titulo-visitadas">
+      <div class="titulo-seccion">
+        <div>
+          <p class="antetitulo">Las que más se miran</p>
+          <h2 id="titulo-visitadas">Las más visitadas</h2>
+        </div>
+        <a href="./catalogo.html">Ver todo el catálogo</a>
+      </div>
+
+      <div class="reel">
+        <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior">&#8249;</button>
+        <div class="reel__escena">
+          <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más visitadas"></div>
+        </div>
+        <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente">&#8250;</button>
+      </div>
+      <div class="reel__puntos" id="reel-puntos" role="group" aria-label="Elegir vivienda"></div>
+      <p class="reel__nota">El orden se actualiza con las visitas de cada ficha.</p>
+    </section>
+
+    <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <p class="antetitulo">Una muestra de lo que hay</p>
+            <h2 id="titulo-nuevos">Inmuebles disponibles</h2>
+          </div>
+          <a href="./catalogo.html">Ver todos</a>
+        </div>
+        <div id="recien-llegados" class="rejilla"></div>
+      </div>
+    </section>
+
+    <section class="banda" id="municipios" aria-labelledby="titulo-municipios">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <p class="antetitulo">Dónde buscar</p>
+            <h2 id="titulo-municipios">La Habana, municipio por municipio</h2>
+          </div>
+          <span class="conteo" id="conteo-zonas"></span>
+        </div>
+        <div class="zonas-bloque">
+          <div class="mapa">
+            <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
+            <p class="mapa__nota">Pulse un municipio para ver sus inmuebles; los números coinciden con la lista. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
+          </div>
+          <div class="zonas-lista" id="zonas-lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda" id="barrios" aria-labelledby="titulo-barrios">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <p class="antetitulo">Zona por zona</p>
+            <h2 id="titulo-barrios">Barrios de La Habana</h2>
+          </div>
+          <a href="./catalogo.html">Ver todos los inmuebles</a>
+        </div>
+        <div class="barrios-chips" id="barrios-chips"></div>
+      </div>
+    </section>
+
+    <section class="banda banda--alterna" id="como-funciona" aria-label="Sobre nosotros">
+      <div class="contenedor">
+        <div class="editorial">
+          <div>
+            <h2>Le acompañamos en todo el proceso</h2>
+            <p>Vender o alquilar una casa en La Habana no debería depender de la suerte. Aquí cada inmueble se publica con su precio, sus metros y sus cuartos a la vista, y cada consulta llega a la misma persona que lo conoce.</p>
+            <p>Sin formularios que se pierden ni comisiones escondidas: usted escribe, se acuerda una visita y decide con calma.</p>
+          </div>
+          <div>
+            <h2>Cómo funciona</h2>
+            <ul class="lista-pasos">
+              <li><strong>Busque</strong> por municipio, zona, tipo y precio hasta dar con lo que busca.</li>
+              <li><strong>Pregunte</strong> por WhatsApp con el ID del inmueble.</li>
+              <li><strong>Visite</strong>: la visita se acuerda con el propietario, en el día y la hora que convengan.</li>
+            </ul>
+            <a class="btn btn-secundario" href="./catalogo.html">Ver inmuebles disponibles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda contenedor" id="preguntas" aria-labelledby="titulo-faq">
+      <div class="titulo-seccion">
+        <div>
+          <p class="antetitulo">Antes de escribir</p>
+          <h2 id="titulo-faq">Preguntas frecuentes</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Los precios son en dólares?</summary>
+          <p>Sí. Todos los precios se publican en USD, tanto en la venta como en el alquiler. En los alquileres el importe es mensual.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pido una visita?</summary>
+          <p>Escriba por WhatsApp con el ID del inmueble (por ejemplo ID 001). La visita se acuerda con el propietario: entre los tres se fija el día y la hora, y se confirma antes de salir.</p>
+        </details>
+        <details>
+          <summary>¿Se publica la dirección exacta?</summary>
+          <p>No. En la web aparece la zona y el municipio; la dirección se da cuando la visita está confirmada, para proteger a quien vive en la casa.</p>
+        </details>
+        <details>
+          <summary>¿Qué significa que un inmueble esté reservado?</summary>
+          <p>Que hay una operación en marcha y no se están tomando nuevas visitas. Sigue visible para que sepa qué hay en el mercado, pero ya no se ofrece.</p>
+        </details>
+        <details>
+          <summary>¿Puedo preguntar desde fuera de Cuba?</summary>
+          <p>Sí. Se atiende por WhatsApp y se coordina con la persona que esté en La Habana para enseñar el inmueble.</p>
+        </details>
+        <details>
+          <summary>¿Cómo publico mi casa?</summary>
+          <p>Escríbanos por WhatsApp. Se revisan los datos, se toman las fotos y el inmueble se publica con su ID.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="banda" id="listados" aria-labelledby="titulo-listados">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <p class="antetitulo">Qué se puede encontrar</p>
+            <h2 id="titulo-listados">Listados residenciales</h2>
+          </div>
+          <a href="./catalogo.html">Ver todos los inmuebles</a>
+        </div>
+        <div class="listados" id="listados-lista"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="franja-imagen" aria-hidden="true">
+    <img class="franja-imagen__foto" src="./assets/img/franja.jpg" alt=""
+         width="1600" height="600" loading="lazy" decoding="async">
+    <span class="franja-imagen__velo"></span>
+  </div>
+
+  <footer class="sitio-pie" id="contacto">
+  <div class="pie-cta">
+    <div class="contenedor pie-cta__caja">
+      <div>
+        <h2>¿Busca casa o quiere vender la suya?</h2>
+        <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
+      </div>
+      <div class="pie-cta__botones">
+        <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie-cuerpo">
+    <div class="pie-columnas">
+      <div class="pie-marca-bloque">
+        <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+        <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+      </div>
+      <div>
+        <h2>Guía de La Habana</h2>
+        <ul class="pie-municipios">
+            <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
+            <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
+            <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
+            <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
+            <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
+            <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
+            <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
+            <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
+            <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
+            <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
+            <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+            <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
+            <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
+            <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inmuebles</h2>
+        <ul>
+          <li><a href="./catalogo.html">Catálogo completo</a></li>
+          <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+          <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+          <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
+          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/{{whatsapp}}">WhatsApp +53 5972 9996</a></li>
+          <li><a href="mailto:leynadshadow@gmail.com">leynadshadow@gmail.com</a></li>
+          <li>La Habana, Cuba</li>
+          <li>Lun a sáb · 9:00 a 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>&copy; {{anio}} {{marca.nombre}}</p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./mapa.html">Mapa del sitio</a> · <a href="./panel/">Acceso clientes</a></p>
+    </div>
+  </div>
+</footer>
+
+  <!--DATOS-->
+  <script type="module" src="./assets/js/portada.mjs"></script>
+  <script type="module" src="./assets/js/nav.mjs"></script>
+</body>
+</html>
