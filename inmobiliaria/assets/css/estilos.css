@@ -2674,3 +2674,60 @@ input:hover {
     columns: 2;
   }
 }
+
+/* ---------- Comparación: nivel y precios ---------- */
+
+.nivel {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nivel--alto {
+  background: var(--marca);
+  color: #fff;
+}
+
+.nivel--medio {
+  background: var(--acento);
+  color: #06222e;
+}
+
+.nivel--basico {
+  background: var(--borde);
+  color: var(--texto);
+}
+
+.comparar__puntos {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--tenue);
+  white-space: nowrap;
+}
+
+.comparar__al-mes {
+  font-size: 0.82rem;
+  color: var(--tenue);
+  font-weight: 400;
+}
+
+.comparar__fila-precio td {
+  font-size: 1.05rem;
+}
+
+.comparar__nota {
+  max-width: 74ch;
+  margin: 1.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--tenue);
+}
+
+.comparar__nota strong {
+  color: var(--texto);
+}
