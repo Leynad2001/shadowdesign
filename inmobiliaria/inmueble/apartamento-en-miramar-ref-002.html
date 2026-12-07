@@ -23,15 +23,15 @@
   <div class="aviso-demo" role="note">Contenido de demostración. Este inmueble es ficticio.</div>
   <div class="barra-superior">
     <div class="contenedor">
-      <span>Venta y alquiler en La Habana · Precios en USD</span>
-      <nav aria-label="Accesos rápidos"><a href="../catalogo.html">Ver inmuebles</a></nav>
+      <p class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a></p>
+      <a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <header class="sitio-cabecera">
     <a class="marca" href="../index.html">
       <img class="marca__logo" src="../assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
     </a>
-    <nav class="cabecera-nav" aria-label="Principal">
+    <nav class="cabecera-nav" id="menu-principal" aria-label="Principal">
       <a href="../index.html">Inicio</a>
       <div class="nav-rama" data-nav-rama>
         <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
@@ -75,6 +75,9 @@
       <a href="../index.html#preguntas">Preguntas</a>
       <a href="../index.html#contacto">Contacto</a>
     </nav>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </header>
   <main class="contenedor ficha" data-ficha data-ref="REF-002" data-id="002" data-titulo="Apartamento en Miramar">
     <nav class="migas" aria-label="Migas de pan"><a href="../index.html">Inicio</a> &rsaquo; <a href="../catalogo.html">Catálogo</a> &rsaquo; <span>Apartamento en Miramar</span></nav>

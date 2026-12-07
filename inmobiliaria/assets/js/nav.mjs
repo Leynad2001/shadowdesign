@@ -102,6 +102,51 @@ window.addEventListener('load', () => {
   setTimeout(recolocarAncla, 400);
 });
 
+// Menú compacto del móvil: la barra de navegación se guarda detrás del botón de
+// tres rayas y se despliega bajo la cabecera.
+function menuCompacto() {
+  const boton = document.querySelector('.menu-boton');
+  const nav = document.querySelector('.cabecera-nav');
+  if (!boton || !nav) return;
+
+  const alternar = (abrir) => {
+    const visible = abrir === undefined ? !nav.hasAttribute('data-abierto') : abrir;
+    nav.toggleAttribute('data-abierto', visible);
+    boton.setAttribute('aria-expanded', String(visible));
+    boton.setAttribute('aria-label', visible ? 'Cerrar menú' : 'Abrir menú');
+  };
+
+  boton.addEventListener('click', (evento) => {
+    evento.stopPropagation();
+    alternar();
+  });
+
+  nav.addEventListener('click', (evento) => {
+    if (evento.target.closest('a')) alternar(false);
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && nav.hasAttribute('data-abierto')) {
+      alternar(false);
+      boton.focus();
+    }
+  });
+
+  document.addEventListener('click', (evento) => {
+    if (!evento.target.closest('.sitio-cabecera')) alternar(false);
+  });
+
+  window.matchMedia?.('(min-width: 621px)').addEventListener?.('change', (evento) => {
+    if (evento.matches) alternar(false);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', menuCompacto);
+} else {
+  menuCompacto();
+}
+
 // Botones flotantes: WhatsApp y volver arriba. Se crean aquí para que estén en
 // todas las páginas sin repetir el marcado en cada plantilla.
 const SVG_WHATSAPP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.54 0-3.04-.41-4.35-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24z"/><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>';
