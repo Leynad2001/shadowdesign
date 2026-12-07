@@ -20,43 +20,31 @@
 
   <main class="panel">
     <article class="tarjeta ayuda-pagina">
-      <h1>Cómo crear el token de GitHub</h1>
-      <p>El panel no guarda los datos en ningún servidor propio: los escribe en el repositorio del sitio, en GitHub. Para eso necesita un <strong>token fino</strong> (fine-grained token) con permiso de contenido. Son cinco pasos y se hace una sola vez por navegador.</p>
+      <h1>Entrar al panel</h1>
+      <p>El panel es privado. Se entra con el <strong>usuario</strong> y la <strong>contraseña</strong> que entrega SHADOW DESIGN. No se publican aquí, y tampoco están escritos en el sitio: en el repositorio solo viaja la huella de cada usuario y el hash de la contraseña, así que nadie puede leerlos desde GitHub.</p>
 
       <div class="aviso-importante">
-        <h2>La seguridad real es la contraseña</h2>
-        <p>Este panel es una <strong>barrera de privacidad, no un sistema seguro</strong>. La contraseña y el token protegen el acceso, pero el sitio es estático y cualquiera con la contraseña o el token puede editar el catálogo. No lo uses para datos confidenciales ni desde equipos públicos. Si alguien conoce tu contraseña o tu token, cambia la contraseña y revoca el token en GitHub.</p>
+        <h2>Barrera de privacidad, no caja fuerte</h2>
+        <p>El sitio es estático y cualquiera puede descargar sus archivos. El panel <strong>oculta el catálogo de administración y limita quién entra</strong>, pero no es un sistema seguro: no lo uses para datos confidenciales ni desde equipos públicos. Cierra la sesión al terminar en un equipo que no sea tuyo.</p>
       </div>
 
-      <h2>Los cinco pasos</h2>
-      <ol class="pasos">
-        <li>
-          <strong>Abre los tokens finos.</strong> Entra en GitHub con la cuenta dueña del repositorio, abre tu foto de perfil y ve a <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens</em>. Pulsa <em>Generate new token</em>.
-        </li>
-        <li>
-          <strong>Nombra el token y ponle caducidad.</strong> Un nombre claro, por ejemplo «Panel inmobiliaria». Elige una caducidad (90 días o un año) y, en <em>Repository access</em>, marca <em>Only select repositories</em> y selecciona solo el repositorio del sitio.
-        </li>
-        <li>
-          <strong>Da permiso solo a Contents.</strong> En <em>Permissions → Repository permissions</em>, abre <em>Contents</em> y ponlo en <em>Read and write</em>. No hace falta ningún otro permiso; deja el resto sin tocar.
-        </li>
-        <li>
-          <strong>Genera y copia el token.</strong> Pulsa <em>Generate token</em> y copia el valor, que empieza por <code>github_pat_</code>. Solo se muestra una vez; si lo pierdes, crea otro y revoca el anterior.
-        </li>
-        <li>
-          <strong>Pégalo en el panel la primera vez.</strong> En la pantalla de acceso, escribe la contraseña, el token, una frase de paso (que debes recordar) y el usuario, el repositorio y la rama. El token se cifra con esa frase en este navegador; después solo hace falta la contraseña. Si el token caduca, repite estos pasos y vuelve a configurar el panel en este navegador.
-        </li>
-      </ol>
+      <h2>Qué se puede hacer desde el panel</h2>
+      <ul class="lista-ayuda">
+        <li><strong>Consultar el catálogo completo</strong>: inmuebles publicados, precios, estado, fotos y datos de cada uno.</li>
+        <li><strong>Buscar y filtrar</strong> por título, zona, ID o estado.</li>
+        <li><strong>Revisar la ficha</strong> de cada inmueble con sus servicios: gas de la calle, teléfono fijo, cisterna propia y cómo se comporta la electricidad en la zona.</li>
+      </ul>
+      <p>El panel no publica cambios: los datos del sitio se actualizan desde SHADOW DESIGN. Si necesitas cambiar un precio, retirar un inmueble o añadir uno nuevo, escribe y se hace en el sitio.</p>
 
       <h2>Si algo falla</h2>
       <ul class="lista-ayuda">
-        <li><strong>«El token no es válido o caducó».</strong> Revisa que el token siga activo y que tenga <em>Contents: Read and write</em> sobre ese repositorio. Si caducó, crea otro y vuelve a configurar el panel.</li>
-        <li><strong>«Sin conexión con GitHub».</strong> Comprueba la conexión a internet y vuelve a intentar. No se guarda nada a medias: o entra todo en un solo cambio, o no entra nada.</li>
-        <li><strong>«Otro dispositivo guardó antes».</strong> Alguien cambió el catálogo desde otro equipo. Vuelve a cargar los datos y repite la edición.</li>
-        <li><strong>«No se encontró datos/inmuebles.json».</strong> El usuario, el repositorio o la rama no son los correctos, o el token no tiene acceso a ese repositorio.</li>
+        <li><strong>«Usuario o contraseña incorrectos».</strong> Revisa mayúsculas y que no haya espacios de más. Si sigue igual, pide la contraseña a SHADOW DESIGN.</li>
+        <li><strong>«No se pudo leer la lista de usuarios».</strong> Suele ser falta de conexión o una versión vieja en caché. Recarga con Ctrl+F5.</li>
+        <li><strong>La sesión se cierra sola.</strong> La sesión vive solo en la pestaña: al cerrarla hay que volver a entrar.</li>
       </ul>
 
-      <h2>Qué hace el panel con las fotos</h2>
-      <p>Al subir una foto se reduce a 1600 px y se guarda también una miniatura de 640 px. Al volver a codificarla se pierden todos los metadatos, incluidos la fecha y el GPS. La primera foto de la lista es la principal. Al marcar un inmueble como vendido, su página sale del sitio; al borrarlo, se quitan también sus fotos del repositorio.</p>
+      <h2>Cómo se cambia la contraseña</h2>
+      <p>Lo hace SHADOW DESIGN: se ejecuta <code>node herramientas/crear-usuarios.mjs</code> con la contraseña nueva en la variable <code>PANEL_CLAVE</code> y se vuelve a publicar el panel. La contraseña anterior deja de servir en ese momento.</p>
 
       <p class="pie"><a href="./index.html">Volver al acceso del panel</a></p>
     </article>

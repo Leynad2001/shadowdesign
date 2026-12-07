@@ -124,6 +124,26 @@
               <input id="f-plantas" name="plantas" type="number" min="0" step="1" inputmode="numeric">
             </div>
             <div class="campo">
+              <label for="f-electricidad">Electricidad en la zona</label>
+              <select id="f-electricidad" name="electricidad">
+                <option value="estable">Estable</option>
+                <option value="frecuentes">Cortes frecuentes</option>
+                <option value="constantes">Apagones constantes</option>
+              </select>
+            </div>
+            <label class="casilla" for="f-gas">
+              <input id="f-gas" name="gasCalle" type="checkbox">
+              <span>Gas de la calle</span>
+            </label>
+            <label class="casilla" for="f-telefono">
+              <input id="f-telefono" name="telefonoFijo" type="checkbox">
+              <span>Teléfono fijo</span>
+            </label>
+            <label class="casilla" for="f-cisterna">
+              <input id="f-cisterna" name="cisterna" type="checkbox">
+              <span>Cisterna propia</span>
+            </label>
+            <div class="campo">
               <label for="f-asesor">Asesor</label>
               <input id="f-asesor" name="asesor" type="text" required>
             </div>

@@ -3,6 +3,7 @@
 export const ESTADOS = ['disponible', 'reservado', 'vendido'];
 export const TIPOS = ['casa', 'apartamento', 'solar', 'local', 'oficina'];
 export const OPERACIONES = ['venta', 'alquiler'];
+export const ELECTRICIDAD = ['estable', 'frecuentes', 'constantes'];
 
 const REFERENCIA = /^REF-\d{3}$/;
 
@@ -50,6 +51,14 @@ export function validarInmueble(inmueble, { refs = new Set(), demo = false } = {
   }
   if (!Array.isArray(dato.caracteristicas)) {
     errores.push(`${prefijo} características debe ser una lista.`);
+  }
+  for (const campo of ['gasCalle', 'telefonoFijo', 'cisterna']) {
+    if (dato[campo] !== undefined && typeof dato[campo] !== 'boolean') {
+      errores.push(`${prefijo} ${campo} debe ser verdadero o falso.`);
+    }
+  }
+  if (dato.electricidad !== undefined && !ELECTRICIDAD.includes(dato.electricidad)) {
+    errores.push(`${prefijo} electricidad debe ser uno de: ${ELECTRICIDAD.join(', ')}.`);
   }
   if (typeof dato.descripcion !== 'string' || !dato.descripcion.trim()) {
     errores.push(`${prefijo} falta la descripción.`);

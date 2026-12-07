@@ -2,10 +2,9 @@
 // GitHub. Se sirve en `sitio/panel/`, así que los módulos compartidos llegan
 // por `../assets/js/`.
 
-import { cargar as cargarGitHub, guardar as guardarGitHub, leerArchivo as leerArchivoGitHub } from './api-github.mjs';
 import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
 import { procesarArchivo } from './fotos.mjs';
-import { validarCatalogo } from '../assets/js/modelo.mjs';
+import { validarCatalogo, ELECTRICIDAD } from '../assets/js/modelo.mjs?v=4';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
 
 const SESION = 'inmob_sesion';
@@ -34,26 +33,11 @@ let guardando = false;
 function leerSesion() {
   try {
     const datos = JSON.parse(sessionStorage.getItem(SESION) || 'null');
-    if (!datos || !datos.token || !datos.usuario || !datos.repo) return null;
+    if (!datos || !datos.usuario || !datos.rol) return null;
     return datos;
   } catch {
     return null;
   }
-}
-
-function transporteGitHub() {
-  const comun = {
-    token: sesion.token,
-    owner: sesion.usuario,
-    repo: sesion.repo,
-    branch: sesion.rama
-  };
-  return {
-    nombre: 'github',
-    cargar: () => cargarGitHub(comun),
-    guardar: (archivos) => guardarGitHub({ ...comun, archivos }),
-    leerArchivo: (ruta) => leerArchivoGitHub({ ...comun, ruta })
-  };
 }
 
 const transporteLocal = {
@@ -62,6 +46,30 @@ const transporteLocal = {
   guardar: (archivos) => guardarLocal(archivos),
   leerArchivo: (ruta) => leerArchivoLocal(ruta)
 };
+
+function transportePublico() {
+  // El catálogo publicado viaja dentro del propio sitio: no depende de GitHub
+  // ni de un token, y funciona igual en local y en Pages.
+  const datos = new URL('../datos/inmuebles.json', location.href).href;
+  const fotos = new URL('../fotos/', location.href).href;
+  return {
+    nombre: 'publico',
+    cargar: async () => {
+      const res = await fetch(datos, { cache: 'no-store' });
+      if (!res.ok) throw new Error('No se pudo leer el catálogo publicado.');
+      const json = await res.json();
+      return { inmuebles: json.inmuebles || [] };
+    },
+    guardar: async () => {
+      throw new Error('Modo consulta: los cambios se publican desde SHADOW DESIGN.');
+    },
+    leerArchivo: async (ruta) => {
+      const res = await fetch(`${fotos}${ruta}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('No se pudo leer la foto.');
+      return new Uint8Array(await res.arrayBuffer());
+    }
+  };
+}
 
 function normalizar(texto) {
   return String(texto == null ? '' : texto)
@@ -220,6 +228,10 @@ function inmuebleVacio() {
     banos: 0,
     metros: 0,
     plantas: 0,
+    gasCalle: false,
+    telefonoFijo: false,
+    cisterna: false,
+    electricidad: 'frecuentes',
     caracteristicas: [],
     descripcion: '',
     fotos: [],
@@ -244,6 +256,10 @@ function escribirFicha(inmueble) {
   $('f-banos').value = Number.isFinite(inmueble.banos) ? inmueble.banos : 0;
   $('f-metros').value = Number.isFinite(inmueble.metros) ? inmueble.metros : 0;
   $('f-plantas').value = Number.isFinite(inmueble.plantas) ? inmueble.plantas : 0;
+  $('f-electricidad').value = ELECTRICIDAD.includes(inmueble.electricidad) ? inmueble.electricidad : 'frecuentes';
+  $('f-gas').checked = inmueble.gasCalle === true;
+  $('f-telefono').checked = inmueble.telefonoFijo === true;
+  $('f-cisterna').checked = inmueble.cisterna === true;
   $('f-caracteristicas').value = Array.isArray(inmueble.caracteristicas)
     ? inmueble.caracteristicas.join(', ')
     : '';
@@ -270,6 +286,10 @@ function leerFicha() {
     banos: entero($('f-banos').value),
     metros: entero($('f-metros').value),
     plantas: entero($('f-plantas').value),
+    gasCalle: $('f-gas').checked,
+    telefonoFijo: $('f-telefono').checked,
+    cisterna: $('f-cisterna').checked,
+    electricidad: $('f-electricidad').value,
     caracteristicas: $('f-caracteristicas').value
       .split(',')
       .map((texto) => texto.trim())
@@ -563,10 +583,15 @@ function mostrarModo() {
     chip.textContent = 'Modo local (sin conexión)';
     chip.hidden = false;
     $('btn-salir').hidden = true;
-  } else {
-    chip.hidden = true;
-    $('sesion-repo').textContent = `${sesion.usuario}/${sesion.repo} · ${sesion.rama}`;
-    $('btn-salir').hidden = false;
+    return;
+  }
+  chip.textContent = sesion.rol === 'admin' ? 'Admin' : 'Consulta';
+  chip.hidden = false;
+  $('sesion-repo').textContent = sesion.usuario;
+  $('btn-salir').hidden = false;
+  for (const id of ['btn-guardar', 'btn-vendido', 'btn-borrar', 'btn-nuevo']) {
+    const boton = $(id);
+    if (boton) boton.disabled = true;
   }
 }
 
@@ -574,6 +599,13 @@ function conectar() {
   opciones($('f-tipo'), TIPOS);
   opciones($('f-estado'), ESTADOS);
   mostrarModo();
+
+  if (transporte.nombre === 'publico') {
+    const aviso = document.createElement('p');
+    aviso.className = 'aviso-solo-lectura';
+    aviso.textContent = 'Modo consulta: puedes revisar el catálogo y los datos de cada inmueble. Los cambios se publican desde SHADOW DESIGN.';
+    $('estado-panel').before(aviso);
+  }
 
   $('buscar').addEventListener('input', pintarLista);
   $('filtro-estado').addEventListener('change', pintarLista);
@@ -626,7 +658,7 @@ async function arrancar() {
     location.replace('./index.html');
     return;
   }
-  transporte = transporteGitHub();
+  transporte = transportePublico();
   conectar();
 }
 

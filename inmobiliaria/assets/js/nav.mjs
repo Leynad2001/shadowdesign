@@ -87,3 +87,17 @@ if (document.readyState === 'loading') {
 } else {
   iniciar();
 }
+
+// Si se entra directo a un ancla, el contenido se pinta después y el navegador
+// se queda a mitad de camino. Se recoloca al terminar de cargar.
+function recolocarAncla() {
+  const id = location.hash;
+  if (!id || id === '#') return;
+  const destino = document.querySelector(id);
+  if (destino) destino.scrollIntoView({ block: 'start' });
+}
+
+window.addEventListener('load', () => {
+  recolocarAncla();
+  setTimeout(recolocarAncla, 400);
+});

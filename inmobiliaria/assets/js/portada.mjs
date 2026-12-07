@@ -2,7 +2,7 @@
 // Los datos llegan embebidos por el generador en `window.INMUEBLES`.
 import { disponibles, municipiosDisponibles, zonasDisponibles } from './filtros.mjs';
 import { tarjetaHTML } from './tarjeta.mjs';
-import { escaparAtributo, escaparHtml } from './html.mjs';
+import { escaparAtributo, escaparHtml, variante640 } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
@@ -187,13 +187,28 @@ function pintarBarrios() {
     const nombre = String(inmueble.zona || inmueble.municipio || '').trim();
     if (!nombre) continue;
     const clave = slugBarrio(nombre);
-    const actual = mapa.get(clave) || { nombre, slug: clave, total: 0 };
+    const actual = mapa.get(clave) || { nombre, slug: clave, total: 0, ref: '', foto: '' };
     actual.total += 1;
+    const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
+    if (!actual.foto && inmueble.ref && fotos.length > 0) {
+      actual.ref = inmueble.ref;
+      actual.foto = variante640(fotos[0]);
+    }
     mapa.set(clave, actual);
   }
 
   contenedor.innerHTML = [...mapa.values()]
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
-    .map((b) => `<a class="barrio-chip" href="./barrio/${escaparAtributo(b.slug)}.html"><span>${escaparHtml(b.nombre)}</span><em>${b.total}</em></a>`)
+    .map((b) => {
+      const cuenta = b.total === 1 ? '1 inmueble' : `${b.total} inmuebles`;
+      const imagen = b.foto
+        ? `<img src="./fotos/${escaparAtributo(b.ref)}/${escaparAtributo(b.foto)}" alt="${escaparAtributo(b.nombre)}, La Habana" loading="lazy" width="640" height="480">`
+        : '';
+      return `<a class="barrio-tarjeta${b.foto ? '' : ' barrio-tarjeta--sin-foto'}" href="./barrio/${escaparAtributo(b.slug)}.html">
+        ${imagen}
+        <span class="barrio-tarjeta__velo"></span>
+        <span class="barrio-tarjeta__texto"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>
+      </a>`;
+    })
     .join('');
 }

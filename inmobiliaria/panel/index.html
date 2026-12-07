@@ -11,54 +11,17 @@
 <body>
   <main class="acceso">
     <h1>Panel de la inmobiliaria</h1>
-    <p class="entrada">Este panel es privado. Entra con tu contraseña para dar de alta, editar y retirar inmuebles.</p>
+    <p class="entrada">Este panel es privado. Entra con tu usuario y tu contraseña para consultar el catálogo.</p>
 
     <form id="form-acceso" class="tarjeta" novalidate>
       <div class="campo">
-        <label for="contrasena">Contraseña</label>
-        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       </div>
 
-      <div id="primer-uso" hidden>
-        <p class="nota">Primer uso: se guarda en este navegador la contraseña (como hash) y el token de GitHub cifrado con tu frase de paso. Nada viaja a ningún servidor.</p>
-
-        <div class="campo">
-          <label for="contrasena2">Repite la contraseña</label>
-          <input id="contrasena2" name="contrasena2" type="password" autocomplete="new-password">
-        </div>
-
-        <div class="campo">
-          <label for="token">Token de GitHub</label>
-          <input id="token" name="token" type="password" autocomplete="off" spellcheck="false">
-          <p class="ayuda">Un token fino con permiso de contenido sobre el repositorio. Las instrucciones están en <a href="./ayuda.html">la ayuda</a>.</p>
-        </div>
-
-        <div class="campo">
-          <label for="frase">Frase de paso</label>
-          <input id="frase" name="frase" type="password" autocomplete="new-password">
-          <p class="ayuda">Cifra el token. Sin ella no se puede recuperar; apúntala en un lugar seguro.</p>
-        </div>
-
-        <div class="campo">
-          <label for="frase2">Repite la frase de paso</label>
-          <input id="frase2" name="frase2" type="password" autocomplete="new-password">
-        </div>
-
-        <fieldset class="grupo">
-          <legend>Repositorio de los datos</legend>
-          <div class="campo">
-            <label for="usuario">Usuario de GitHub</label>
-            <input id="usuario" name="usuario" type="text" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="campo">
-            <label for="repo">Repositorio</label>
-            <input id="repo" name="repo" type="text" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="campo">
-            <label for="rama">Rama</label>
-            <input id="rama" name="rama" type="text" autocomplete="off" spellcheck="false" value="main">
-          </div>
-        </fieldset>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
       </div>
 
       <button type="submit" id="entrar">Entrar</button>
@@ -67,43 +30,29 @@
 
     <p class="pie">
       ¿Problemas para entrar? <a href="./ayuda.html">Ayuda del panel</a>.
-      <span id="olvidar-zona" hidden>· <button type="button" id="olvidar" class="enlace">Borrar los datos de este navegador</button></span>
+      <span id="olvidar-zona" hidden>· <button type="button" id="olvidar" class="enlace">Salir de este navegador</button></span>
     </p>
   </main>
 
   <script type="module">
-    import {
-      derivarClave,
-      cifrar,
-      descifrar,
-      hashContrasena,
-      verificarContrasena,
-      nuevoSalt
-    } from './boveda.mjs';
-    import { esLocal } from './api-local.mjs';
+    import { huellaUsuario, verificarContrasena } from './boveda.mjs?v=5';
+    import { esLocal } from './api-local.mjs?v=3';
 
-    // Si hay servidor local, no hace falta contraseña ni token: se entra directo.
+    // Con el servidor de desarrollo se entra directo, sin contraseña.
     esLocal().then((local) => {
       if (local) location.replace('./panel.html');
     });
 
-    const CLAVE = 'inmob_clave';
-    const BOVEDA = 'inmob_boveda';
-    const FRASE = 'inmob_frase';
-    const REPO = 'inmob_repo';
     const SESION = 'inmob_sesion';
+    const USUARIOS = new URL('./usuarios.json', location.href).href;
 
     const form = document.getElementById('form-acceso');
-    const primerUso = document.getElementById('primer-uso');
     const estado = document.getElementById('estado');
-    const olvidarZona = document.getElementById('olvidar-zona');
     const boton = document.getElementById('entrar');
+    const olvidarZona = document.getElementById('olvidar-zona');
 
-    const esPrimerUso = !localStorage.getItem(CLAVE);
-    primerUso.hidden = !esPrimerUso;
-    olvidarZona.hidden = esPrimerUso;
+    olvidarZona.hidden = !sessionStorage.getItem(SESION);
 
-    // Si ya hay una sesión abierta en esta pestaña, se va directo al panel.
     if (sessionStorage.getItem(SESION)) {
       location.replace('./panel.html');
     }
@@ -113,125 +62,57 @@
       estado.dataset.tipo = tipo;
     }
 
-    function leerClave() {
-      try {
-        return JSON.parse(localStorage.getItem(CLAVE));
-      } catch {
-        return null;
-      }
+    let listaUsuarios = null;
+
+    async function leerUsuarios() {
+      if (listaUsuarios) return listaUsuarios;
+      const res = await fetch(USUARIOS, { cache: 'no-store' });
+      if (!res.ok) throw new Error('no se pudo leer la lista de usuarios');
+      const datos = await res.json();
+      if (!datos || !Array.isArray(datos.usuarios)) throw new Error('la lista de usuarios no es válida');
+      listaUsuarios = datos;
+      return datos;
     }
 
     form.addEventListener('submit', async (evento) => {
       evento.preventDefault();
       boton.disabled = true;
       try {
+        const usuario = document.getElementById('usuario').value.trim().toLowerCase();
         const contrasena = document.getElementById('contrasena').value;
-        if (!contrasena) {
-          avisar('Escribe la contraseña.', 'error');
+        if (!usuario || !contrasena) {
+          avisar('Escribe el usuario y la contraseña.', 'error');
           return;
         }
 
-        if (esPrimerUso) {
-          await configurar(contrasena);
-        } else {
-          await entrar(contrasena);
+        avisar('Comprobando…', 'info');
+        const datos = await leerUsuarios();
+        // El nombre de usuario tampoco se guarda en claro: se busca su huella.
+        const huella = await huellaUsuario(usuario);
+        const fila = datos.usuarios.find((u) => u.usuario === huella);
+
+        // Se comprueba siempre, exista o no el usuario, para no delatar cuáles hay.
+        const correcta = fila
+          ? await verificarContrasena(contrasena, fila.sal, fila.hash, datos.iteraciones || 150000)
+          : await verificarContrasena(contrasena, 'AAAAAAAAAAAAAAAAAAAAAA==', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', datos.iteraciones || 150000);
+
+        if (!fila || !correcta) {
+          avisar('Usuario o contraseña incorrectos.', 'error');
+          return;
         }
+
+        sessionStorage.setItem(SESION, JSON.stringify({ usuario, huella: fila.usuario, rol: fila.rol || 'consulta' }));
+        form.reset();
+        avisar('Acceso correcto. Abriendo el panel…', 'ok');
+        location.replace('./panel.html');
       } catch (error) {
-        avisar(`No se pudo completar: ${error.message}`, 'error');
+        avisar(`No se pudo entrar: ${error.message}.`, 'error');
       } finally {
         boton.disabled = false;
       }
     });
 
-    async function configurar(contrasena) {
-      const contrasena2 = document.getElementById('contrasena2').value;
-      const token = document.getElementById('token').value.trim();
-      const frase = document.getElementById('frase').value;
-      const frase2 = document.getElementById('frase2').value;
-      const usuario = document.getElementById('usuario').value.trim();
-      const repo = document.getElementById('repo').value.trim();
-      const rama = document.getElementById('rama').value.trim() || 'main';
-
-      if (contrasena.length < 8) {
-        avisar('La contraseña debe tener al menos 8 caracteres.', 'error');
-        return;
-      }
-      if (contrasena !== contrasena2) {
-        avisar('Las dos contraseñas no coinciden.', 'error');
-        return;
-      }
-      if (!token) {
-        avisar('Falta el token de GitHub.', 'error');
-        return;
-      }
-      if (frase.length < 8) {
-        avisar('La frase de paso debe tener al menos 8 caracteres.', 'error');
-        return;
-      }
-      if (frase !== frase2) {
-        avisar('Las dos frases de paso no coinciden.', 'error');
-        return;
-      }
-      if (!usuario || !repo) {
-        avisar('Faltan el usuario y el repositorio de GitHub.', 'error');
-        return;
-      }
-
-      const saltHash = nuevoSalt();
-      const saltClave = nuevoSalt();
-      const hash = await hashContrasena(contrasena, saltHash);
-      const claveContrasena = await derivarClave(contrasena, saltClave);
-      const fraseCifrada = await cifrar(frase, claveContrasena);
-
-      const saltBoveda = nuevoSalt();
-      const claveBoveda = await derivarClave(frase, saltBoveda);
-      const tokenCifrado = await cifrar(token, claveBoveda);
-
-      localStorage.setItem(CLAVE, JSON.stringify({ salt: saltHash, saltClave, hash }));
-      localStorage.setItem(FRASE, JSON.stringify(fraseCifrada));
-      localStorage.setItem(BOVEDA, JSON.stringify({ salt: saltBoveda, paquete: tokenCifrado }));
-      localStorage.setItem(REPO, JSON.stringify({ usuario, repo, rama }));
-      sessionStorage.setItem(SESION, JSON.stringify({ token, usuario, repo, rama }));
-
-      avisar('Acceso configurado. Abriendo el panel…', 'ok');
-      form.reset();
-      location.replace('./panel.html');
-    }
-
-    async function entrar(contrasena) {
-      const conf = leerClave();
-      if (!conf) {
-        avisar('No hay acceso configurado en este navegador. Recarga la página.', 'error');
-        return;
-      }
-      const correcta = await verificarContrasena(contrasena, conf.salt, conf.hash);
-      if (!correcta) {
-        avisar('Contraseña incorrecta.', 'error');
-        return;
-      }
-
-      const claveContrasena = await derivarClave(contrasena, conf.saltClave);
-      const frase = await descifrar(JSON.parse(localStorage.getItem(FRASE)), claveContrasena);
-      const boveda = JSON.parse(localStorage.getItem(BOVEDA));
-      const token = await descifrar(boveda.paquete, await derivarClave(frase, boveda.salt));
-      const repo = JSON.parse(localStorage.getItem(REPO) || '{}');
-
-      sessionStorage.setItem(SESION, JSON.stringify({
-        token,
-        usuario: repo.usuario || '',
-        repo: repo.repo || '',
-        rama: repo.rama || 'main'
-      }));
-
-      form.reset();
-      avisar('Acceso correcto. Abriendo el panel…', 'ok');
-      location.replace('./panel.html');
-    }
-
     document.getElementById('olvidar').addEventListener('click', () => {
-      const seguro = confirm('Se borrarán la contraseña, la frase y el token guardados en este navegador. ¿Continuar?');
-      if (!seguro) return;
-      for (const llave of [CLAVE, BOVEDA, FRASE, REPO]) localStorage.removeItem(llave);
       sessionStorage.removeItem(SESION);
       location.reload();
     });
