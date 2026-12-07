@@ -40,23 +40,41 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   const candidatas = disponibles(datos).slice(0, CANDIDATAS);
   if (candidatas.length === 0) return null;
 
-  const visitas = await leerVisitas(candidatas.map((i) => i.ref)).catch(() => ({}));
-  const porVisitas = (a, b) => (Number(visitas[b.ref]) || 0) - (Number(visitas[a.ref]) || 0);
   const porBuscada = (a, b) => (b.masBuscada ? 1 : 0) - (a.masBuscada ? 1 : 0);
   const porAlta = (a, b) => (Date.parse(String(b.alta || '')) || 0) - (Date.parse(String(a.alta || '')) || 0);
+  const ordenar = (v) => [...candidatas]
+    .sort((a, b) => ((Number(v[b.ref]) || 0) - (Number(v[a.ref]) || 0)) || porBuscada(a, b) || porAlta(a, b))
+    .slice(0, MAXIMO);
 
-  const lista = [...candidatas].sort((a, b) => porVisitas(a, b) || porBuscada(a, b) || porAlta(a, b)).slice(0, MAXIMO);
-
-  pista.innerHTML = lista.map((i) => tarjetaReel(i, visitas[i.ref] ?? null)).join('');
-
-  const tarjetas = [...pista.querySelectorAll('.reel__tarjeta')];
+  let tarjetas = [];
+  let ordenActual = '';
   const puntos = document.getElementById('reel-puntos');
   let activo = 0;
   let temporizador = null;
   const reducido = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  if (puntos) {
-    puntos.innerHTML = tarjetas.map((_, i) => `<button type="button" class="reel__punto" aria-label="Ir a la casa ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+  function colocar(lista, visitas) {
+    pista.innerHTML = lista.map((i) => tarjetaReel(i, visitas[i.ref] ?? null)).join('');
+    tarjetas = [...pista.querySelectorAll('.reel__tarjeta')];
+    ordenActual = lista.map((i) => i.ref).join('|');
+
+    if (puntos) {
+      puntos.innerHTML = tarjetas.map((_, i) => `<button type="button" class="reel__punto" aria-label="Ir a la casa ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+    }
+
+    tarjetas.forEach((tarjeta, i) => {
+      tarjeta.addEventListener('click', (evento) => {
+        if (i !== activo) {
+          evento.preventDefault();
+          irA(i);
+          arrancar();
+        }
+      });
+    });
+
+    activo = 0;
+    pintar();
+    arrancar();
   }
 
   function pintar() {
@@ -111,16 +129,6 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
     arrancar();
   });
 
-  tarjetas.forEach((tarjeta, i) => {
-    tarjeta.addEventListener('click', (evento) => {
-      if (i !== activo) {
-        evento.preventDefault();
-        irA(i);
-        arrancar();
-      }
-    });
-  });
-
   pista.addEventListener('keydown', (evento) => {
     if (evento.key === 'ArrowRight') { evento.preventDefault(); siguiente(); arrancar(); }
     if (evento.key === 'ArrowLeft') { evento.preventDefault(); anterior(); arrancar(); }
@@ -148,7 +156,23 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
     else arrancar();
   });
 
-  pintar();
-  arrancar();
+  colocar(ordenar({}), {});
+
+  const visitas = await leerVisitas(candidatas.map((i) => i.ref)).catch(() => ({}));
+  const lista = ordenar(visitas);
+  if (lista.map((i) => i.ref).join('|') !== ordenActual) {
+    colocar(lista, visitas);
+  } else {
+    tarjetas.forEach((tarjeta, i) => {
+      const foto = tarjeta.querySelector('.reel__foto');
+      const valor = visitas[lista[i].ref];
+      if (!foto || !Number.isFinite(Number(valor))) return;
+      const texto = formatearVisitas(valor);
+      const previo = foto.querySelector('.reel__visitas');
+      if (previo) previo.textContent = texto;
+      else foto.insertAdjacentHTML('beforeend', `<span class="reel__visitas">${escaparHtml(texto)}</span>`);
+    });
+  }
+
   return { total: tarjetas.length, irA };
 }
