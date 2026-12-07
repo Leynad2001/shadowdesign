@@ -7,6 +7,10 @@ import { leerVisitas, formatearVisitas } from './visitas.mjs';
 const MAXIMO = 5;
 const CANDIDATAS = 12;
 const ESPERA = 5000;
+// En el móvil la tarjeta es más pequeña y se lee de un vistazo: si el reel
+// tarda lo mismo que en el ordenador parece congelado. Avanza más seguido.
+const ESPERA_MOVIL = 3500;
+const pantallaMovil = globalThis.matchMedia?.('(max-width: 620px)');
 
 function tarjetaReel(inmueble, visitas) {
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
@@ -111,7 +115,7 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   function arrancar() {
     if (reducido || tarjetas.length < 2) return;
     parar();
-    temporizador = setInterval(siguiente, ESPERA);
+    temporizador = setInterval(siguiente, pantallaMovil?.matches ? ESPERA_MOVIL : ESPERA);
   }
 
   function parar() {
@@ -144,13 +148,20 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
     else if (salto >= 40) anterior();
     arrancar();
   });
+  pista.addEventListener('pointercancel', () => { inicio = null; arrancar(); });
   pista.addEventListener('pointerleave', () => { inicio = null; arrancar(); });
 
+  // En pantallas táctiles, tocar el reel dispara mouseenter y el puntero se
+  // queda «encima» para siempre: el reel no vuelve a arrancar. La pausa al
+  // pasar el ratón solo tiene sentido donde hay ratón de verdad.
+  const hayRaton = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
   const caja = document.getElementById('reel');
-  caja?.addEventListener('mouseenter', parar);
-  caja?.addEventListener('mouseleave', arrancar);
-  caja?.addEventListener('focusin', parar);
-  caja?.addEventListener('focusout', arrancar);
+  if (hayRaton) {
+    caja?.addEventListener('mouseenter', parar);
+    caja?.addEventListener('mouseleave', arrancar);
+    caja?.addEventListener('focusin', parar);
+    caja?.addEventListener('focusout', arrancar);
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) parar();
     else arrancar();

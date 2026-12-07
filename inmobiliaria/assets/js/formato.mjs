@@ -77,6 +77,11 @@ export function coincide(inmueble, filtros = {}) {
     }
   }
 
+  if (f.gas === true && dato.gasCalle !== true) return false;
+  if (f.telefono === true && dato.telefonoFijo !== true) return false;
+  if (f.cisterna === true && dato.cisterna !== true) return false;
+  if (f.electricidad && normalizar(dato.electricidad) !== normalizar(f.electricidad)) return false;
+
   if (f.q && String(f.q).trim() !== '') {
     const qNorm = normalizar(f.q);
     const texto = `${dato.titulo || ''} ${dato.zona || ''} ${dato.descripcion || ''}`;

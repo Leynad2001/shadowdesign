@@ -152,10 +152,14 @@
               <label for="f-alta">Fecha de publicación</label>
               <input id="f-alta" name="alta" type="date">
             </div>
-            <div class="campo campo-ancho">
-              <label for="f-caracteristicas">Características (separadas por comas)</label>
-              <input id="f-caracteristicas" name="caracteristicas" type="text" placeholder="patio, parqueo, terraza">
-            </div>
+            <fieldset class="bloque campo-ancho">
+              <legend>Características</legend>
+              <div id="f-caracteristicas" class="casillas-rejilla"></div>
+              <div class="campo">
+                <label for="f-caracteristicas-otras">Otras características (separadas por comas)</label>
+                <input id="f-caracteristicas-otras" name="caracteristicasOtras" type="text" placeholder="chimenea, estudio">
+              </div>
+            </fieldset>
             <div class="campo campo-ancho">
               <label for="f-descripcion">Descripción</label>
               <textarea id="f-descripcion" name="descripcion" rows="5" required></textarea>

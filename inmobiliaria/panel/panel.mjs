@@ -4,7 +4,7 @@
 
 import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
 import { procesarArchivo } from './fotos.mjs';
-import { validarCatalogo, ELECTRICIDAD } from '../assets/js/modelo.mjs?v=4';
+import { validarCatalogo, ELECTRICIDAD, CARACTERISTICAS_COMUNES } from '../assets/js/modelo.mjs?v=5';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
 
 const SESION = 'inmob_sesion';
@@ -244,6 +244,17 @@ function inmuebleVacio() {
   };
 }
 
+const normalizarTexto = (texto) => String(texto || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+function pintarCaracteristicas() {
+  const caja = $('f-caracteristicas');
+  if (!caja || caja.children.length > 0) return;
+  caja.innerHTML = CARACTERISTICAS_COMUNES.map((nombre, i) => {
+    const id = `f-c-${i}`;
+    return `<label class="casilla" for="${id}"><input id="${id}" name="c" type="checkbox" value="${nombre}"><span>${nombre}</span></label>`;
+  }).join('');
+}
+
 function escribirFicha(inmueble) {
   $('f-ref').value = idPublico(inmueble.ref);
   $('f-titulo').value = inmueble.titulo || '';
@@ -260,9 +271,15 @@ function escribirFicha(inmueble) {
   $('f-gas').checked = inmueble.gasCalle === true;
   $('f-telefono').checked = inmueble.telefonoFijo === true;
   $('f-cisterna').checked = inmueble.cisterna === true;
-  $('f-caracteristicas').value = Array.isArray(inmueble.caracteristicas)
-    ? inmueble.caracteristicas.join(', ')
-    : '';
+  const caracteristicas = Array.isArray(inmueble.caracteristicas) ? inmueble.caracteristicas.map((c) => String(c)) : [];
+  const conocidas = new Set(CARACTERISTICAS_COMUNES.map(normalizarTexto));
+  const marcadas = new Set(caracteristicas.map(normalizarTexto));
+  for (const casilla of document.querySelectorAll('#f-caracteristicas input[type="checkbox"]')) {
+    casilla.checked = marcadas.has(normalizarTexto(casilla.value));
+  }
+  $('f-caracteristicas-otras').value = caracteristicas
+    .filter((texto) => !conocidas.has(normalizarTexto(texto)))
+    .join(', ');
   $('f-descripcion').value = inmueble.descripcion || '';
   $('f-destacado').checked = inmueble.destacado === true;
   $('f-masbuscada').checked = inmueble.masBuscada === true;
@@ -290,10 +307,10 @@ function leerFicha() {
     telefonoFijo: $('f-telefono').checked,
     cisterna: $('f-cisterna').checked,
     electricidad: $('f-electricidad').value,
-    caracteristicas: $('f-caracteristicas').value
-      .split(',')
-      .map((texto) => texto.trim())
-      .filter(Boolean),
+    caracteristicas: [
+      ...[...document.querySelectorAll('#f-caracteristicas input[type="checkbox"]:checked')].map((casilla) => casilla.value),
+      ...$('f-caracteristicas-otras').value.split(',').map((texto) => texto.trim()).filter(Boolean)
+    ].filter((valor, i, lista) => lista.findIndex((otro) => normalizarTexto(otro) === normalizarTexto(valor)) === i),
     descripcion: $('f-descripcion').value.trim(),
     fotos: [],
     destacado: $('f-destacado').checked,
@@ -598,6 +615,7 @@ function mostrarModo() {
 function conectar() {
   opciones($('f-tipo'), TIPOS);
   opciones($('f-estado'), ESTADOS);
+  pintarCaracteristicas();
   mostrarModo();
 
   if (transporte.nombre === 'publico') {

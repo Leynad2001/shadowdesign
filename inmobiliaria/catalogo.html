@@ -129,6 +129,21 @@
             <div id="f-caracteristicas"></div>
           </fieldset>
 
+          <fieldset class="casillas">
+            <legend>Servicios</legend>
+            <label class="casilla"><input type="checkbox" id="f-gas" name="gas"> <span>Gas de la calle</span></label>
+            <label class="casilla"><input type="checkbox" id="f-telefono" name="telefono"> <span>Teléfono fijo</span></label>
+            <label class="casilla"><input type="checkbox" id="f-cisterna" name="cisterna"> <span>Cisterna propia</span></label>
+            <label class="campo" for="f-electricidad">Electricidad en la zona
+              <select id="f-electricidad" name="electricidad">
+                <option value="">Cualquiera</option>
+                <option value="estable">Estable</option>
+                <option value="frecuentes">Cortes frecuentes</option>
+                <option value="constantes">Apagones constantes</option>
+              </select>
+            </label>
+          </fieldset>
+
           <label class="casilla casilla--favoritos" for="f-favoritos">
             <input type="checkbox" id="f-favoritos" name="favoritos">
             <span>Solo mis favoritos</span>

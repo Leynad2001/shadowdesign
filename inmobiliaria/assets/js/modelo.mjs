@@ -5,6 +5,25 @@ export const TIPOS = ['casa', 'apartamento', 'solar', 'local', 'oficina'];
 export const OPERACIONES = ['venta', 'alquiler'];
 export const ELECTRICIDAD = ['estable', 'frecuentes', 'constantes'];
 
+// Características que se marcan con una casilla en el panel. Cualquier otra se
+// escribe a mano en «Otras características».
+export const CARACTERISTICAS_COMUNES = [
+  'patio',
+  'terraza',
+  'balcón',
+  'jardín',
+  'parqueo',
+  'garaje',
+  'piscina',
+  'amueblado',
+  'cocina equipada',
+  'cuarto de servicio',
+  'dos plantas',
+  'agua las 24 h',
+  'vista al mar',
+  'cerca del mar'
+];
+
 const REFERENCIA = /^REF-\d{3}$/;
 
 function etiqueta(inmueble) {

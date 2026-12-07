@@ -37,6 +37,10 @@ function leerFormulario() {
     precioMin: porId('f-min')?.value || '',
     precioMax: porId('f-max')?.value || '',
     caracteristicas: marcadas,
+    gas: porId('f-gas')?.checked === true,
+    telefono: porId('f-telefono')?.checked === true,
+    cisterna: porId('f-cisterna')?.checked === true,
+    electricidad: porId('f-electricidad')?.value || '',
     favoritos: porId('f-favoritos')?.checked === true,
     q: porId('f-q')?.value || ''
   };
@@ -55,6 +59,11 @@ function escribirFormulario(filtros) {
   asignar('f-min', f.precioMin);
   asignar('f-max', f.precioMax);
   asignar('f-q', f.q);
+  asignar('f-electricidad', f.electricidad);
+  for (const id of ['f-gas', 'f-telefono', 'f-cisterna']) {
+    const casilla = porId(id);
+    if (casilla) casilla.checked = f[id === 'f-gas' ? 'gas' : id === 'f-telefono' ? 'telefono' : 'cisterna'] === true;
+  }
   const marcadas = new Set((f.caracteristicas || []).map((c) => String(c)));
   for (const casilla of document.querySelectorAll('input[name="c"]')) {
     casilla.checked = marcadas.has(casilla.value);

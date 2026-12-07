@@ -672,3 +672,16 @@ img.barra-logo {
   color: var(--texto);
   font-size: 0.92rem;
 }
+
+/* Características del inmueble: casillas en rejilla */
+.casillas-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.1rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.casillas-rejilla .casilla {
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
