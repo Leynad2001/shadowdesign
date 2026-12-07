@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="./assets/css/tema.css">
 </head>
 <body>
-  <div id="aviso-demo" class="aviso-demo" role="note" hidden>Contenido de demostración. Los inmuebles que aparecen aquí son ficticios.</div>
 
   <div class="barra-superior">
     <div class="contenedor">
@@ -78,37 +77,13 @@
 
   <main>
     <section class="hero" aria-labelledby="titulo-hero">
-      <svg class="hero__cielo" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <g fill="currentColor">
-          <rect x="0" y="72" width="64" height="48"/>
-          <rect x="74" y="50" width="44" height="70"/>
-          <rect x="128" y="84" width="52" height="36"/>
-          <rect x="190" y="38" width="58" height="82"/>
-          <rect x="206" y="24" width="26" height="14"/>
-          <rect x="258" y="66" width="40" height="54"/>
-          <rect x="308" y="92" width="70" height="28"/>
-          <rect x="388" y="46" width="52" height="74"/>
-          <rect x="450" y="76" width="36" height="44"/>
-          <rect x="496" y="30" width="64" height="90"/>
-          <rect x="512" y="16" width="32" height="14"/>
-          <rect x="570" y="62" width="46" height="58"/>
-          <rect x="626" y="86" width="58" height="34"/>
-          <rect x="694" y="42" width="54" height="78"/>
-          <rect x="758" y="70" width="42" height="50"/>
-          <rect x="810" y="54" width="62" height="66"/>
-          <rect x="882" y="90" width="48" height="30"/>
-          <rect x="940" y="34" width="56" height="86"/>
-          <rect x="954" y="20" width="28" height="14"/>
-          <rect x="1006" y="68" width="44" height="52"/>
-          <rect x="1060" y="88" width="60" height="32"/>
-          <rect x="1130" y="52" width="70" height="68"/>
-        </g>
-      </svg>
+      <img class="hero__foto" src="./assets/img/portada.jpg" alt=""
+           width="1600" height="1067" fetchpriority="high" decoding="async">
+      <span class="hero__velo"></span>
       <div class="contenedor">
         <div class="hero__texto">
-          <p class="hero__script">Tu próxima casa, a la vista</p>
-          <h1 id="titulo-hero">Encuentre su nuevo hogar en La Habana</h1>
-          <p class="hero__entrada">Casas y apartamentos con los datos claros y atención directa. Elija la zona y el tipo, y escriba por WhatsApp cuando algo le interese.</p>
+          <h1 id="titulo-hero">Encuentre su hogar en La Habana, su felicidad a la vista</h1>
+          <p class="hero__entrada">Venta y alquiler · Precios en USD · Sin dirección exacta publicada</p>
         </div>
 
         <form class="buscador" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
@@ -169,12 +144,12 @@
       <p class="reel__nota">El orden se actualiza con las visitas de cada ficha.</p>
     </section>
 
-    <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos" hidden>
+    <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
       <div class="contenedor">
         <div class="titulo-seccion">
           <div>
-            <p class="antetitulo">Acaban de entrar</p>
-            <h2 id="titulo-nuevos">Recién añadidos</h2>
+            <p class="antetitulo">Una muestra de lo que hay</p>
+            <h2 id="titulo-nuevos">Inmuebles disponibles</h2>
           </div>
           <a href="./catalogo.html">Ver todos</a>
         </div>
@@ -270,15 +245,6 @@
       </div>
     </section>
 
-    <section class="cierre" aria-labelledby="titulo-cierre">
-      <div class="contenedor cierre__caja">
-        <div>
-          <h2 id="titulo-cierre">¿Vende o alquila su casa?</h2>
-          <p>Cuéntenos qué tiene y le decimos cómo publicarlo: qué fotos hacen falta, qué datos pedimos y en cuánto tiempo puede estar en la web.</p>
-        </div>
-        <a class="btn" href="https://wa.me/5359729996">Hablar por WhatsApp</a>
-      </div>
-    </section>
   </main>
 
   <div class="franja-imagen" aria-hidden="true">
@@ -288,45 +254,71 @@
   </div>
 
   <footer class="sitio-pie" id="contacto">
-    <div class="contenedor">
-      <div class="pie-columnas">
-        <div>
-          <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
-          <p>Inmuebles en venta y alquiler en La Habana. Atención directa, precios en USD y visitas coordinadas.</p>
-        </div>
-        <div>
-          <h2>Inmuebles</h2>
-          <ul>
-            <li><a href="./catalogo.html">Catálogo completo</a></li>
-            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
-            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Legal</h2>
-          <ul>
-            <li><a href="./legal.html#aviso-legal">Aviso legal</a></li>
-            <li><a href="./legal.html#informacion-legal">Información legal</a></li>
-            <li><a href="./legal.html#terminos">Términos y condiciones</a></li>
-            <li><a href="./legal.html#pagos">Formas de pago</a></li>
-            <li><a href="./legal.html#politica">Política de trabajo</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Contacto</h2>
-          <ul>
-            <li><a href="https://wa.me/5359729996">Escribir por WhatsApp</a></li>
-            <li>La Habana, Cuba</li>
-            <li>Visitas con cita previa</li>
-          </ul>
-        </div>
+  <div class="pie-cta">
+    <div class="contenedor pie-cta__caja">
+      <div>
+        <h2>¿Busca casa o quiere vender la suya?</h2>
+        <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
       </div>
-      <div class="pie-legal">
-        <p>&copy; 2026 Casa a la Vista</p>
-        <p>Precios en USD. No se publica la dirección exacta de los inmuebles.</p>
+      <div class="pie-cta__botones">
+        <a class="btn btn-claro" href="https://wa.me/5359729996">Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
       </div>
     </div>
-  </footer>
+  </div>
+  <div class="contenedor pie-cuerpo">
+    <div class="pie-columnas">
+      <div class="pie-marca-bloque">
+        <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista â€” Inmobiliaria" width="150" height="150">
+        <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+      </div>
+      <div>
+        <h2>Guía de La Habana</h2>
+        <ul class="pie-municipios">
+            <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
+            <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
+            <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
+            <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
+            <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
+            <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
+            <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
+            <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
+            <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
+            <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
+            <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+            <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
+            <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
+            <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inmuebles</h2>
+        <ul>
+          <li><a href="./catalogo.html">Catálogo completo</a></li>
+          <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+          <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+          <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
+          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/5359729996">WhatsApp +53 5972 9996</a></li>
+          <li><a href="mailto:leynadshadow@gmail.com">leynadshadow@gmail.com</a></li>
+          <li>La Habana, Cuba</li>
+          <li>Lun a sáb · 9:00 a 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>&copy; 2026 Casa a la Vista</p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./mapa.html">Mapa del sitio</a></p>
+    </div>
+  </div>
+</footer>
 
   <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-09-30","masBuscada":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Centro Habana","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Centro Habana","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Cerro","tipo":"casa","operacion":"venta","precio":32000,"zona":"Cerro","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Playa","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Playa","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Habana del Este","tipo":"local","operacion":"alquiler","precio":250,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":180000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"caracteristicas":["patio","parqueo","terraza"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg"],"destacado":true,"estado":"reservado","asesor":"Daniel","demo":true,"alta":"2026-11-18","masBuscada":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Cerro","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Cerro","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Habana del Este","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false}];</script>
   <script type="module" src="./assets/js/portada.mjs"></script>

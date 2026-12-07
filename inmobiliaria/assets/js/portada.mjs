@@ -7,7 +7,7 @@ import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
 
-const MAX_NUEVOS = 3;
+const MAX_NUEVOS = 8;
 const DIAS_NUEVO = 30;
 
 const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];

@@ -17,7 +17,7 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const etiqueta = ETIQUETAS[inmueble.estado]
     ? `<span class="etiqueta etiqueta--${escaparAtributo(inmueble.estado)}">${escaparHtml(ETIQUETAS[inmueble.estado])}</span>`
     : '';
-  const nueva = opciones.nuevo === true
+  const nueva = opciones.nuevo === true && !etiqueta
     ? '<span class="etiqueta etiqueta--nuevo">Nuevo</span>'
     : '';
 
@@ -30,6 +30,14 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     : '';
 
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
+  const operacion = inmueble.operacion === 'alquiler' ? 'Alquiler' : 'Venta';
+  const porMetro = operacion === 'Venta' && Number(inmueble.precio) > 0 && Number(inmueble.metros) > 0
+    ? `USD ${Math.round(Number(inmueble.precio) / Number(inmueble.metros)).toLocaleString('es-ES')} / m²`
+    : '';
+  const amueblado = (Array.isArray(inmueble.caracteristicas) ? inmueble.caracteristicas : []).some((c) => /amuebl/i.test(String(c)))
+    ? 'Amueblado'
+    : '';
+  const extra = porMetro || amueblado;
 
   const datos = [
     inmueble.habitaciones ? ['cama', plural(inmueble.habitaciones, 'cuarto', 'cuartos')] : null,
@@ -45,13 +53,14 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
 
   return `<article class="tarjeta">
   <a class="tarjeta__enlace" href="${escaparAtributo(url)}">
-    <div class="tarjeta__foto">${foto}${etiqueta}${nueva}</div>
+    <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
     <div class="tarjeta__cuerpo">
-      <p class="tarjeta__precio">${precio}</p>
+      <p class="tarjeta__precio">${precio}<span class="tarjeta__operacion">${operacion}</span></p>
       <p class="tarjeta__ref">ID ${escaparHtml(idPublico(ref))}</p>
       <h3 class="tarjeta__titulo">${escaparHtml(inmueble.titulo)}</h3>
       <p class="tarjeta__zona">${escaparHtml(zona)}</p>
       <ul class="tarjeta__datos">${datos}</ul>
+      <div class="tarjeta__pie"><span>Ver ficha →</span>${extra ? `<span>${escaparHtml(extra)}</span>` : ''}</div>
     </div>
   </a>${acciones}
 </article>`;
