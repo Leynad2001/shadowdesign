@@ -939,6 +939,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 
 /* Piezas de arte por proyecto */
 .thumb--romay{background:linear-gradient(145deg,#0E1724,#0A111B 52%,#131D2B)}
+.thumb--casa{background:linear-gradient(145deg,#0b3d52,#106a91 60%,#1b8fb4)}
 .thumb--romay .t-grid{
   position:absolute;inset:0;
   background-image:
