@@ -6,11 +6,10 @@ import { leerVisitas, formatearVisitas } from './visitas.mjs';
 
 const MAXIMO = 5;
 const CANDIDATAS = 12;
-const ESPERA = 5000;
-// En el móvil la tarjeta es más pequeña y se lee de un vistazo: si el reel
-// tarda lo mismo que en el ordenador parece congelado. Avanza más seguido.
-const ESPERA_MOVIL = 3500;
-const pantallaMovil = globalThis.matchMedia?.('(max-width: 620px)');
+// Cada cuánto avanza el reel. En el móvil la tarjeta se lee de un vistazo, así
+// que un compás más lento parecía congelado; en el ordenador 5 s también se
+// hacían largos. Los dos van al mismo ritmo.
+const ESPERA = 3500;
 
 function tarjetaReel(inmueble, visitas) {
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
@@ -115,7 +114,7 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   function arrancar() {
     if (reducido || tarjetas.length < 2) return;
     parar();
-    temporizador = setInterval(siguiente, pantallaMovil?.matches ? ESPERA_MOVIL : ESPERA);
+    temporizador = setInterval(siguiente, ESPERA);
   }
 
   function parar() {
