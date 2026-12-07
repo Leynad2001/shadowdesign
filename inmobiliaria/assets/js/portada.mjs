@@ -6,6 +6,7 @@ import { escaparAtributo, escaparHtml } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
+import { slugBarrio } from './formato.mjs';
 
 const MAX_NUEVOS = 8;
 const DIAS_NUEVO = 30;
@@ -140,7 +141,8 @@ function iniciar() {
   cifras();
   montarReel({ datos: inmuebles });
   pintarNuevos();
-pintarListados();
+  pintarListados();
+  pintarBarrios();
   pintarMunicipios();
   revelar();
 }
@@ -173,4 +175,25 @@ function pintarListados() {
       <span class="listado__nota">${escaparHtml(nota)}</span>
     </a>`;
   }).join('');
+}
+
+function pintarBarrios() {
+  const contenedor = document.getElementById('barrios-chips');
+  if (!contenedor) return;
+
+  const vivas = disponibles(inmuebles);
+  const mapa = new Map();
+  for (const inmueble of vivas) {
+    const nombre = String(inmueble.zona || inmueble.municipio || '').trim();
+    if (!nombre) continue;
+    const clave = slugBarrio(nombre);
+    const actual = mapa.get(clave) || { nombre, slug: clave, total: 0 };
+    actual.total += 1;
+    mapa.set(clave, actual);
+  }
+
+  contenedor.innerHTML = [...mapa.values()]
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+    .map((b) => `<a class="barrio-chip" href="./barrio/${escaparAtributo(b.slug)}.html"><span>${escaparHtml(b.nombre)}</span><em>${b.total}</em></a>`)
+    .join('');
 }

@@ -33,8 +33,12 @@ export function idPublico(ref) {
   return String(ref || '').trim().replace(/^ref[-_ ]?/i, '');
 }
 
-export function slugDe(inmueble) {
-  const titulo = inmueble && typeof inmueble.titulo === 'string' ? inmueble.titulo : '';
+/** Slug de una zona o barrio: «Centro Habana» → «centro-habana». */
+export function slugBarrio(nombre) {
+  return normalizar(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+export function slugDe(inmueble) {  const titulo = inmueble && typeof inmueble.titulo === 'string' ? inmueble.titulo : '';
   const ref = inmueble && typeof inmueble.ref === 'string' ? inmueble.ref : '';
   const base = normalizar(titulo)
     .replace(/[^a-z0-9]+/g, '-')

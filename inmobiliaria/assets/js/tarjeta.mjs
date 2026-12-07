@@ -7,11 +7,12 @@ const ETIQUETAS = { reservado: 'Reservado' };
 
 export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const ref = inmueble.ref || '';
-  const url = `./inmueble/${slugDe(inmueble)}.html`;
+  const base = typeof opciones.base === 'string' ? opciones.base : './';
+  const url = `${base}inmueble/${slugDe(inmueble)}.html`;
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
 
   const foto = fotos.length > 0
-    ? `<img src="./fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
+    ? `<img src="${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
     : marcadorFoto(inmueble);
 
   const etiqueta = ETIQUETAS[inmueble.estado]

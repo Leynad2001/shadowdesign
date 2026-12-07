@@ -2731,3 +2731,77 @@ input:hover {
 .comparar__nota strong {
   color: var(--texto);
 }
+
+/* ---------- Páginas por barrio ---------- */
+
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-block: 0.9rem 0;
+  font-size: 0.86rem;
+  color: var(--tenue);
+}
+
+.migas a {
+  color: var(--marca);
+}
+
+.barrio-hero {
+  padding-block: clamp(1.6rem, 4vw, 2.8rem);
+  background: linear-gradient(180deg, var(--cielo), var(--fondo));
+  border-bottom: 1px solid var(--borde);
+}
+
+.barrio-hero h1 {
+  margin: 0.15rem 0 0.6rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.barrio-hero__intro {
+  max-width: 64ch;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--tenue);
+}
+
+.barrio-hero__cuenta {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.barrios-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.barrio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.barrio-chip:hover {
+  border-color: var(--marca);
+  box-shadow: var(--sombra);
+  text-decoration: none;
+}
+
+.barrio-chip em {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--marca);
+  font-size: 0.78rem;
+  font-style: normal;
+}
