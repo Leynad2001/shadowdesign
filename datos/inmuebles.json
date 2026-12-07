@@ -1,0 +1,269 @@
+{
+  "inmuebles": [
+    {
+      "ref": "REF-001",
+      "titulo": "Casa amplia en Vedado",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 45000,
+      "zona": "Vedado",
+      "municipio": "Plaza de la Revolución",
+      "habitaciones": 3,
+      "banos": 2,
+      "metros": 120,
+      "plantas": 1,
+      "caracteristicas": [
+        "patio",
+        "parqueo"
+      ],
+      "descripcion": "Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.",
+      "fotos": [
+        "1.jpg",
+        "2.jpg"
+      ],
+      "destacado": true,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-09-30",
+      "masBuscada": true
+    },
+    {
+      "ref": "REF-002",
+      "titulo": "Apartamento en Miramar",
+      "tipo": "apartamento",
+      "operacion": "venta",
+      "precio": 85000,
+      "zona": "Miramar",
+      "municipio": "Playa",
+      "habitaciones": 2,
+      "banos": 2,
+      "metros": 95,
+      "plantas": 4,
+      "caracteristicas": [
+        "amueblado"
+      ],
+      "descripcion": "Apartamento de demostración con buena iluminación y cercanía a servicios.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": true,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-10-10",
+      "masBuscada": false
+    },
+    {
+      "ref": "REF-003",
+      "titulo": "Apartamento en Centro Habana",
+      "tipo": "apartamento",
+      "operacion": "alquiler",
+      "precio": 350,
+      "zona": "Centro Habana",
+      "municipio": "Centro Habana",
+      "habitaciones": 2,
+      "banos": 1,
+      "metros": 60,
+      "plantas": 2,
+      "caracteristicas": [
+        "agua las 24 h"
+      ],
+      "descripcion": "Apartamento de demostración en alquiler, ideal para estancia corta o larga.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": false,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-10-19",
+      "masBuscada": false
+    },
+    {
+      "ref": "REF-004",
+      "titulo": "Casa con patio en Cerro",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 32000,
+      "zona": "Cerro",
+      "municipio": "Cerro",
+      "habitaciones": 3,
+      "banos": 1,
+      "metros": 110,
+      "plantas": 1,
+      "caracteristicas": [
+        "patio",
+        "terraza"
+      ],
+      "descripcion": "Casa de demostración con patio amplio y posibilidades de ampliación.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": true,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-10-27",
+      "masBuscada": true
+    },
+    {
+      "ref": "REF-005",
+      "titulo": "Apartamento cerca del mar en Playa",
+      "tipo": "apartamento",
+      "operacion": "venta",
+      "precio": 120000,
+      "zona": "Playa",
+      "municipio": "Playa",
+      "habitaciones": 3,
+      "banos": 2,
+      "metros": 140,
+      "plantas": 5,
+      "caracteristicas": [
+        "cerca del mar",
+        "parqueo"
+      ],
+      "descripcion": "Apartamento de demostración con vistas y acceso rápido al malecón.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": true,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-11-05",
+      "masBuscada": true
+    },
+    {
+      "ref": "REF-006",
+      "titulo": "Local comercial en Habana del Este",
+      "tipo": "local",
+      "operacion": "alquiler",
+      "precio": 250,
+      "zona": "Habana del Este",
+      "municipio": "Habana del Este",
+      "habitaciones": 0,
+      "banos": 1,
+      "metros": 45,
+      "plantas": 1,
+      "caracteristicas": [
+        "parqueo"
+      ],
+      "descripcion": "Local de demostración para negocio, con buena circulación de personas.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": false,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-11-12",
+      "masBuscada": false
+    },
+    {
+      "ref": "REF-007",
+      "titulo": "Casa moderna en Vedado",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 180000,
+      "zona": "Vedado",
+      "municipio": "Plaza de la Revolución",
+      "habitaciones": 4,
+      "banos": 3,
+      "metros": 200,
+      "plantas": 2,
+      "caracteristicas": [
+        "patio",
+        "parqueo",
+        "terraza"
+      ],
+      "descripcion": "Casa de demostración de dos plantas con acabados contemporáneos.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": true,
+      "estado": "reservado",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-11-18",
+      "masBuscada": true
+    },
+    {
+      "ref": "REF-008",
+      "titulo": "Oficina en Miramar",
+      "tipo": "oficina",
+      "operacion": "alquiler",
+      "precio": 600,
+      "zona": "Miramar",
+      "municipio": "Playa",
+      "habitaciones": 0,
+      "banos": 1,
+      "metros": 80,
+      "plantas": 2,
+      "caracteristicas": [
+        "agua las 24 h"
+      ],
+      "descripcion": "Oficina de demostración en zona empresarial, lista para trabajar.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": false,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-11-24",
+      "masBuscada": false
+    },
+    {
+      "ref": "REF-009",
+      "titulo": "Apartamento económico en Cerro",
+      "tipo": "apartamento",
+      "operacion": "venta",
+      "precio": 25000,
+      "zona": "Cerro",
+      "municipio": "Cerro",
+      "habitaciones": 2,
+      "banos": 1,
+      "metros": 55,
+      "plantas": 1,
+      "caracteristicas": [],
+      "descripcion": "Apartamento de demostración con buen precio para primera compra.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": false,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-11-28",
+      "masBuscada": false
+    },
+    {
+      "ref": "REF-010",
+      "titulo": "Casa amplia en Habana del Este",
+      "tipo": "casa",
+      "operacion": "alquiler",
+      "precio": 900,
+      "zona": "Habana del Este",
+      "municipio": "Habana del Este",
+      "habitaciones": 4,
+      "banos": 2,
+      "metros": 180,
+      "plantas": 1,
+      "caracteristicas": [
+        "patio",
+        "parqueo"
+      ],
+      "descripcion": "Casa de demostración en alquiler para familia grande, con espacio exterior.",
+      "fotos": [
+        "1.jpg"
+      ],
+      "destacado": true,
+      "estado": "disponible",
+      "asesor": "Daniel",
+      "demo": true,
+      "alta": "2026-12-01",
+      "masBuscada": false
+    }
+  ]
+}
