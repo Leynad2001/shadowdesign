@@ -52,7 +52,7 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     ? escaparHtml(formatearPrecio(inmueble.precio)) + periodo
     : 'Precio a consultar';
 
-  return `<article class="tarjeta">
+  return `<article class="tarjeta" data-reveal>
   <a class="tarjeta__enlace" href="${escaparAtributo(url)}">
     <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
     <div class="tarjeta__cuerpo">

@@ -127,7 +127,7 @@
     </section>
 
     <section class="banda contenedor" id="seccion-visitadas" aria-labelledby="titulo-visitadas">
-      <div class="titulo-seccion">
+      <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Las que más se miran</p>
           <h2 id="titulo-visitadas">Las más visitadas</h2>
@@ -135,7 +135,7 @@
         <a href="./catalogo.html">Ver todo el catálogo</a>
       </div>
 
-      <div class="reel">
+      <div class="reel" data-reveal>
         <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior">&#8249;</button>
         <div class="reel__escena">
           <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más visitadas"></div>
@@ -148,7 +148,7 @@
 
     <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Una muestra de lo que hay</p>
             <h2 id="titulo-nuevos">Inmuebles disponibles</h2>
@@ -161,14 +161,14 @@
 
     <section class="banda" id="municipios" aria-labelledby="titulo-municipios">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Dónde buscar</p>
             <h2 id="titulo-municipios">La Habana, municipio por municipio</h2>
           </div>
           <span class="conteo" id="conteo-zonas"></span>
         </div>
-        <div class="zonas-bloque">
+        <div class="zonas-bloque" data-reveal>
           <div class="mapa">
             <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
             <p class="mapa__nota">Pulse un municipio para ver sus inmuebles; los números coinciden con la lista. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
@@ -180,20 +180,20 @@
 
     <section class="banda" id="barrios" aria-labelledby="titulo-barrios">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Zona por zona</p>
             <h2 id="titulo-barrios">Barrios de La Habana</h2>
           </div>
           <a href="./catalogo.html">Ver todos los inmuebles</a>
         </div>
-        <div class="barrios-chips" id="barrios-chips"></div>
+        <div class="barrios-chips" id="barrios-chips" data-reveal></div>
       </div>
     </section>
 
     <section class="banda banda--alterna" id="como-funciona" aria-label="Sobre nosotros">
       <div class="contenedor">
-        <div class="editorial">
+        <div class="editorial" data-reveal>
           <div>
             <h2>Le acompañamos en todo el proceso</h2>
             <p>Vender o alquilar una casa en La Habana no debería depender de la suerte. Aquí cada inmueble se publica con su precio, sus metros y sus cuartos a la vista, y cada consulta llega a la misma persona que lo conoce.</p>
@@ -213,13 +213,13 @@
     </section>
 
     <section class="banda contenedor" id="preguntas" aria-labelledby="titulo-faq">
-      <div class="titulo-seccion">
+      <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Antes de escribir</p>
           <h2 id="titulo-faq">Preguntas frecuentes</h2>
         </div>
       </div>
-      <div class="faq-bloque">
+      <div class="faq-bloque" data-reveal>
         <div class="faq">
         <details>
           <summary>¿Los precios son en dólares?</summary>
@@ -255,14 +255,14 @@
 
     <section class="banda" id="listados" aria-labelledby="titulo-listados">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Qué se puede encontrar</p>
             <h2 id="titulo-listados">Listados residenciales</h2>
           </div>
           <a href="./catalogo.html">Ver todos los inmuebles</a>
         </div>
-        <div class="listados" id="listados-lista"></div>
+        <div class="listados" id="listados-lista" data-reveal></div>
       </div>
     </section>
 
@@ -276,7 +276,7 @@
 
   <footer class="sitio-pie" id="contacto">
   <div class="pie-cta">
-    <div class="contenedor pie-cta__caja">
+    <div class="contenedor pie-cta__caja" data-reveal>
       <div>
         <h2>¿Busca casa o quiere vender la suya?</h2>
         <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
@@ -287,7 +287,7 @@
       </div>
     </div>
   </div>
-  <div class="contenedor pie-cuerpo">
+  <div class="contenedor pie-cuerpo" data-reveal>
     <div class="pie-columnas">
       <div class="pie-marca-bloque">
         <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
@@ -337,7 +337,7 @@
       </div>
     </div>
     <div class="pie-legal">
-      <p>&copy; 2026 Casa a la Vista · Sitio web por <a href="https://leynad2001.github.io/shadowdesign/" rel="noopener noreferrer" target="_blank">ShaDow_DeSign</a></p>
+      <p>&copy; 2026 Casa a la Vista</p>
       <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./panel/">Acceso clientes</a></p>
     </div>
   </div>

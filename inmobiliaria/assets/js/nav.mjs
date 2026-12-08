@@ -1,4 +1,6 @@
 // Árbol de navegación de la cabecera: abrir, cerrar y teclado.
+import { revelar } from './animar.mjs';
+
 function iniciar() {
   for (const rama of document.querySelectorAll('[data-nav-rama]')) {
     const boton = rama.querySelector('.nav-rama__boton');
@@ -111,9 +113,16 @@ function menuCompacto() {
 
   const alternar = (abrir) => {
     const visible = abrir === undefined ? !nav.hasAttribute('data-abierto') : abrir;
+    if (visible) {
+      // Al bloquear el scroll desaparece la barra lateral; se reserva su ancho
+      // para que la página no se ensanche al abrir el menú.
+      const barra = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.setProperty('--barra-scroll', `${Math.max(0, Math.round(barra))}px`);
+    }
     nav.toggleAttribute('data-abierto', visible);
     boton.setAttribute('aria-expanded', String(visible));
     boton.setAttribute('aria-label', visible ? 'Cerrar menú' : 'Abrir menú');
+    document.body.classList.toggle('menu-abierto', visible);
   };
 
   boton.addEventListener('click', (evento) => {
@@ -211,3 +220,15 @@ function crearFlotantes() {
 
 prepararWhatsApp();
 crearFlotantes();
+
+// Aparición suave: los bloques con `data-reveal` entran al llegar a pantalla.
+// Se hace aquí, y no en cada página, para que funcione en las 21 igual.
+function aparicionSuave() {
+  revelar();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', aparicionSuave);
+} else {
+  aparicionSuave();
+}
