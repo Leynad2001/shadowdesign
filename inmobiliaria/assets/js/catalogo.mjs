@@ -5,13 +5,12 @@ import {
   caracteristicasDisponibles,
   disponibles,
   escribirFiltros,
-  leerFiltros,
-  municipiosDisponibles,
-  zonasDisponibles
+  leerFiltros
 } from './filtros.mjs';
-import { tarjetaHTML } from './tarjeta.mjs';
+import { tarjetaHTML, iniciarCarruseles } from './tarjeta.mjs';
 import { escaparAtributo, escaparHtml, textoTipo } from './html.mjs';
-import { idPublico } from './formato.mjs';
+import { esNuevo, idPublico } from './formato.mjs';
+import { MUNICIPIOS, BARRIOS, barriosDe } from './lugares.mjs';
 import {
   CLAVE_COMPARAR,
   CLAVE_FAVORITOS,
@@ -70,24 +69,47 @@ function escribirFormulario(filtros) {
   }
 }
 
+function opcionesBarrios(municipio, actual = '') {
+  const lista = municipio ? barriosDe(municipio) : BARRIOS;
+  const grupos = new Map();
+  for (const barrio of lista) {
+    if (!grupos.has(barrio.municipio)) grupos.set(barrio.municipio, []);
+    grupos.get(barrio.municipio).push(barrio.nombre);
+  }
+  const html = [...grupos.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0], 'es'))
+    .map(([nombre, barrios]) => `<optgroup label="${escaparAtributo(nombre)}">${barrios
+      .sort((a, b) => a.localeCompare(b, 'es'))
+      .map((n) => `<option value="${escaparAtributo(n)}">${escaparHtml(n)}</option>`)
+      .join('')}</optgroup>`)
+    .join('');
+  const sigue = lista.some((b) => b.nombre === actual);
+  return { html, valor: sigue ? actual : '' };
+}
+
+function pintarBarrios() {
+  const selectZona = porId('f-zona');
+  if (!selectZona) return;
+  const municipio = porId('f-municipio')?.value || '';
+  const { html, valor } = opcionesBarrios(municipio, selectZona.value);
+  selectZona.innerHTML = '<option value="">Todos los barrios</option>' + html;
+  selectZona.value = valor;
+}
+
 function pintarOpciones() {
   const selectMunicipio = porId('f-municipio');
   if (selectMunicipio) {
     const actual = selectMunicipio.value;
-    selectMunicipio.innerHTML = '<option value="">Todos los municipios</option>' + municipiosDisponibles(inmuebles)
+    const municipios = MUNICIPIOS
+      .map((m) => m.nombre)
+      .sort((a, b) => a.localeCompare(b, 'es'));
+    selectMunicipio.innerHTML = '<option value="">Todos los municipios</option>' + municipios
       .map((municipio) => `<option value="${escaparAtributo(municipio)}">${escaparHtml(municipio)}</option>`)
       .join('');
     selectMunicipio.value = actual;
   }
 
-  const selectZona = porId('f-zona');
-  if (selectZona) {
-    const actual = selectZona.value;
-    selectZona.innerHTML = '<option value="">Todas las zonas</option>' + zonasDisponibles(inmuebles)
-      .map((zona) => `<option value="${escaparAtributo(zona)}">${escaparHtml(zona)}</option>`)
-      .join('');
-    selectZona.value = actual;
-  }
+  pintarBarrios();
 
   const selectTipo = porId('f-tipo');
   if (selectTipo && selectTipo.options.length <= 1) {
@@ -127,7 +149,8 @@ function pintar(filtros) {
   const contenedor = porId('resultados');
   if (!contenedor) return;
 
-  contenedor.innerHTML = lista.map((inmueble) => tarjetaHTML(inmueble, { acciones: true })).join('');
+  contenedor.innerHTML = lista.map((inmueble) => tarjetaHTML(inmueble, { acciones: true, carrusel: true, nuevo: esNuevo(inmueble) })).join('');
+  iniciarCarruseles(contenedor);
   marcarAcciones();
 
   const vacio = porId('vacio');
@@ -215,8 +238,16 @@ function iniciar() {
     });
   }
 
+  const municipioCampo = porId('f-municipio');
+  if (municipioCampo) {
+    municipioCampo.addEventListener('change', () => {
+      pintarBarrios();
+      actualizar();
+    });
+  }
+
   const limpiar = porId('limpiar');
-  if (limpiar) {
+  if (limpiar && limpiar.addEventListener) {
     limpiar.addEventListener('click', () => {
       escribirFormulario({});
       actualizar();

@@ -81,11 +81,16 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   }
 
   function pintar() {
+    const total = tarjetas.length;
     tarjetas.forEach((tarjeta, i) => {
-      const distancia = i - activo;
+      let distancia = i - activo;
+      if (total > 2) {
+        if (distancia > total / 2) distancia -= total;
+        if (distancia < -total / 2) distancia += total;
+      }
       const abs = Math.abs(distancia);
       const signo = Math.sign(distancia);
-      tarjeta.style.transform = `translateX(-50%) translateX(${distancia * 56}%) translateZ(${-abs * 150}px) rotateY(${-signo * 34}deg) scale(${1 - abs * 0.05})`;
+      tarjeta.style.transform = `translateX(-50%) translateX(${distancia * 108}%) translateZ(${-abs * 150}px) rotateY(${-signo * 26}deg)`;
       tarjeta.style.opacity = abs > 2 ? '0' : String(1 - abs * 0.16);
       tarjeta.style.zIndex = String(50 - abs);
       tarjeta.classList.toggle('es-activa', abs === 0);

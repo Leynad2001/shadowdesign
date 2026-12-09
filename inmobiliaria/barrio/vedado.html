@@ -20,9 +20,11 @@
 <body>
 
   <div class="barra-superior">
-    <div class="contenedor">
-      <p class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a></p>
-      <a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+    <div class="cinta">
+      <div class="cinta__pista">
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a tabindex="-1" href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+      </div>
     </div>
   </div>
 
@@ -53,6 +55,7 @@
       <div class="contenedor">
         <p class="antetitulo">Inmuebles por barrio</p>
         <h1>Vedado</h1>
+        <p class="barrio-hero__lema">El más destacado de la ciudad</p>
         <p class="barrio-hero__intro">Avenidas amplias, edificios de mediados del siglo XX, la Rampa y el Malecón. El Vedado mezcla vida de barrio con oficinas, cafés y embajadas, y es la zona más buscada por quien quiere caminar y no depender del carro.</p>
         <p class="barrio-hero__cuenta">2 inmuebles publicados · <a href="../catalogo.html?zona=Vedado">ver en el catálogo</a></p>
       </div>
@@ -68,8 +71,12 @@
       </div>
       <div class="rejilla">
 <article class="tarjeta" data-reveal>
+  <div class="tarjeta__media">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/casa-amplia-en-vedado-ref-001.html">
+      <div class="tarjeta__foto"><img src="../fotos/REF-001/1-640.jpg" alt="Casa amplia en Vedado" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Venta</span></div>
+    </a>
+  </div>
   <a class="tarjeta__enlace" href="../inmueble/casa-amplia-en-vedado-ref-001.html">
-    <div class="tarjeta__foto"><img src="../fotos/REF-001/1-640.jpg" alt="Casa amplia en Vedado" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Venta</span></div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">USD 45 000<span class="tarjeta__operacion">Venta</span></p>
       <p class="tarjeta__ref">ID 001</p>
@@ -81,8 +88,12 @@
   </a>
 </article>
 <article class="tarjeta" data-reveal>
+  <div class="tarjeta__media">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/casa-moderna-en-vedado-ref-007.html">
+      <div class="tarjeta__foto"><img src="../fotos/REF-007/1-640.jpg" alt="Casa moderna en Vedado" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Venta</span><span class="etiqueta etiqueta--reservado">Reservado</span></div>
+    </a>
+  </div>
   <a class="tarjeta__enlace" href="../inmueble/casa-moderna-en-vedado-ref-007.html">
-    <div class="tarjeta__foto"><img src="../fotos/REF-007/1-640.jpg" alt="Casa moderna en Vedado" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Venta</span><span class="etiqueta etiqueta--reservado">Reservado</span></div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">USD 180 000<span class="tarjeta__operacion">Venta</span></p>
       <p class="tarjeta__ref">ID 007</p>
@@ -108,11 +119,6 @@
       </div>
     </section>
   </main>
-
-  <div class="franja-imagen" aria-hidden="true">
-    <img class="franja-imagen__foto" src="../assets/img/franja.jpg" alt="" width="1600" height="600" loading="lazy" decoding="async">
-    <span class="franja-imagen__velo"></span>
-  </div>
 
   <footer class="sitio-pie" id="contacto">
     <div class="pie-cta">

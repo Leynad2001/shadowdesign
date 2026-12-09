@@ -6,6 +6,7 @@ import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-loca
 import { procesarArchivo } from './fotos.mjs';
 import { validarCatalogo, ELECTRICIDAD, CARACTERISTICAS_COMUNES } from '../assets/js/modelo.mjs?v=5';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
+import { MUNICIPIOS, BARRIOS, barriosDe } from '../assets/js/lugares.mjs';
 
 const SESION = 'inmob_sesion';
 const ESTADOS = [
@@ -255,14 +256,74 @@ function pintarCaracteristicas() {
   }).join('');
 }
 
+function opcionesLugar(select, valores, vacio) {
+  select.innerHTML = '';
+  const primera = document.createElement('option');
+  primera.value = '';
+  primera.textContent = vacio;
+  select.append(primera);
+  for (const valor of valores) {
+    const opcion = document.createElement('option');
+    opcion.value = valor;
+    opcion.textContent = valor;
+    select.append(opcion);
+  }
+}
+
+function asegurarValor(select, valor) {
+  if (!valor) return;
+  if ([...select.options].some((opcion) => opcion.value === valor)) return;
+  const opcion = document.createElement('option');
+  opcion.value = valor;
+  opcion.textContent = valor;
+  select.append(opcion);
+}
+
+// Barrios de un municipio; sin municipio, todos agrupados por municipio.
+function llenarBarrios(municipio, actual = '') {
+  const select = $('f-zona');
+  const grupos = municipio
+    ? [[municipio, barriosDe(municipio)]]
+    : MUNICIPIOS.map((m) => [m.nombre, barriosDe(m.nombre)]).filter(([, lista]) => lista.length > 0);
+  select.innerHTML = '';
+  const primera = document.createElement('option');
+  primera.value = '';
+  primera.textContent = municipio ? 'Elegir barrio' : 'Elegir municipio y barrio';
+  select.append(primera);
+  for (const [nombre, barrios] of grupos) {
+    if (barrios.length === 0) continue;
+    const grupo = document.createElement('optgroup');
+    grupo.label = nombre;
+    for (const barrio of barrios) {
+      const opcion = document.createElement('option');
+      opcion.value = barrio.nombre;
+      opcion.textContent = barrio.nombre;
+      grupo.append(opcion);
+    }
+    select.append(grupo);
+  }
+  if (actual) asegurarValor(select, actual);
+  select.value = actual;
+}
+
+function prepararLugares() {
+  opcionesLugar($('f-municipio'), MUNICIPIOS.map((m) => m.nombre), 'Elegir municipio');
+  llenarBarrios('');
+  $('f-municipio').addEventListener('change', () => {
+    llenarBarrios($('f-municipio').value);
+  });
+}
+
 function escribirFicha(inmueble) {
   $('f-ref').value = idPublico(inmueble.ref);
   $('f-titulo').value = inmueble.titulo || '';
   $('f-tipo').value = inmueble.tipo || 'casa';
   $('f-operacion').value = inmueble.operacion || 'venta';
   $('f-precio').value = Number.isFinite(inmueble.precio) ? inmueble.precio : '';
-  $('f-zona').value = inmueble.zona || '';
-  $('f-municipio').value = inmueble.municipio || '';
+  const municipio = inmueble.municipio || '';
+  asegurarValor($('f-municipio'), municipio);
+  $('f-municipio').value = municipio;
+  llenarBarrios(municipio, inmueble.zona || '');
   $('f-habitaciones').value = Number.isFinite(inmueble.habitaciones) ? inmueble.habitaciones : 0;
   $('f-banos').value = Number.isFinite(inmueble.banos) ? inmueble.banos : 0;
   $('f-metros').value = Number.isFinite(inmueble.metros) ? inmueble.metros : 0;
@@ -291,14 +352,17 @@ function escribirFicha(inmueble) {
 
 function leerFicha() {
   const idEscrito = $('f-ref').value.trim();
+  const zona = $('f-zona').value.trim();
+  const municipioElegido = $('f-municipio').value.trim();
+  const municipio = municipioElegido || (BARRIOS.find((b) => b.nombre === zona)?.municipio || '');
   return {
     ref: /^\d+$/.test(idEscrito) ? `REF-${idEscrito.padStart(3, '0')}` : idEscrito,
     titulo: $('f-titulo').value.trim(),
     tipo: $('f-tipo').value,
     operacion: $('f-operacion').value,
     precio: entero($('f-precio').value),
-    zona: $('f-zona').value.trim(),
-    municipio: $('f-municipio').value.trim(),
+    zona,
+    municipio,
     habitaciones: entero($('f-habitaciones').value),
     banos: entero($('f-banos').value),
     metros: entero($('f-metros').value),
@@ -616,6 +680,7 @@ function conectar() {
   opciones($('f-tipo'), TIPOS);
   opciones($('f-estado'), ESTADOS);
   pintarCaracteristicas();
+  prepararLugares();
   mostrarModo();
 
   if (transporte.nombre === 'publico') {

@@ -18,9 +18,11 @@
 <body>
 
   <div class="barra-superior">
-    <div class="contenedor">
-      <p class="barra-superior__texto">Nuevos inmuebles en <a href="catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="catalogo.html?municipio=Cerro">Cerro</a></p>
-      <a class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+    <div class="cinta">
+      <div class="cinta__pista">
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a tabindex="-1" href="catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+      </div>
     </div>
   </div>
 
@@ -57,13 +59,11 @@
             <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
               <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
               <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
-              <li><a href="./catalogo.html?tipo=solar">Solar</a></li>
               <li><a href="./catalogo.html?tipo=local">Local</a></li>
               <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
               </ul></details></li>
             <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
                 <li><a href="./index.html#municipios">Mapa de municipios</a></li>
-                <li><a href="./mapa.html">Mapa del sitio</a></li>
               </ul></details></li>
           </ul>
         </div>
@@ -88,7 +88,14 @@
           <p class="hero__entrada">Venta y alquiler · Precios en USD · Sin dirección exacta publicada</p>
         </div>
 
-        <form class="buscador" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
+        <button type="button" class="buscador-boton" aria-expanded="false" aria-controls="buscador-principal">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5h18M6 12h12M10 19h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Filtros
+        </button>
+
+        <p class="buscador-resumen" id="buscador-resumen"></p>
+
+        <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
           <label for="b-zona">Zona
             <select id="b-zona" name="zona">
               <option value="">Todas las zonas</option>
@@ -99,7 +106,6 @@
               <option value="">Todos los tipos</option>
               <option value="casa">Casa</option>
               <option value="apartamento">Apartamento</option>
-              <option value="solar">Solar</option>
               <option value="local">Local</option>
               <option value="oficina">Oficina</option>
             </select>
@@ -136,11 +142,11 @@
       </div>
 
       <div class="reel" data-reveal>
-        <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior">&#8249;</button>
+        <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="reel__escena">
           <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más visitadas"></div>
         </div>
-        <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente">&#8250;</button>
+        <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="reel__puntos" id="reel-puntos" role="group" aria-label="Elegir vivienda"></div>
       <p class="reel__nota">El orden se actualiza con las visitas de cada ficha.</p>
@@ -204,7 +210,7 @@
             <ul class="lista-pasos">
               <li><strong>Busque</strong> por municipio, zona, tipo y precio hasta dar con lo que busca.</li>
               <li><strong>Pregunte</strong> por WhatsApp con el ID del inmueble.</li>
-              <li><strong>Visite</strong>: la visita se acuerda con el propietario, en el día y la hora que convengan.</li>
+              <li><strong>Visite</strong> el inmueble cuando le convenga: la visita se acuerda con el propietario, en el día y la hora que elija.</li>
             </ul>
             <a class="btn btn-secundario" href="./catalogo.html">Ver inmuebles disponibles</a>
           </div>
@@ -267,12 +273,6 @@
     </section>
 
   </main>
-
-  <div class="franja-imagen" aria-hidden="true">
-    <img class="franja-imagen__foto" src="./assets/img/franja.jpg" alt=""
-         width="1600" height="600" loading="lazy" decoding="async">
-    <span class="franja-imagen__velo"></span>
-  </div>
 
   <footer class="sitio-pie" id="contacto">
   <div class="pie-cta">
@@ -343,7 +343,7 @@
   </div>
 </footer>
 
-  <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-09-30","masBuscada":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Centro Habana","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Centro Habana","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"gasCalle":true,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Cerro","tipo":"casa","operacion":"venta","precio":32000,"zona":"Cerro","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":false,"electricidad":"constantes","caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Playa","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Playa","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Habana del Este","tipo":"local","operacion":"alquiler","precio":250,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":180000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo","terraza"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg"],"destacado":true,"estado":"reservado","asesor":"Daniel","demo":true,"alta":"2026-11-18","masBuscada":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Cerro","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Cerro","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Habana del Este","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"gasCalle":false,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false}];</script>
+  <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-09-30","masBuscada":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Centro Habana","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Centro Habana","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"gasCalle":true,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Cerro","tipo":"casa","operacion":"venta","precio":32000,"zona":"Cerro","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":false,"electricidad":"constantes","caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Playa","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Playa","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Habana del Este","tipo":"local","operacion":"alquiler","precio":250,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":180000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo","terraza"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"reservado","asesor":"Daniel","demo":true,"alta":"2026-11-18","masBuscada":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Cerro","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Cerro","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Habana del Este","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"gasCalle":false,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false}];</script>
   <script type="module" src="./assets/js/portada.mjs"></script>
   <script type="module" src="./assets/js/nav.mjs"></script>
 </body>

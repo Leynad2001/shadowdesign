@@ -53,6 +53,13 @@ function sinFiltro(valor) {
   return String(valor).trim() === '';
 }
 
+/** Un inmueble es «nuevo» si se dio de alta en los últimos 30 días. */
+export function esNuevo(inmueble, dias = 30) {
+  const alta = Date.parse(String((inmueble && inmueble.alta) || ''));
+  if (!Number.isFinite(alta)) return false;
+  return Date.now() - alta < dias * 24 * 60 * 60 * 1000;
+}
+
 export function coincide(inmueble, filtros = {}) {
   const dato = inmueble || {};
   const f = filtros || {};

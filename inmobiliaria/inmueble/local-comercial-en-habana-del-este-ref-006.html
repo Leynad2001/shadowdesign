@@ -22,9 +22,11 @@
 <body>
   <div class="aviso-demo" role="note">Contenido de demostración. Este inmueble es ficticio.</div>
   <div class="barra-superior">
-    <div class="contenedor">
-      <p class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a></p>
-      <a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+    <div class="cinta">
+      <div class="cinta__pista">
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a tabindex="-1" href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+      </div>
     </div>
   </div>
   <header class="sitio-cabecera">
@@ -60,13 +62,11 @@
             <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
               <li><a href="../catalogo.html?tipo=casa">Casa</a></li>
               <li><a href="../catalogo.html?tipo=apartamento">Apartamento</a></li>
-              <li><a href="../catalogo.html?tipo=solar">Solar</a></li>
               <li><a href="../catalogo.html?tipo=local">Local</a></li>
               <li><a href="../catalogo.html?tipo=oficina">Oficina</a></li>
               </ul></details></li>
             <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
                 <li><a href="../index.html#municipios">Mapa de municipios</a></li>
-                <li><a href="../mapa.html">Mapa del sitio</a></li>
               </ul></details></li>
           </ul>
         </div>
@@ -105,10 +105,24 @@
       <div>
         <section class="ficha-galeria" data-reveal aria-label="Fotos del inmueble">
           
-    <div class="galeria-principal">
-      <img src="https://leynad2001.github.io/shadowdesign/inmobiliaria/fotos/REF-006/1.jpg" alt="Local comercial en Habana del Este">
+    <div class="galeria-principal" data-galeria data-total="2" data-fotos='[&quot;../fotos/REF-006/1.jpg&quot;,&quot;../fotos/REF-006/2.jpg&quot;]' role="group" aria-label="Fotos del inmueble" tabindex="0">
+      <img src="../fotos/REF-006/1.jpg" alt="Local comercial en Habana del Este - foto 1" data-galeria-img decoding="async">
+      
+      <button class="galeria-flecha galeria-flecha--prev" type="button" data-galeria-prev aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="galeria-flecha galeria-flecha--next" type="button" data-galeria-next aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="galeria-cuenta" data-galeria-cuenta aria-hidden="true">1 / 2</span>
     </div>
-    <div class="galeria-thumbs"><img src="https://leynad2001.github.io/shadowdesign/inmobiliaria/fotos/REF-006/1-640.jpg" alt="Local comercial en Habana del Este - foto 1" class="thumb"></div>
+    <div class="galeria-thumbs">
+    <button type="button" class="thumb es-activa" data-galeria-thumb="0" aria-label="Ver foto 1">
+      <img src="../fotos/REF-006/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+    </button>
+    <button type="button" class="thumb" data-galeria-thumb="1" aria-label="Ver foto 2">
+      <img src="../fotos/REF-006/2-640.jpg" alt="" loading="lazy" width="640" height="480">
+    </button></div>
   
         </section>
         <section class="ficha-descripcion" data-reveal aria-label="Descripción">
@@ -123,6 +137,8 @@
             <tbody>
               <tr><th scope="row">Tipo</th><td>Local</td></tr>
               <tr><th scope="row">Operación</th><td>alquiler</td></tr>
+              <tr><th scope="row">Municipio</th><td>Habana del Este</td></tr>
+              <tr><th scope="row">Barrio</th><td>Habana del Este</td></tr>
               <tr><th scope="row">Habitaciones</th><td>0</td></tr>
               <tr><th scope="row">Baños</th><td>1</td></tr>
               <tr><th scope="row">Metros cuadrados</th><td>45</td></tr>
@@ -168,7 +184,7 @@
       </div>
       <div class="rejilla"><article class="tarjeta" data-reveal>
   <a class="tarjeta__enlace" href="../inmueble/casa-amplia-en-habana-del-este-ref-010.html">
-    <div class="tarjeta__foto"><img src="../fotos/REF-010/1-640.jpg" alt="Casa amplia en Habana del Este" loading="lazy" width="640" height="480"></div>
+    <div class="tarjeta__foto"><img src="../fotos/REF-010/1-640.jpg" alt="Casa amplia en Habana del Este" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--nuevo">Nuevo</span></div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">USD 900 <span class="tarjeta__periodo">/mes</span></p>
       <p class="tarjeta__ref">ID 010</p>

@@ -9,6 +9,45 @@ function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
   if (etiqueta) etiqueta.textContent = dentro ? dentroTexto : fueraTexto;
 }
 
+function iniciarGaleria() {
+  const caja = document.querySelector('[data-galeria]');
+  if (!caja) return;
+  const img = caja.querySelector('[data-galeria-img]');
+  const cuenta = caja.querySelector('[data-galeria-cuenta]');
+  let fotos = [];
+  try {
+    fotos = JSON.parse(caja.getAttribute('data-fotos') || '[]');
+  } catch {
+    fotos = [];
+  }
+  if (!img || fotos.length < 2) return;
+
+  const thumbs = [...document.querySelectorAll('[data-galeria-thumb]')];
+  let actual = 0;
+
+  const pintar = (indice) => {
+    actual = (indice + fotos.length) % fotos.length;
+    img.src = fotos[actual];
+    const base = img.alt.replace(/ - foto \d+$/, '');
+    img.alt = `${base} - foto ${actual + 1}`;
+    if (cuenta) cuenta.textContent = `${actual + 1} / ${fotos.length}`;
+    thumbs.forEach((thumb, n) => thumb.classList.toggle('es-activa', n === actual));
+  };
+
+  caja.querySelector('[data-galeria-prev]')?.addEventListener('click', () => pintar(actual - 1));
+  caja.querySelector('[data-galeria-next]')?.addEventListener('click', () => pintar(actual + 1));
+  thumbs.forEach((thumb, n) => thumb.addEventListener('click', () => pintar(n)));
+  caja.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowLeft') {
+      pintar(actual - 1);
+      evento.preventDefault();
+    } else if (evento.key === 'ArrowRight') {
+      pintar(actual + 1);
+      evento.preventDefault();
+    }
+  });
+}
+
 export async function compartir({ titulo = '', texto = '', url = location.href } = {}) {
   if (navigator.share) {
     try {
@@ -29,6 +68,8 @@ export async function compartir({ titulo = '', texto = '', url = location.href }
 export function iniciarFicha() {
   const raiz = document.querySelector('[data-ficha]');
   if (!raiz) return;
+
+  iniciarGaleria();
 
   const ref = raiz.getAttribute('data-ref') || '';
   const id = raiz.getAttribute('data-id') || ref;

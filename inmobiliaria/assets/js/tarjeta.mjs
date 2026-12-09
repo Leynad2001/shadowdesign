@@ -52,9 +52,26 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     ? escaparHtml(formatearPrecio(inmueble.precio)) + periodo
     : 'Precio a consultar';
 
+  const urls = fotos.map((f) => `${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(f))}`);
+  const conCarrusel = opciones.carrusel === true && urls.length > 1;
+  const controles = conCarrusel
+    ? `<div class="tarjeta__media" data-carrusel data-fotos="${escaparAtributo(JSON.stringify(urls))}">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="${escaparAtributo(url)}">
+      <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
+    </a>
+    <button type="button" class="foto-flecha foto-flecha--prev" aria-label="Foto anterior">&#8249;</button>
+    <button type="button" class="foto-flecha foto-flecha--next" aria-label="Foto siguiente">&#8250;</button>
+    <span class="foto-cuenta" aria-live="polite">1/${urls.length}</span>
+  </div>`
+    : `<div class="tarjeta__media">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="${escaparAtributo(url)}">
+      <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
+    </a>
+  </div>`;
+
   return `<article class="tarjeta" data-reveal>
+  ${controles}
   <a class="tarjeta__enlace" href="${escaparAtributo(url)}">
-    <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">${precio}<span class="tarjeta__operacion">${operacion}</span></p>
       <p class="tarjeta__ref">ID ${escaparHtml(idPublico(ref))}</p>
@@ -65,4 +82,36 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     </div>
   </a>${acciones}
 </article>`;
+}
+
+/** Activa las flechas de las tarjetas con varias fotos. */
+export function iniciarCarruseles(raiz = document) {
+  for (const media of raiz.querySelectorAll('[data-carrusel]')) {
+    let urls = [];
+    try {
+      urls = JSON.parse(media.getAttribute('data-fotos') || '[]');
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(urls) || urls.length < 2) continue;
+
+    const img = media.querySelector('.tarjeta__foto img');
+    const cuenta = media.querySelector('.foto-cuenta');
+    if (!img) continue;
+
+    let indice = 0;
+    const pintar = () => {
+      img.src = urls[indice];
+      if (cuenta) cuenta.textContent = `${indice + 1}/${urls.length}`;
+    };
+
+    media.querySelector('.foto-flecha--prev')?.addEventListener('click', () => {
+      indice = (indice - 1 + urls.length) % urls.length;
+      pintar();
+    });
+    media.querySelector('.foto-flecha--next')?.addEventListener('click', () => {
+      indice = (indice + 1) % urls.length;
+      pintar();
+    });
+  }
 }

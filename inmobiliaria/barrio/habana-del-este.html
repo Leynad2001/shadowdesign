@@ -20,9 +20,11 @@
 <body>
 
   <div class="barra-superior">
-    <div class="contenedor">
-      <p class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a></p>
-      <a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+    <div class="cinta">
+      <div class="cinta__pista">
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="../catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a tabindex="-1" href="../catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="../catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+      </div>
     </div>
   </div>
 
@@ -53,6 +55,7 @@
       <div class="contenedor">
         <p class="antetitulo">Inmuebles por barrio</p>
         <h1>Habana del Este</h1>
+        <p class="barrio-hero__lema">Más espacio al otro lado de la bahía</p>
         <p class="barrio-hero__intro">Al otro lado de la bahía: casas con patio, urbanizaciones junto al mar y el este de la ciudad. Más espacio y tranquilidad a cambio de algo más de distancia del centro.</p>
         <p class="barrio-hero__cuenta">2 inmuebles publicados · <a href="../catalogo.html?zona=Habana%20del%20Este">ver en el catálogo</a></p>
       </div>
@@ -68,8 +71,12 @@
       </div>
       <div class="rejilla">
 <article class="tarjeta" data-reveal>
+  <div class="tarjeta__media">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/local-comercial-en-habana-del-este-ref-006.html">
+      <div class="tarjeta__foto"><img src="../fotos/REF-006/1-640.jpg" alt="Local comercial en Habana del Este" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Alquiler</span></div>
+    </a>
+  </div>
   <a class="tarjeta__enlace" href="../inmueble/local-comercial-en-habana-del-este-ref-006.html">
-    <div class="tarjeta__foto"><img src="../fotos/REF-006/1-640.jpg" alt="Local comercial en Habana del Este" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Alquiler</span></div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">USD 250 <span class="tarjeta__periodo">/mes</span><span class="tarjeta__operacion">Alquiler</span></p>
       <p class="tarjeta__ref">ID 006</p>
@@ -81,8 +88,12 @@
   </a>
 </article>
 <article class="tarjeta" data-reveal>
+  <div class="tarjeta__media">
+    <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/casa-amplia-en-habana-del-este-ref-010.html">
+      <div class="tarjeta__foto"><img src="../fotos/REF-010/1-640.jpg" alt="Casa amplia en Habana del Este" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Alquiler</span></div>
+    </a>
+  </div>
   <a class="tarjeta__enlace" href="../inmueble/casa-amplia-en-habana-del-este-ref-010.html">
-    <div class="tarjeta__foto"><img src="../fotos/REF-010/1-640.jpg" alt="Casa amplia en Habana del Este" loading="lazy" width="640" height="480"><span class="etiqueta etiqueta--operacion">Alquiler</span></div>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__precio">USD 900 <span class="tarjeta__periodo">/mes</span><span class="tarjeta__operacion">Alquiler</span></p>
       <p class="tarjeta__ref">ID 010</p>
@@ -108,11 +119,6 @@
       </div>
     </section>
   </main>
-
-  <div class="franja-imagen" aria-hidden="true">
-    <img class="franja-imagen__foto" src="../assets/img/franja.jpg" alt="" width="1600" height="600" loading="lazy" decoding="async">
-    <span class="franja-imagen__velo"></span>
-  </div>
 
   <footer class="sitio-pie" id="contacto">
     <div class="pie-cta">

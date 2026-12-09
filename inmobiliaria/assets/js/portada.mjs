@@ -1,12 +1,13 @@
 // Portada: buscador, cifras, más buscadas, recién añadidos y mapa de municipios.
 // Los datos llegan embebidos por el generador en `window.INMUEBLES`.
 import { disponibles, municipiosDisponibles, zonasDisponibles } from './filtros.mjs';
-import { tarjetaHTML } from './tarjeta.mjs';
+import { tarjetaHTML, iniciarCarruseles } from './tarjeta.mjs';
 import { escaparAtributo, escaparHtml, variante640 } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
-import { slugBarrio } from './formato.mjs';
+import { esNuevo, slugBarrio } from './formato.mjs';
+import { lemaDe } from './barrios-lemas.mjs';
 
 const MAX_NUEVOS = 8;
 const DIAS_NUEVO = 30;
@@ -41,12 +42,6 @@ function cifras() {
   if (total) total.textContent = String(lista.length);
 }
 
-function esNuevo(inmueble) {
-  const alta = Date.parse(String(inmueble.alta || ''));
-  if (!Number.isFinite(alta)) return false;
-  return Date.now() - alta < DIAS_NUEVO * 24 * 60 * 60 * 1000;
-}
-
 function porAlta(a, b) {
   const fa = Date.parse(String(a.alta || '')) || 0;
   const fb = Date.parse(String(b.alta || '')) || 0;
@@ -68,8 +63,9 @@ function pintarNuevos(evitar = []) {
   }
 
   contenedor.innerHTML = lista
-    .map((inmueble) => tarjetaHTML(inmueble, { nuevo: esNuevo(inmueble) }))
+    .map((inmueble) => tarjetaHTML(inmueble, { nuevo: esNuevo(inmueble), carrusel: true }))
     .join('');
+  iniciarCarruseles(contenedor);
 
   const seccion = document.getElementById('seccion-nuevos');
   if (seccion) seccion.hidden = lista.length === 0;
@@ -120,11 +116,26 @@ function pintarMunicipios() {
   if (contenedor) {
     contenedor.innerHTML = conStock.map(([nombre, cuantos]) => {
       const url = `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(nombre))}`;
-      return `<a class="zona-fila" href="${url}">`
+      const fotos = lista
+        .filter((inmueble) => String(inmueble.municipio || '').trim() === nombre)
+        .map((inmueble) => {
+          const primera = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean)[0] : null;
+          return primera ? `./fotos/${escaparAtributo(inmueble.ref)}/${escaparAtributo(variante640(primera))}` : null;
+        })
+        .filter(Boolean);
+      const imagenes = fotos
+        .map((src, indice) => `<img src="${escaparAtributo(src)}" alt="${escaparAtributo(nombre)}, La Habana" loading="lazy" width="640" height="480"${indice === 0 ? ' data-activa' : ''}>`)
+        .join('');
+      const rotar = fotos.length > 1 ? ' data-rotar' : '';
+      return `<a class="zona-fila" href="${url}"${rotar}>`
+        + imagenes
+        + '<span class="zona-fila__velo"></span>'
+        + '<span class="zona-fila__texto">'
         + `<span class="zona-fila__num">${numero.get(nombre)}</span>`
         + `<span class="zona-fila__nombre">${escaparHtml(nombre)}</span>`
-        + `<span class="zona-fila__conteo">${textoCuenta(cuantos)}</span></a>`;
+        + `<span class="zona-fila__conteo">${textoCuenta(cuantos)}</span></span></a>`;
     }).join('');
+    rotarMunicipios(contenedor);
   }
 
   const conteo = document.getElementById('conteo-zonas');
@@ -132,6 +143,39 @@ function pintarMunicipios() {
     conteo.textContent = conStock.length === 1
       ? '1 municipio con inmuebles disponibles'
       : `${conStock.length} municipios con inmuebles disponibles`;
+  }
+}
+
+// Las tarjetas de municipio van cambiando de foto entre los inmuebles que hay
+// en ese municipio. Se detiene al pasar el puntero o al enfocar con el teclado.
+function rotarMunicipios(raiz) {
+  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+  for (const tarjeta of raiz.querySelectorAll('[data-rotar]')) {
+    const imagenes = [...tarjeta.querySelectorAll('img')];
+    if (imagenes.length < 2) continue;
+
+    let indice = 0;
+    let temporizador = null;
+    const paso = () => {
+      imagenes[indice].removeAttribute('data-activa');
+      indice = (indice + 1) % imagenes.length;
+      imagenes[indice].setAttribute('data-activa', '');
+    };
+    const arrancar = () => {
+      if (temporizador) return;
+      temporizador = setInterval(paso, 3800);
+    };
+    const parar = () => {
+      clearInterval(temporizador);
+      temporizador = null;
+    };
+
+    arrancar();
+    tarjeta.addEventListener('mouseenter', parar);
+    tarjeta.addEventListener('mouseleave', arrancar);
+    tarjeta.addEventListener('focusin', parar);
+    tarjeta.addEventListener('focusout', arrancar);
   }
 }
 
@@ -144,7 +188,46 @@ function iniciar() {
   pintarListados();
   pintarBarrios();
   pintarMunicipios();
+  prepararFiltros();
   revelar();
+}
+
+// En el móvil el buscador del héroe vive detrás del botón «Filtros».
+function prepararFiltros() {
+  const boton = document.querySelector('.buscador-boton');
+  const form = document.getElementById('buscador-principal');
+  const resumen = document.getElementById('buscador-resumen');
+  if (!boton || !form) return;
+
+  const texto = (id) => document.getElementById(id)?.selectedOptions?.[0]?.textContent.trim() || '';
+
+  const actualizarResumen = () => {
+    if (!resumen) return;
+    const maximo = document.getElementById('b-max')?.value;
+    resumen.textContent = [
+      texto('b-zona'),
+      texto('b-tipo'),
+      texto('b-operacion'),
+      maximo ? `Hasta ${maximo} USD` : 'Sin límite'
+    ].filter(Boolean).join(' · ');
+  };
+
+  const alternar = (abrir) => {
+    const visible = abrir === undefined ? !form.hasAttribute('data-abierto') : abrir;
+    form.toggleAttribute('data-abierto', visible);
+    boton.setAttribute('aria-expanded', String(visible));
+    if (resumen) resumen.hidden = visible;
+  };
+
+  boton.addEventListener('click', () => alternar());
+
+  form.addEventListener('change', actualizarResumen);
+  form.addEventListener('input', actualizarResumen);
+  actualizarResumen();
+
+  window.matchMedia?.('(min-width: 621px)').addEventListener?.('change', (evento) => {
+    if (evento.matches) alternar(false);
+  });
 }
 
 if (document.readyState === 'loading') {
@@ -204,10 +287,15 @@ function pintarBarrios() {
       const imagen = b.foto
         ? `<img src="./fotos/${escaparAtributo(b.ref)}/${escaparAtributo(b.foto)}" alt="${escaparAtributo(b.nombre)}, La Habana" loading="lazy" width="640" height="480">`
         : '';
+      const lema = lemaDe(b.nombre);
+      const linea = lema
+        ? `<span class="barrio-tarjeta__linea"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>
+        <span class="barrio-tarjeta__lema">${escaparHtml(lema)}</span>`
+        : `<span class="barrio-tarjeta__linea"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>`;
       return `<a class="barrio-tarjeta${b.foto ? '' : ' barrio-tarjeta--sin-foto'}" href="./barrio/${escaparAtributo(b.slug)}.html">
         ${imagen}
         <span class="barrio-tarjeta__velo"></span>
-        <span class="barrio-tarjeta__texto"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>
+        <span class="barrio-tarjeta__texto">${linea}</span>
       </a>`;
     })
     .join('');
