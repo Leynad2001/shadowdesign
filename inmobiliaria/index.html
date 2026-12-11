@@ -20,8 +20,8 @@
   <div class="barra-superior">
     <div class="cinta">
       <div class="cinta__pista">
-        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a href="catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
-        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a> y <a tabindex="-1" href="catalogo.html?municipio=Cerro">Cerro</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a> y <a href="catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a> y <a tabindex="-1" href="catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
       </div>
     </div>
   </div>
@@ -39,6 +39,7 @@
             <li><a href="./catalogo.html">Todos los inmuebles</a></li>
             <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
             <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+            <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
             <li><details class="nav-grupo"><summary><span>Por municipio</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
               <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
               <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
@@ -48,7 +49,7 @@
               <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
               <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
               <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+              <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
               <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
               <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
               <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
@@ -64,6 +65,7 @@
               </ul></details></li>
             <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
                 <li><a href="./index.html#municipios">Mapa de municipios</a></li>
+                <li><a href="./comparar.html">Comparar inmuebles</a></li>
               </ul></details></li>
           </ul>
         </div>
@@ -93,7 +95,6 @@
           Filtros
         </button>
 
-        <p class="buscador-resumen" id="buscador-resumen"></p>
 
         <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
           <label for="b-zona">Zona
@@ -135,8 +136,8 @@
     <section class="banda contenedor" id="seccion-visitadas" aria-labelledby="titulo-visitadas">
       <div class="titulo-seccion" data-reveal>
         <div>
-          <p class="antetitulo">Las que más se miran</p>
-          <h2 id="titulo-visitadas">Las más visitadas</h2>
+          <p class="antetitulo">Las más visitadas</p>
+          <h2 id="titulo-visitadas">Las más destacadas</h2>
         </div>
         <a href="./catalogo.html">Ver todo el catálogo</a>
       </div>
@@ -144,7 +145,7 @@
       <div class="reel" data-reveal>
         <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="reel__escena">
-          <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más visitadas"></div>
+          <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más destacadas"></div>
         </div>
         <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -152,7 +153,20 @@
       <p class="reel__nota">El orden se actualiza con las visitas de cada ficha.</p>
     </section>
 
-    <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
+    <section class="banda banda--alterna" id="seccion-ultimas" aria-labelledby="titulo-ultimas">
+      <div class="contenedor">
+        <div class="titulo-seccion" data-reveal>
+          <div>
+            <p class="antetitulo">Recién publicadas</p>
+            <h2 id="titulo-ultimas">Últimas propiedades</h2>
+          </div>
+          <a href="./catalogo.html">Ver todo el catálogo</a>
+        </div>
+        <div id="ultimas-propiedades" class="rejilla"></div>
+      </div>
+    </section>
+
+    <section class="banda" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
       <div class="contenedor">
         <div class="titulo-seccion" data-reveal>
           <div>
@@ -180,6 +194,7 @@
             <p class="mapa__nota">Pulse un municipio para ver sus inmuebles; los números coinciden con la lista. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
           </div>
           <div class="zonas-lista" id="zonas-lista"></div>
+          <button class="ver-mas" type="button" id="zonas-ver-mas" aria-controls="zonas-lista" aria-expanded="false" hidden>Ver los municipios restantes</button>
         </div>
       </div>
     </section>
@@ -194,26 +209,90 @@
           <a href="./catalogo.html">Ver todos los inmuebles</a>
         </div>
         <div class="barrios-chips" id="barrios-chips" data-reveal></div>
+        <p class="barrios-nota">Un barrio representativo de cada municipio. Para ver todos, filtre por barrio en el <a href="./catalogo.html">catálogo</a>.</p>
+        <button class="ver-mas" type="button" id="barrios-ver-mas" aria-controls="barrios-chips" aria-expanded="false" hidden>Ver los barrios restantes</button>
       </div>
     </section>
 
-    <section class="banda banda--alterna" id="como-funciona" aria-label="Sobre nosotros">
+    <section class="banda banda--alterna" id="quienes-somos" aria-labelledby="titulo-quienes">
       <div class="contenedor">
-        <div class="editorial" data-reveal>
+        <div class="quienes-intro" data-reveal>
           <div>
-            <h2>Le acompañamos en todo el proceso</h2>
-            <p>Vender o alquilar una casa en La Habana no debería depender de la suerte. Aquí cada inmueble se publica con su precio, sus metros y sus cuartos a la vista, y cada consulta llega a la misma persona que lo conoce.</p>
-            <p>Sin formularios que se pierden ni comisiones escondidas: usted escribe, se acuerda una visita y decide con calma.</p>
+            <p class="antetitulo">Casa a la Vista</p>
+            <h2 id="titulo-quienes">Quiénes somos</h2>
+            <p>Casa a la Vista es un proyecto inmobiliario en La Habana. Reunimos casas y apartamentos con su precio, sus metros y su zona para que comparar sea más fácil y para que cada consulta llegue a una persona que conoce el inmueble.</p>
+            <p>Acompañamos la búsqueda por WhatsApp, coordinamos la visita con el propietario y damos la dirección exacta solo cuando la visita está confirmada. La información importante se dice desde el principio: qué se vende, cuánto cuesta y qué se puede esperar.</p>
           </div>
-          <div>
-            <h2>Cómo funciona</h2>
-            <ul class="lista-pasos">
-              <li><strong>Busque</strong> por municipio, zona, tipo y precio hasta dar con lo que busca.</li>
-              <li><strong>Pregunte</strong> por WhatsApp con el ID del inmueble.</li>
-              <li><strong>Visite</strong> el inmueble cuando le convenga: la visita se acuerda con el propietario, en el día y la hora que elija.</li>
-            </ul>
-            <a class="btn btn-secundario" href="./catalogo.html">Ver inmuebles disponibles</a>
+          <figure class="quienes-logo">
+            <img src="./assets/img/logo.jpg" alt="Logotipo de Casa a la Vista" width="150" height="150" loading="lazy">
+            <figcaption>Casa a la Vista · La Habana</figcaption>
+          </figure>
+        </div>
+
+        <div class="proceso" id="como-funciona">
+          <div class="proceso-cabeza" data-reveal>
+            <div>
+              <h2>Le acompañamos en todo el proceso</h2>
+              <p>Cuatro pasos, sin formularios que se pierden ni comisiones escondidas.</p>
+            </div>
+            <p class="pista">
+              <svg class="pista__raton" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg>
+              <svg class="pista__dedo" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11V6a2 2 0 1 1 4 0v5"/><path d="M13 11V9.5a2 2 0 1 1 4 0V15a6 6 0 0 1-6 6h-.5a5.5 5.5 0 0 1-5.5-5.5V13a2 2 0 0 1 4 0"/></svg>
+              <span class="pista__raton">Pase el cursor por cada paso</span>
+              <span class="pista__dedo">Toque cada paso para verlo</span>
+            </p>
           </div>
+
+          <ul class="pasos" data-reveal>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/buscar.jpg" alt="Persona buscando casas en el teléfono junto a una computadora" loading="lazy" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">01</span>
+              <span class="paso__vertical">Busque</span>
+              <div class="paso__caja" id="paso-busque">
+                <h3>Busque</h3>
+                <p>Filtre por municipio, zona, tipo y precio hasta dar con lo que busca.</p>
+                <a class="paso__mas" href="./catalogo.html">Ver inmuebles <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-busque" aria-label="Mostrar el paso Busque"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/preguntar.jpg" alt="Persona escribiendo por el teléfono mientras toma un café" loading="lazy" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">02</span>
+              <span class="paso__vertical">Pregunte</span>
+              <div class="paso__caja" id="paso-pregunte">
+                <h3>Pregunte</h3>
+                <p>Escriba por WhatsApp con el ID del inmueble. Le responde la misma persona que conoce la casa.</p>
+                <a class="paso__mas" href="https://wa.me/5359729996">Escribir <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-pregunte" aria-label="Mostrar el paso Pregunte"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./fotos/REF-005/1.jpg" alt="Fachada de una casa en La Habana" loading="lazy" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">03</span>
+              <span class="paso__vertical">Visite</span>
+              <div class="paso__caja" id="paso-visite">
+                <h3>Visite</h3>
+                <p>La visita se acuerda con el propietario, en el día y la hora que elija. La dirección exacta se da cuando está confirmada.</p>
+                <a class="paso__mas" href="https://wa.me/5359729996">Pedir visita <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-visite" aria-label="Mostrar el paso Visite"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/decidir.jpg" alt="Dos personas cerrando un acuerdo en una mesa" loading="lazy" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">04</span>
+              <span class="paso__vertical">Decida</span>
+              <div class="paso__caja" id="paso-decida">
+                <h3>Decida</h3>
+                <p>Compare con calma. Sin comisiones escondidas ni letra pequeña.</p>
+                <a class="paso__mas" href="./catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-decida" aria-label="Mostrar el paso Decida"></button>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -305,7 +384,7 @@
             <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
             <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
             <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-            <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
             <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
             <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
             <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
@@ -338,13 +417,14 @@
     </div>
     <div class="pie-legal">
       <p>&copy; 2026 Casa a la Vista</p>
-      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./panel/">Acceso clientes</a></p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./legal.html#creditos-fotos">Créditos de fotos</a> · <a href="./panel/">Acceso clientes</a></p>
     </div>
   </div>
 </footer>
 
-  <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-09-30","masBuscada":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Centro Habana","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Centro Habana","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"gasCalle":true,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Cerro","tipo":"casa","operacion":"venta","precio":32000,"zona":"Cerro","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":false,"electricidad":"constantes","caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Playa","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Playa","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Habana del Este","tipo":"local","operacion":"alquiler","precio":250,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":180000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo","terraza"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"reservado","asesor":"Daniel","demo":true,"alta":"2026-11-18","masBuscada":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Cerro","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Cerro","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Habana del Este","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Habana del Este","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"gasCalle":false,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false}];</script>
+  <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-09-30","masBuscada":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Cayo Hueso","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Cayo Hueso","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"gasCalle":true,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Palatino","tipo":"casa","operacion":"venta","precio":32000,"zona":"Palatino","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":false,"electricidad":"constantes","caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Buenavista","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Buenavista","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Alamar","tipo":"local","operacion":"alquiler","precio":250,"zona":"Alamar","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":180000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo","terraza"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"reservado","asesor":"Daniel","demo":true,"alta":"2026-11-18","masBuscada":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Casino Deportivo","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Casino Deportivo","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Cojímar","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Cojímar","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"gasCalle":false,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false},{"ref":"REF-011","titulo":"Casa en Los Pinos","tipo":"casa","operacion":"venta","precio":38000,"zona":"Los Pinos","municipio":"Arroyo Naranjo","habitaciones":3,"banos":2,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en Los Pinos, Arroyo Naranjo, con patio y espacio para una familia.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-20","masBuscada":false},{"ref":"REF-012","titulo":"Casa en Santiago de las Vegas","tipo":"casa","operacion":"venta","precio":42000,"zona":"Santiago de las Vegas","municipio":"Boyeros","habitaciones":3,"banos":2,"metros":130,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["patio","jardín","parqueo"],"descripcion":"Casa de demostración en Santiago de las Vegas, Boyeros, con jardín y patio.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-22","masBuscada":false},{"ref":"REF-013","titulo":"Casa en Santa María del Rosario","tipo":"casa","operacion":"venta","precio":35000,"zona":"Santa María del Rosario","municipio":"Cotorro","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en Santa María del Rosario, Cotorro, con patio y buena ventilación.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-014","titulo":"Apartamento en La Víbora","tipo":"apartamento","operacion":"venta","precio":30000,"zona":"La Víbora","municipio":"Diez de Octubre","habitaciones":2,"banos":1,"metros":75,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en La Víbora, Diez de Octubre, con balcón y buena conexión con el centro.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-26","masBuscada":false},{"ref":"REF-015","titulo":"Casa en Guanabacoa","tipo":"casa","operacion":"venta","precio":28000,"zona":"Guanabacoa","municipio":"Guanabacoa","habitaciones":3,"banos":2,"metros":115,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en Guanabacoa, con patio y espacio para ampliar.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-016","titulo":"Apartamento en La Coronela","tipo":"apartamento","operacion":"venta","precio":26000,"zona":"La Coronela","municipio":"La Lisa","habitaciones":2,"banos":1,"metros":70,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en La Coronela, La Lisa, con balcón y precio contenido.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-30","masBuscada":false},{"ref":"REF-017","titulo":"Casa en Pogolotti","tipo":"casa","operacion":"venta","precio":30000,"zona":"Pogolotti","municipio":"Marianao","habitaciones":3,"banos":2,"metros":105,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en Pogolotti, Marianao, con patio y espacio para familia.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-02","masBuscada":false},{"ref":"REF-018","titulo":"Casa en alquiler en Regla","tipo":"casa","operacion":"alquiler","precio":280,"zona":"Regla","municipio":"Regla","habitaciones":2,"banos":1,"metros":90,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio"],"descripcion":"Casa de demostración en alquiler en Regla, con patio y cerca del transporte.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-04","masBuscada":false},{"ref":"REF-019","titulo":"Apartamento en Monterrey","tipo":"apartamento","operacion":"venta","precio":27000,"zona":"Monterrey","municipio":"San Miguel del Padrón","habitaciones":2,"banos":1,"metros":72,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en Monterrey, San Miguel del Padrón, con balcón y buena iluminación.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-05","masBuscada":false},{"ref":"REF-020","titulo":"Apartamento en Plaza Vieja","tipo":"apartamento","operacion":"venta","precio":70000,"zona":"Plaza Vieja","municipio":"La Habana Vieja","habitaciones":2,"banos":1,"metros":78,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en Plaza Vieja, La Habana Vieja, con balcón y buena iluminación.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-06","masBuscada":false}];</script>
   <script type="module" src="./assets/js/portada.mjs"></script>
+  <script type="module" src="./assets/js/proceso.mjs"></script>
   <script type="module" src="./assets/js/nav.mjs"></script>
 </body>
 </html>

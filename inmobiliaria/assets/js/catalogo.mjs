@@ -250,6 +250,7 @@ function iniciar() {
   if (limpiar && limpiar.addEventListener) {
     limpiar.addEventListener('click', () => {
       escribirFormulario({});
+      pintarBarrios();
       actualizar();
     });
   }
@@ -277,6 +278,7 @@ function iniciar() {
   }
 
   escribirFormulario(leerFiltros(location.search));
+  pintarBarrios();
   pintar(leerFiltros(location.search));
 }
 

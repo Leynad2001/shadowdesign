@@ -19,6 +19,7 @@ const TRAZOS = {
   telefono: '<path d="M5 4h4l2 5-2.4 1.6a11 11 0 0 0 4.8 4.8L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   cisterna: '<path d="M12 3s6 6.3 6 10a6 6 0 0 1-12 0c0-3.7 6-10 6-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
   electricidad: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+  pin: '<path d="M12 21s6-5.6 6-11a6 6 0 0 0-12 0c0 5.4 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>',
   si: '<path d="M4 12.5l5 5L20 6.5"/>',
   no: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
   generico: '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'

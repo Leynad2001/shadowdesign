@@ -1,7 +1,8 @@
 // Reel 3D de las casas más visitadas: abanico en perspectiva, sin librerías.
 import { disponibles } from './filtros.mjs';
 import { formatearPrecio, idPublico, slugDe } from './formato.mjs';
-import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
+import { escaparAtributo, escaparHtml, marcadorFoto } from './html.mjs';
+import { icono } from './iconos.mjs';
 import { leerVisitas, formatearVisitas } from './visitas.mjs';
 
 const MAXIMO = 5;
@@ -14,7 +15,7 @@ const ESPERA = 3500;
 function tarjetaReel(inmueble, visitas) {
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
   const foto = fotos.length > 0
-    ? `<img src="./fotos/${escaparAtributo(inmueble.ref)}/${escaparAtributo(variante640(fotos[0]))}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
+    ? `<img src="./fotos/${escaparAtributo(inmueble.ref)}/${escaparAtributo(fotos[0])}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="1200" height="800">`
     : marcadorFoto(inmueble);
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
   const precio = Number.isFinite(Number(inmueble.precio)) && inmueble.precio !== null && inmueble.precio !== ''
@@ -29,7 +30,7 @@ function tarjetaReel(inmueble, visitas) {
         <div class="reel__cuerpo">
           <p class="tarjeta__precio">${precio}</p>
           <h3 class="tarjeta__titulo">${escaparHtml(inmueble.titulo)}</h3>
-          <p class="tarjeta__zona">${escaparHtml(zona)}</p>
+          <p class="tarjeta__zona">${icono('pin')}<span>${escaparHtml(zona)}</span></p>
           <p class="tarjeta__ref">ID ${escaparHtml(idPublico(inmueble.ref))}</p>
         </div>
       </a>
@@ -65,16 +66,8 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
       puntos.innerHTML = tarjetas.map((_, i) => `<button type="button" class="reel__punto" aria-label="Ir a la casa ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
     }
 
-    tarjetas.forEach((tarjeta, i) => {
-      tarjeta.addEventListener('click', (evento) => {
-        if (i !== activo) {
-          evento.preventDefault();
-          irA(i);
-          arrancar();
-        }
-      });
-    });
-
+    // Cada tarjeta es un enlace: se puede abrir cualquier inmueble del reel,
+    // esté al frente o a los lados. El arrastre lateral sigue girando el reel.
     activo = 0;
     pintar();
     arrancar();
@@ -143,14 +136,22 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   });
 
   let inicio = null;
-  pista.addEventListener('pointerdown', (evento) => { inicio = evento.clientX; parar(); });
+  let evitarClick = false;
+  pista.addEventListener('pointerdown', (evento) => { inicio = evento.clientX; evitarClick = false; parar(); });
   pista.addEventListener('pointerup', (evento) => {
     if (inicio == null) return;
     const salto = evento.clientX - inicio;
     inicio = null;
+    evitarClick = Math.abs(salto) > 10;
     if (salto <= -40) siguiente();
     else if (salto >= 40) anterior();
     arrancar();
+  });
+  pista.addEventListener('click', (evento) => {
+    if (!evitarClick) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+    evitarClick = false;
   });
   pista.addEventListener('pointercancel', () => { inicio = null; arrancar(); });
   pista.addEventListener('pointerleave', () => { inicio = null; arrancar(); });

@@ -2,14 +2,15 @@
 // Los datos llegan embebidos por el generador en `window.INMUEBLES`.
 import { disponibles, municipiosDisponibles, zonasDisponibles } from './filtros.mjs';
 import { tarjetaHTML, iniciarCarruseles } from './tarjeta.mjs';
-import { escaparAtributo, escaparHtml, variante640 } from './html.mjs';
+import { escaparAtributo, escaparHtml } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
 import { esNuevo, slugBarrio } from './formato.mjs';
-import { lemaDe } from './barrios-lemas.mjs';
+import { REPRESENTATIVOS, fotoMunicipio } from './barrios-representativos.mjs';
 
 const MAX_NUEVOS = 8;
+const MAX_ULTIMAS = 3;
 const DIAS_NUEVO = 30;
 
 const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
@@ -48,6 +49,21 @@ function porAlta(a, b) {
   return fb - fa;
 }
 
+function pintarUltimas() {
+  const contenedor = document.getElementById('ultimas-propiedades');
+  const seccion = document.getElementById('seccion-ultimas');
+  if (!contenedor) return [];
+
+  const lista = disponibles(inmuebles).sort(porAlta).slice(0, MAX_ULTIMAS);
+  if (seccion) seccion.hidden = lista.length === 0;
+
+  contenedor.innerHTML = lista
+    .map((inmueble) => tarjetaHTML(inmueble, { nuevo: esNuevo(inmueble), carrusel: true }))
+    .join('');
+  iniciarCarruseles(contenedor);
+  return lista;
+}
+
 function pintarNuevos(evitar = []) {
   const contenedor = document.getElementById('recien-llegados');
   if (!contenedor) return;
@@ -63,7 +79,7 @@ function pintarNuevos(evitar = []) {
   }
 
   contenedor.innerHTML = lista
-    .map((inmueble) => tarjetaHTML(inmueble, { nuevo: esNuevo(inmueble), carrusel: true }))
+    .map((inmueble) => tarjetaHTML(inmueble, { carrusel: true }))
     .join('');
   iniciarCarruseles(contenedor);
 
@@ -73,6 +89,51 @@ function pintarNuevos(evitar = []) {
 
 function textoCuenta(cuantos) {
   return cuantos === 1 ? '1 inmueble' : `${cuantos} inmuebles`;
+}
+
+function visiblesAlInicio() {
+  return window.matchMedia?.('(max-width: 620px)').matches ? 4 : 6;
+}
+
+function prepararVerMas({ contenedor, boton, selector, tipo }) {
+  const lista = document.getElementById(contenedor);
+  const control = document.getElementById(boton);
+  if (!lista || !control) return;
+
+  const elementos = [...lista.querySelectorAll(selector)];
+  const limite = Math.min(visiblesAlInicio(), elementos.length);
+  elementos.forEach((elemento, indice) => {
+    elemento.classList.toggle('esta-oculto', indice >= limite);
+  });
+
+  const restantes = elementos.length - limite;
+  if (restantes <= 0) {
+    control.hidden = true;
+    return;
+  }
+
+  const textoVerMas = restantes === 1
+    ? `Ver el ${tipo.slice(0, -1)} restante`
+    : `Ver los ${restantes} ${tipo} restantes`;
+
+  let abierto = false;
+
+  control.hidden = false;
+  control.setAttribute('aria-expanded', 'false');
+  control.textContent = textoVerMas;
+
+  control.onclick = () => {
+    abierto = !abierto;
+    elementos.forEach((elemento, indice) => {
+      elemento.classList.toggle('esta-oculto', !abierto && indice >= limite);
+    });
+    control.setAttribute('aria-expanded', String(abierto));
+    control.textContent = abierto ? 'Ver menos' : textoVerMas;
+    if (!abierto) {
+      const suave = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      lista.scrollIntoView({ block: 'start', behavior: suave ? 'smooth' : 'auto' });
+    }
+  };
 }
 
 function pintarMunicipios() {
@@ -116,26 +177,17 @@ function pintarMunicipios() {
   if (contenedor) {
     contenedor.innerHTML = conStock.map(([nombre, cuantos]) => {
       const url = `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(nombre))}`;
-      const fotos = lista
-        .filter((inmueble) => String(inmueble.municipio || '').trim() === nombre)
-        .map((inmueble) => {
-          const primera = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean)[0] : null;
-          return primera ? `./fotos/${escaparAtributo(inmueble.ref)}/${escaparAtributo(variante640(primera))}` : null;
-        })
-        .filter(Boolean);
-      const imagenes = fotos
-        .map((src, indice) => `<img src="${escaparAtributo(src)}" alt="${escaparAtributo(nombre)}, La Habana" loading="lazy" width="640" height="480"${indice === 0 ? ' data-activa' : ''}>`)
-        .join('');
-      const rotar = fotos.length > 1 ? ' data-rotar' : '';
-      return `<a class="zona-fila" href="${url}"${rotar}>`
-        + imagenes
+      const foto = `./assets/img/municipios/${escaparAtributo(fotoMunicipio(nombre))}`;
+      return `<a class="zona-fila" href="${url}">`
+        + `<img src="${foto}" alt="Vista de ${escaparAtributo(nombre)}, La Habana" loading="lazy" width="800" height="600" data-activa>`
         + '<span class="zona-fila__velo"></span>'
         + '<span class="zona-fila__texto">'
         + `<span class="zona-fila__num">${numero.get(nombre)}</span>`
         + `<span class="zona-fila__nombre">${escaparHtml(nombre)}</span>`
-        + `<span class="zona-fila__conteo">${textoCuenta(cuantos)}</span></span></a>`;
+        + `<span class="zona-fila__conteo">${textoCuenta(cuantos)}</span></span>`
+        + '</a>';
     }).join('');
-    rotarMunicipios(contenedor);
+    prepararVerMas({ contenedor: 'zonas-lista', boton: 'zonas-ver-mas', selector: '.zona-fila', tipo: 'municipios' });
   }
 
   const conteo = document.getElementById('conteo-zonas');
@@ -146,45 +198,13 @@ function pintarMunicipios() {
   }
 }
 
-// Las tarjetas de municipio van cambiando de foto entre los inmuebles que hay
-// en ese municipio. Se detiene al pasar el puntero o al enfocar con el teclado.
-function rotarMunicipios(raiz) {
-  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-  for (const tarjeta of raiz.querySelectorAll('[data-rotar]')) {
-    const imagenes = [...tarjeta.querySelectorAll('img')];
-    if (imagenes.length < 2) continue;
-
-    let indice = 0;
-    let temporizador = null;
-    const paso = () => {
-      imagenes[indice].removeAttribute('data-activa');
-      indice = (indice + 1) % imagenes.length;
-      imagenes[indice].setAttribute('data-activa', '');
-    };
-    const arrancar = () => {
-      if (temporizador) return;
-      temporizador = setInterval(paso, 3800);
-    };
-    const parar = () => {
-      clearInterval(temporizador);
-      temporizador = null;
-    };
-
-    arrancar();
-    tarjeta.addEventListener('mouseenter', parar);
-    tarjeta.addEventListener('mouseleave', arrancar);
-    tarjeta.addEventListener('focusin', parar);
-    tarjeta.addEventListener('focusout', arrancar);
-  }
-}
-
 function iniciar() {
   mostrarAvisoDemo();
   rellenarZonas();
   cifras();
   montarReel({ datos: inmuebles });
-  pintarNuevos();
+  const ultimas = pintarUltimas();
+  pintarNuevos(ultimas);
   pintarListados();
   pintarBarrios();
   pintarMunicipios();
@@ -196,34 +216,15 @@ function iniciar() {
 function prepararFiltros() {
   const boton = document.querySelector('.buscador-boton');
   const form = document.getElementById('buscador-principal');
-  const resumen = document.getElementById('buscador-resumen');
   if (!boton || !form) return;
-
-  const texto = (id) => document.getElementById(id)?.selectedOptions?.[0]?.textContent.trim() || '';
-
-  const actualizarResumen = () => {
-    if (!resumen) return;
-    const maximo = document.getElementById('b-max')?.value;
-    resumen.textContent = [
-      texto('b-zona'),
-      texto('b-tipo'),
-      texto('b-operacion'),
-      maximo ? `Hasta ${maximo} USD` : 'Sin límite'
-    ].filter(Boolean).join(' · ');
-  };
 
   const alternar = (abrir) => {
     const visible = abrir === undefined ? !form.hasAttribute('data-abierto') : abrir;
     form.toggleAttribute('data-abierto', visible);
     boton.setAttribute('aria-expanded', String(visible));
-    if (resumen) resumen.hidden = visible;
   };
 
   boton.addEventListener('click', () => alternar());
-
-  form.addEventListener('change', actualizarResumen);
-  form.addEventListener('input', actualizarResumen);
-  actualizarResumen();
 
   window.matchMedia?.('(min-width: 621px)').addEventListener?.('change', (evento) => {
     if (evento.matches) alternar(false);
@@ -265,38 +266,45 @@ function pintarBarrios() {
   if (!contenedor) return;
 
   const vivas = disponibles(inmuebles);
-  const mapa = new Map();
+  const conPagina = new Set();
+  const conteos = new Map();
   for (const inmueble of vivas) {
-    const nombre = String(inmueble.zona || inmueble.municipio || '').trim();
+    const municipio = String(inmueble.municipio || '').trim();
+    const nombre = String(inmueble.zona || municipio || '').trim();
     if (!nombre) continue;
-    const clave = slugBarrio(nombre);
-    const actual = mapa.get(clave) || { nombre, slug: clave, total: 0, ref: '', foto: '' };
-    actual.total += 1;
-    const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
-    if (!actual.foto && inmueble.ref && fotos.length > 0) {
-      actual.ref = inmueble.ref;
-      actual.foto = variante640(fotos[0]);
+    if (municipio) {
+      conteos.set(`${municipio}|${nombre}`, (conteos.get(`${municipio}|${nombre}`) || 0) + 1);
     }
-    mapa.set(clave, actual);
+    conPagina.add(slugBarrio(nombre));
   }
 
-  contenedor.innerHTML = [...mapa.values()]
-    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
-    .map((b) => {
-      const cuenta = b.total === 1 ? '1 inmueble' : `${b.total} inmuebles`;
-      const imagen = b.foto
-        ? `<img src="./fotos/${escaparAtributo(b.ref)}/${escaparAtributo(b.foto)}" alt="${escaparAtributo(b.nombre)}, La Habana" loading="lazy" width="640" height="480">`
-        : '';
-      const lema = lemaDe(b.nombre);
-      const linea = lema
-        ? `<span class="barrio-tarjeta__linea"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>
-        <span class="barrio-tarjeta__lema">${escaparHtml(lema)}</span>`
-        : `<span class="barrio-tarjeta__linea"><strong>${escaparHtml(b.nombre)}</strong><em>${escaparHtml(cuenta)}</em></span>`;
-      return `<a class="barrio-tarjeta${b.foto ? '' : ' barrio-tarjeta--sin-foto'}" href="./barrio/${escaparAtributo(b.slug)}.html">
-        ${imagen}
-        <span class="barrio-tarjeta__velo"></span>
-        <span class="barrio-tarjeta__texto">${linea}</span>
-      </a>`;
-    })
-    .join('');
+  const vistos = new Set();
+  const seleccion = REPRESENTATIVOS.filter((barrio) => {
+    if (vistos.has(barrio.municipio)) return false;
+    vistos.add(barrio.municipio);
+    return true;
+  });
+
+  contenedor.innerHTML = seleccion.map((barrio) => {
+    const cuantos = conteos.get(`${barrio.municipio}|${barrio.nombre}`) || 0;
+    const slug = slugBarrio(barrio.nombre);
+    const href = conPagina.has(slug)
+      ? `./barrio/${escaparAtributo(slug)}.html`
+      : `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(barrio.municipio))}&zona=${escaparAtributo(encodeURIComponent(barrio.nombre))}`;
+    const foto = `./assets/img/municipios/${escaparAtributo(fotoMunicipio(barrio.municipio))}`;
+    const cuenta = cuantos > 0
+      ? `<span class="barrio-tarjeta__cuenta">${cuantos === 1 ? '1 inmueble' : `${cuantos} inmuebles`}</span>`
+      : '<span class="barrio-tarjeta__cuenta barrio-tarjeta__cuenta--vacia">Ver en el catálogo</span>';
+    return `<a class="barrio-tarjeta" href="${href}">
+      <span class="barrio-tarjeta__foto"><img src="${foto}" alt="Vista de ${escaparAtributo(barrio.municipio)}, La Habana" loading="lazy" width="800" height="600"></span>
+      <span class="barrio-tarjeta__cuerpo">
+        <span class="barrio-tarjeta__municipio">${escaparHtml(barrio.municipio)}</span>
+        <span class="barrio-tarjeta__nombre">${escaparHtml(barrio.nombre)}</span>
+        <span class="barrio-tarjeta__desc">${escaparHtml(barrio.descripcion)}</span>
+        ${cuenta}
+      </span>
+    </a>`;
+  }).join('');
+
+  prepararVerMas({ contenedor: 'barrios-chips', boton: 'barrios-ver-mas', selector: '.barrio-tarjeta', tipo: 'barrios' });
 }

@@ -2,6 +2,14 @@
 import { revelar } from './animar.mjs';
 
 function iniciar() {
+  const marca = document.querySelector('.sitio-cabecera .marca');
+  if (marca && !marca.querySelector('.marca__lugar')) {
+    const lugar = document.createElement('span');
+    lugar.className = 'marca__lugar';
+    lugar.textContent = 'Inmuebles en La Habana';
+    marca.append(lugar);
+  }
+
   for (const rama of document.querySelectorAll('[data-nav-rama]')) {
     const boton = rama.querySelector('.nav-rama__boton');
     const menu = rama.querySelector('.nav-arbol');

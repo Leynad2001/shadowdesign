@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo — Quiénes somos y el proceso | Casa a la Vista</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fuentes/montserrat-400.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fuentes/montserrat-500.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fuentes/montserrat-600.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/fuentes/montserrat-700.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: swap; src: url("./assets/fuentes/montserrat-800.woff2") format("woff2"); }
+
+  :root {
+    --marca: #106A91;
+    --marca-oscuro: #0B4E6B;
+    --acento: #06AED9;
+    --texto: #12232b;
+    --tenue: #5b6b74;
+    --borde: #d8e3e8;
+    --ancho: 1160px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Montserrat", system-ui, sans-serif;
+    color: var(--texto);
+    background: #f4f7f9;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; font-weight: 700; letter-spacing: -.01em; }
+  p { margin: 0 0 1em; }
+  .contenedor { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: clamp(16px, 3.5vw, 32px); }
+  :focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+
+  .aviso-demo {
+    background: #f0a03c;
+    color: #2a1a02;
+    font-size: .82rem;
+    font-weight: 600;
+    text-align: center;
+    padding: .45rem 1rem;
+  }
+
+  .barra { background: var(--marca-oscuro); color: #fff; }
+  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+  .barra img { height: 42px; width: auto; border-radius: 6px; }
+  .barra span { font-size: .82rem; opacity: .85; letter-spacing: .04em; text-transform: uppercase; }
+
+  .banda { background: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .banda--alterna { background: #f4f7f9; }
+
+  .antetitulo {
+    margin: 0 0 .5rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--marca);
+  }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .intro > div { max-width: 62ch; }
+  .intro h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); }
+  .intro p { color: var(--tenue); font-size: .96rem; line-height: 1.65; }
+
+  .quienes-logo {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: .9rem;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    background: #fff;
+    border: 1px solid rgba(16, 106, 145, .16);
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(4, 26, 36, .1);
+  }
+  .quienes-logo img {
+    display: block;
+    width: min(200px, 55%);
+    height: auto;
+    border-radius: 14px;
+  }
+  .quienes-logo figcaption {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--tenue);
+    text-align: center;
+  }
+
+  .proceso-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .8rem 1.5rem;
+    margin: 2.4rem 0 0;
+  }
+  .proceso-cabeza h3 { margin: 0 0 .35rem; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); font-weight: 700; }
+  .proceso-cabeza p { margin: 0; color: var(--tenue); font-size: .96rem; }
+  .proceso-cabeza .pista {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    background: rgba(16, 106, 145, .08);
+    color: var(--marca);
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .proceso-cabeza .pista svg { flex: none; }
+  .proceso-cabeza .pista__dedo { display: none; }
+
+  /* ---------- Acordeón de pasos ---------- */
+  .pasos {
+    display: flex;
+    gap: .85rem;
+    height: min(540px, 62vh);
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .paso {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--marca-oscuro);
+    transition: flex-grow .55s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .paso__boton {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .paso__boton:focus-visible { outline-offset: -4px; }
+
+  .paso__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1), scale .9s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .paso__velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(4, 26, 36, .18) 0%, rgba(4, 26, 36, .5) 52%, rgba(4, 26, 36, .92) 100%);
+  }
+
+  .paso__num {
+    position: absolute;
+    top: 1.05rem;
+    left: 1.15rem;
+    padding: .22rem .5rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    backdrop-filter: blur(4px);
+  }
+
+  .paso__vertical {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    margin: 0;
+    font-size: clamp(1.08rem, .86rem + .6vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity .25s ease;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+  }
+
+  .paso__caja {
+    position: absolute;
+    left: 1.4rem;
+    right: 1.4rem;
+    bottom: 1.35rem;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .35s ease .08s, transform .4s cubic-bezier(.2, .7, .2, 1) .08s;
+  }
+
+  .paso__caja h3 {
+    margin: 0 0 .4rem;
+    font-size: clamp(1.25rem, 1.05rem + .9vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  .paso__caja p {
+    margin: 0;
+    max-width: 36ch;
+    font-size: .94rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .9);
+  }
+
+  .paso__caja .paso__mas {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .9rem;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 2px solid var(--acento);
+    padding-bottom: .15rem;
+  }
+
+  /* Abierto: por puntero, por teclado o por toque. */
+  .pasos[data-hay-abierto] .paso:not([data-abierto]) { flex-grow: .82; }
+
+  .paso[data-abierto] { flex-grow: 3.8; }
+
+  .paso[data-abierto] .paso__vertical { opacity: 0; }
+
+  .paso[data-abierto] .paso__caja { opacity: 1; transform: none; }
+
+  .paso[data-abierto] .paso__foto { scale: 1.06; }
+
+  .paso[data-abierto] { box-shadow: 0 18px 44px rgba(4, 26, 36, .28); }
+
+  .paso__icono { display: none; }
+
+  .nota-demo {
+    margin: 1.4rem 0 0;
+    font-size: .82rem;
+    color: var(--tenue);
+  }
+
+  .creditos-demo {
+    margin: .5rem 0 0;
+    font-size: .74rem;
+    color: var(--tenue);
+    opacity: .85;
+  }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; }
+    .proceso-cabeza { margin-top: 1.9rem; }
+    .proceso-cabeza .pista__raton { display: none; }
+    .proceso-cabeza .pista__dedo { display: inline; }
+
+    /* El mismo acordeón, pero en vertical: la tarjeta abierta crece. */
+    .pasos { flex-direction: column; height: auto; gap: .7rem; }
+    .paso { flex: none; }
+    .paso { height: 148px; transition: height .5s cubic-bezier(.2, .7, .2, 1); }
+    .paso[data-abierto] { height: 330px; }
+    .paso__vertical { display: none; }
+
+    .paso__caja {
+      left: 1.15rem;
+      right: 1.15rem;
+      bottom: 1.1rem;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .paso__caja h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+    .paso__caja p {
+      font-size: .89rem;
+      line-height: 1.55;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity .32s ease .05s, max-height .45s cubic-bezier(.2, .7, .2, 1);
+    }
+    .paso__caja .paso__mas { display: none; }
+    .paso[data-abierto] .paso__caja p { max-height: 180px; opacity: 1; }
+
+    .paso__icono { display: none; }
+
+    .paso[data-abierto] .paso__foto { scale: 1.04; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paso, .paso__foto, .paso__caja, .paso__caja p, .paso__vertical, .paso__icono { transition: none; }
+  }
+</style>
+</head>
+<body>
+<p class="aviso-demo">Ejemplo para revisión · nada de esto está publicado</p>
+<div class="barra">
+  <div class="contenedor">
+    <img src="./assets/img/logo.jpg" alt="Casa a la Vista">
+    <span>Inmuebles en La Habana</span>
+  </div>
+</div>
+
+<main>
+  <section class="banda banda--alterna">
+    <div class="contenedor">
+      <div class="intro">
+        <div>
+          <p class="antetitulo">Casa a la Vista</p>
+          <h2>Quiénes somos</h2>
+          <p>Casa a la Vista es un proyecto inmobiliario en La Habana. Reunimos casas y apartamentos con su precio, sus metros y su zona para que comparar sea más fácil y para que cada consulta llegue a una persona que conoce el inmueble.</p>
+          <p>Acompañamos la búsqueda por WhatsApp, coordinamos la visita con el propietario y damos la dirección exacta solo cuando la visita está confirmada.</p>
+        </div>
+        <figure class="quienes-logo">
+          <img src="./assets/img/logo.jpg" alt="Logotipo de Casa a la Vista" width="150" height="150" loading="lazy">
+          <figcaption>Casa a la Vista · La Habana</figcaption>
+        </figure>
+      </div>
+
+      <div class="proceso-cabeza">
+        <div>
+          <h3>Le acompañamos en todo el proceso</h3>
+          <p>Cuatro pasos, sin formularios que se pierden ni comisiones escondidas.</p>
+        </div>
+        <span class="pista">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v4M15 3v4"/><rect x="6" y="7" width="12" height="14" rx="6"/><path d="M12 11v3"/></svg>
+          <span class="pista__raton">Pase el cursor por cada paso</span>
+          <span class="pista__dedo">Toque cada paso para verlo</span>
+        </span>
+      </div>
+
+      <ul class="pasos">
+        <li class="paso">
+          <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-1">
+            <img class="paso__foto" src="./assets/img/proceso/buscar.jpg" alt="Persona buscando inmuebles en el teléfono junto a una computadora" loading="lazy">
+            <span class="paso__velo"></span>
+            <span class="paso__num">01</span>
+            <span class="paso__icono" aria-hidden="true"></span>
+            <span class="paso__vertical" aria-hidden="true">Busque</span>
+            <span class="paso__caja" id="paso-1">
+              <h3>Busque</h3>
+              <p>Filtre por municipio, zona, tipo y precio. Cada inmueble se publica con su precio, sus metros y sus cuartos a la vista.</p>
+              <span class="paso__mas">Ver inmuebles <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="paso">
+          <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-2">
+            <img class="paso__foto" src="./assets/img/proceso/preguntar.jpg" alt="Persona escribiendo por el teléfono para preguntar por un inmueble" loading="lazy">
+            <span class="paso__velo"></span>
+            <span class="paso__num">02</span>
+            <span class="paso__icono" aria-hidden="true"></span>
+            <span class="paso__vertical" aria-hidden="true">Pregunte</span>
+            <span class="paso__caja" id="paso-2">
+              <h3>Pregunte</h3>
+              <p>Escriba por WhatsApp con el ID del inmueble. La consulta llega a la misma persona que conoce la casa y la responde.</p>
+              <span class="paso__mas">Escribir <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="paso">
+          <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-3">
+            <img class="paso__foto" src="./fotos/REF-005/1.jpg" alt="Fachada de una de las casas que se pueden visitar" loading="lazy">
+            <span class="paso__velo"></span>
+            <span class="paso__num">03</span>
+            <span class="paso__icono" aria-hidden="true"></span>
+            <span class="paso__vertical" aria-hidden="true">Visite</span>
+            <span class="paso__caja" id="paso-3">
+              <h3>Visite</h3>
+              <p>La visita se acuerda con el propietario, en el día y la hora que elija. La dirección exacta se da cuando la visita está confirmada.</p>
+              <span class="paso__mas">Pedir visita <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="paso">
+          <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-4">
+            <img class="paso__foto" src="./assets/img/proceso/decidir.jpg" alt="Dos personas cerrando el trato con un apretón de manos" loading="lazy">
+            <span class="paso__velo"></span>
+            <span class="paso__num">04</span>
+            <span class="paso__icono" aria-hidden="true"></span>
+            <span class="paso__vertical" aria-hidden="true">Decida</span>
+            <span class="paso__caja" id="paso-4">
+              <h3>Decida</h3>
+              <p>Compare con calma y sin presión. Usted decide cuándo avanzar; nosotros ponemos la información clara desde el principio.</p>
+              <span class="paso__mas">Ver el catálogo <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="nota-demo">Ejemplo de interacción: al pasar el cursor (o tocar en el móvil) se abre la tarjeta del paso. Con teclado, Tab enfoca cada paso; Enter lo fija abierto.</p>
+
+      <p class="creditos-demo">Fotos: Shixart1985 (CC BY 2.0), Nenad Stojkovic (CC BY 2.0), rawpixel (CC0); fachada de inmueble de demostración.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Un solo paso abierto a la vez, por puntero, teclado o toque.
+  const pasos = [...document.querySelectorAll('.paso')];
+  const lista = document.querySelector('.pasos');
+  const abrir = (paso) => {
+    for (const otro of pasos) {
+      otro.removeAttribute('data-abierto');
+      otro.querySelector('.paso__boton').setAttribute('aria-expanded', 'false');
+    }
+    paso.setAttribute('data-abierto', '');
+    paso.querySelector('.paso__boton').setAttribute('aria-expanded', 'true');
+    lista.setAttribute('data-hay-abierto', '');
+  };
+  const cerrar = (paso) => {
+    paso.removeAttribute('data-abierto');
+    paso.querySelector('.paso__boton').setAttribute('aria-expanded', 'false');
+    if (!pasos.some((otro) => otro.hasAttribute('data-abierto'))) lista.removeAttribute('data-hay-abierto');
+  };
+
+  const cerrarTodos = () => {
+    for (const paso of pasos) {
+      paso.removeAttribute('data-abierto');
+      paso.querySelector('.paso__boton').setAttribute('aria-expanded', 'false');
+    }
+    lista.removeAttribute('data-hay-abierto');
+  };
+
+  const hoverCapaz = window.matchMedia('(hover: hover)').matches;
+  let recien = { paso: null, cuando: 0 };
+
+  for (const paso of pasos) {
+    const boton = paso.querySelector('.paso__boton');
+
+    boton.addEventListener('click', () => {
+      // El toque que acaba de abrir la tarjeta no debe cerrarla en el acto.
+      if (recien.paso === paso && performance.now() - recien.cuando < 700) return;
+      if (!hoverCapaz && paso.hasAttribute('data-abierto')) cerrar(paso);
+      else abrir(paso);
+    });
+
+    // Teclado: al enfocar un paso se abre.
+    boton.addEventListener('focusin', () => abrir(paso));
+
+    if (hoverCapaz) {
+      // Ratón: se abre al pasar por encima y se cierra al salir de la lista.
+      paso.addEventListener('pointerenter', () => abrir(paso));
+    }
+  }
+
+  if (hoverCapaz) {
+    // Al dejar la zona de los pasos todo vuelve a su sitio. El foco del
+    // teclado cierra igual al salir con Tab.
+    lista.addEventListener('pointerleave', cerrarTodos);
+    lista.addEventListener('focusout', (evento) => {
+      if (!lista.contains(evento.relatedTarget)) cerrarTodos();
+    });
+  }
+
+  // En pantallas táctiles, tocar cualquier parte de la tarjeta la abre:
+  // no hay que apuntar al «+».
+  if (!hoverCapaz) {
+    for (const paso of pasos) {
+      paso.addEventListener('pointerdown', () => {
+        if (paso.hasAttribute('data-abierto')) return;
+        abrir(paso);
+        recien = { paso, cuando: performance.now() };
+      }, { passive: true });
+    }
+  }
+</script>
+</body>
+</html>

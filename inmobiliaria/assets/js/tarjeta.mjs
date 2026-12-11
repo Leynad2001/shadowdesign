@@ -1,5 +1,5 @@
 // Tarjeta de un inmueble para la portada y el catálogo.
-import { formatearPrecio, idPublico, plural, slugDe } from './formato.mjs';
+import { formatearPrecio, haceCuanto, idPublico, plural, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
 import { icono } from './iconos.mjs';
 
@@ -32,13 +32,10 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
 
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
   const operacion = inmueble.operacion === 'alquiler' ? 'Alquiler' : 'Venta';
-  const porMetro = operacion === 'Venta' && Number(inmueble.precio) > 0 && Number(inmueble.metros) > 0
-    ? `USD ${Math.round(Number(inmueble.precio) / Number(inmueble.metros)).toLocaleString('es-ES')} / m²`
-    : '';
   const amueblado = (Array.isArray(inmueble.caracteristicas) ? inmueble.caracteristicas : []).some((c) => /amuebl/i.test(String(c)))
     ? 'Amueblado'
     : '';
-  const extra = porMetro || amueblado;
+  const extra = amueblado;
 
   const datos = [
     inmueble.habitaciones ? ['cama', plural(inmueble.habitaciones, 'cuarto', 'cuartos')] : null,
@@ -47,6 +44,7 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   ].filter(Boolean).map(([nombre, texto]) => `<li>${icono(nombre)}${escaparHtml(texto)}</li>`).join('');
 
   const zona = [...new Set([inmueble.zona, inmueble.municipio].filter(Boolean))].join(', ');
+  const edad = haceCuanto(inmueble.alta);
 
   const precio = Number.isFinite(Number(inmueble.precio)) && inmueble.precio !== null && inmueble.precio !== ''
     ? escaparHtml(formatearPrecio(inmueble.precio)) + periodo
@@ -59,8 +57,8 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="${escaparAtributo(url)}">
       <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
     </a>
-    <button type="button" class="foto-flecha foto-flecha--prev" aria-label="Foto anterior">&#8249;</button>
-    <button type="button" class="foto-flecha foto-flecha--next" aria-label="Foto siguiente">&#8250;</button>
+    <button type="button" class="foto-flecha foto-flecha--prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="foto-flecha foto-flecha--next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span class="foto-cuenta" aria-live="polite">1/${urls.length}</span>
   </div>`
     : `<div class="tarjeta__media">
@@ -76,9 +74,9 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
       <p class="tarjeta__precio">${precio}<span class="tarjeta__operacion">${operacion}</span></p>
       <p class="tarjeta__ref">ID ${escaparHtml(idPublico(ref))}</p>
       <h3 class="tarjeta__titulo">${escaparHtml(inmueble.titulo)}</h3>
-      <p class="tarjeta__zona">${escaparHtml(zona)}</p>
+      <p class="tarjeta__zona">${icono('pin')}<span>${escaparHtml(zona)}</span></p>
       <ul class="tarjeta__datos">${datos}</ul>
-      <div class="tarjeta__pie"><span>Ver ficha →</span>${extra ? `<span>${escaparHtml(extra)}</span>` : ''}</div>
+      <div class="tarjeta__pie"><span>Ver ficha →</span>${extra ? `<span>${escaparHtml(extra)}</span>` : ''}${edad ? `<span class="tarjeta__edad">${escaparHtml(edad)}</span>` : ''}</div>
     </div>
   </a>${acciones}
 </article>`;

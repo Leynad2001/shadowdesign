@@ -1,6 +1,7 @@
 // Acciones de la ficha: visitas, favorito, comparar, compartir y pedir visita.
 import { formatearVisitas, sumarVisita } from './visitas.mjs';
 import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './favoritos.mjs';
+import { haceCuanto } from './formato.mjs';
 
 function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
   boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
@@ -68,6 +69,11 @@ export async function compartir({ titulo = '', texto = '', url = location.href }
 export function iniciarFicha() {
   const raiz = document.querySelector('[data-ficha]');
   if (!raiz) return;
+
+  for (const sello of raiz.querySelectorAll('[data-publicado]')) {
+    const cuando = haceCuanto(sello.getAttribute('datetime'));
+    if (cuando) sello.textContent = cuando;
+  }
 
   iniciarGaleria();
 

@@ -60,6 +60,22 @@ export function esNuevo(inmueble, dias = 30) {
   return Date.now() - alta < dias * 24 * 60 * 60 * 1000;
 }
 
+/** Tiempo transcurrido desde la publicación: «Hoy», «Hace 3 días», «Hace 2 meses». */
+export function haceCuanto(fecha, ahora = Date.now()) {
+  const alta = Date.parse(String(fecha || ''));
+  const hoy = Number(ahora);
+  if (!Number.isFinite(alta) || !Number.isFinite(hoy)) return '';
+  const dias = Math.floor((hoy - alta) / (24 * 60 * 60 * 1000));
+  if (dias < 0) return '';
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return 'Hace 1 día';
+  if (dias < 30) return `Hace ${dias} días`;
+  const meses = Math.floor(dias / 30);
+  if (meses < 12) return meses === 1 ? 'Hace 1 mes' : `Hace ${meses} meses`;
+  const anios = Math.floor(meses / 12);
+  return anios === 1 ? 'Hace 1 año' : `Hace ${anios} años`;
+}
+
 export function coincide(inmueble, filtros = {}) {
   const dato = inmueble || {};
   const f = filtros || {};
