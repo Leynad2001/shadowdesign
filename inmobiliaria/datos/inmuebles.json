@@ -601,7 +601,7 @@
     },
     {
       "ref": "REF-020",
-      "titulo": "Apartamento en Plaza Vieja",
+      "titulo": "Apartamento en Plaza Vieja OK",
       "tipo": "apartamento",
       "operacion": "venta",
       "precio": 70000,
@@ -624,11 +624,11 @@
         "2.jpg"
       ],
       "destacado": false,
+      "masBuscada": false,
+      "alta": "2026-12-06",
       "estado": "disponible",
       "asesor": "Daniel",
-      "demo": true,
-      "alta": "2026-12-06",
-      "masBuscada": false
+      "demo": true
     }
   ]
 }
