@@ -55,16 +55,10 @@
     const boton = document.getElementById('entrar');
     const olvidarZona = document.getElementById('olvidar-zona');
 
-    olvidarZona.hidden = !sessionStorage.getItem(SESION);
-
-    try {
-      const guardada = JSON.parse(sessionStorage.getItem(SESION) || 'null');
-      // Las sesiones viejas, sin token, no valen en el panel publicado.
-      if (guardada && guardada.token && !servidorLocal) location.replace('./panel.html');
-      if (guardada && !guardada.token && !servidorLocal) sessionStorage.removeItem(SESION);
-    } catch {
-      sessionStorage.removeItem(SESION);
-    }
+    // Al abrir el panel se pide siempre la contraseña: la sesión anterior se
+    // descarta para que nadie entre solo por dejar la pestaña abierta.
+    sessionStorage.removeItem(SESION);
+    olvidarZona.hidden = true;
 
     function avisar(texto, tipo = 'info') {
       estado.textContent = texto;
