@@ -646,7 +646,7 @@ function mostrarModo() {
   const admin = sesion.rol === 'admin';
   chip.textContent = admin ? 'Admin' : 'Consulta';
   chip.hidden = false;
-  $('sesion-repo').textContent = sesion.usuario;
+  $('sesion-repo').textContent = sesion.nombre || sesion.usuario;
   $('btn-salir').hidden = false;
   for (const id of ['btn-guardar', 'btn-vendido', 'btn-borrar', 'btn-nuevo']) {
     const boton = $(id);
@@ -728,6 +728,7 @@ async function arrancar() {
       return;
     }
     sesion.rol = quien.rol || sesion.rol;
+    sesion.nombre = quien.nombre || sesion.nombre || sesion.usuario;
   } catch {
     // Sin conexión en este momento: el aviso saldrá al cargar el catálogo.
   }

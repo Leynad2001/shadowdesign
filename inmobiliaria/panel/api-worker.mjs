@@ -59,6 +59,7 @@ export async function entrar(usuario, clave, { fetchImpl = globalThis.fetch } = 
   }
   globalThis.sessionStorage?.setItem(SESION, JSON.stringify({
     usuario: datos.usuario,
+    nombre: datos.nombre || datos.usuario,
     rol: datos.rol,
     token: datos.token
   }));

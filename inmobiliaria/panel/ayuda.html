@@ -20,31 +20,36 @@
 
   <main class="panel">
     <article class="tarjeta ayuda-pagina">
-      <h1>Entrar al panel</h1>
-      <p>El panel es privado. Se entra con el <strong>usuario</strong> y la <strong>contraseña</strong> que entrega SHADOW DESIGN. No se publican aquí, y tampoco están escritos en el sitio: en el repositorio solo viaja la huella de cada usuario y el hash de la contraseña, así que nadie puede leerlos desde GitHub.</p>
+      <h1>Cómo usar el panel</h1>
+      <p>El panel es privado. Entra con el <strong>usuario</strong> y la <strong>contraseña</strong> que te entregué. No los compartas: son tuyos y con ellos se cambia el catálogo del sitio.</p>
 
       <div class="aviso-importante">
-        <h2>Barrera de privacidad, no caja fuerte</h2>
-        <p>El sitio es estático y cualquiera puede descargar sus archivos. El panel <strong>oculta el catálogo de administración y limita quién entra</strong>, pero no es un sistema seguro: no lo uses para datos confidenciales ni desde equipos públicos. Cierra la sesión al terminar en un equipo que no sea tuyo.</p>
+        <h2>Si algo no funciona, escríbeme</h2>
+        <p>No tienes que tocar nada por dentro ni buscar el error: <strong>escríbeme por WhatsApp</strong> y lo resolvemos. Cuéntame qué estabas haciendo y qué mensaje viste, o mándame una captura de la pantalla.</p>
+        <p><a class="enlace-accion" href="https://wa.me/5359729996?text=Hola%2C%20necesito%20ayuda%20con%20el%20panel%20de%20Casa%20a%20la%20Vista">Escribirme por WhatsApp</a></p>
       </div>
 
-      <h2>Qué se puede hacer desde el panel</h2>
+      <h2>Qué puedes hacer</h2>
       <ul class="lista-ayuda">
-        <li><strong>Consultar el catálogo completo</strong>: inmuebles publicados, precios, estado, fotos y datos de cada uno.</li>
+        <li><strong>Ver el catálogo completo</strong>: inmuebles publicados, precios, estado, fotos y datos de cada uno.</li>
         <li><strong>Buscar y filtrar</strong> por título, zona, ID o estado.</li>
-        <li><strong>Revisar la ficha</strong> de cada inmueble con sus servicios: gas de la calle, teléfono fijo, cisterna propia y cómo se comporta la electricidad en la zona.</li>
+        <li><strong>Abrir la ficha</strong> de un inmueble y revisar sus servicios: gas de la calle, teléfono fijo, cisterna propia y cómo se comporta la electricidad en la zona.</li>
+        <li><strong>Editar un inmueble</strong>: precio, título, descripción, metros, servicios y fotos.</li>
+        <li><strong>Añadir uno nuevo</strong> o <strong>marcarlo como vendido</strong> para que salga del sitio.</li>
       </ul>
-      <p>El panel no publica cambios: los datos del sitio se actualizan desde SHADOW DESIGN. Si necesitas cambiar un precio, retirar un inmueble o añadir uno nuevo, escribe y se hace en el sitio.</p>
 
-      <h2>Si algo falla</h2>
+      <h2>Qué pasa al guardar</h2>
+      <p>Al pulsar <strong>Guardar</strong>, el panel envía los cambios y el sitio se actualiza solo en <strong>un minuto</strong>, aproximadamente. Verás el aviso «Guardado» en la barra. Después puedes abrir la web y comprobar que el cambio está ahí. Si en unos minutos no aparece, escríbeme.</p>
+
+      <h2>Cuidados sencillos</h2>
       <ul class="lista-ayuda">
-        <li><strong>«Usuario o contraseña incorrectos».</strong> Revisa mayúsculas y que no haya espacios de más. Si sigue igual, pide la contraseña a SHADOW DESIGN.</li>
-        <li><strong>«No se pudo leer la lista de usuarios».</strong> Suele ser falta de conexión o una versión vieja en caché. Recarga con Ctrl+F5.</li>
-        <li><strong>La sesión se cierra sola.</strong> La sesión vive solo en la pestaña: al cerrarla hay que volver a entrar.</li>
+        <li>No uses el panel desde un equipo que no sea tuyo; si lo haces, pulsa <strong>Salir</strong> al terminar.</li>
+        <li>La sesión dura 8 horas. Pasado ese tiempo te pedirá la contraseña otra vez.</li>
+        <li>Las fotos que subas se reducen y se les quitan los datos del teléfono (ubicación y fecha) antes de publicarse.</li>
       </ul>
 
-      <h2>Cómo se cambia la contraseña</h2>
-      <p>Lo hace SHADOW DESIGN: se ejecuta <code>node herramientas/crear-usuarios.mjs</code> con la contraseña nueva en la variable <code>PANEL_CLAVE</code> y se vuelve a publicar el panel. La contraseña anterior deja de servir en ese momento.</p>
+      <h2>La contraseña</h2>
+      <p>La eliges tú y puedes pedirme cambiarla cuando quieras. No la escribas en el sitio ni la mandes por mensajes abiertos: si necesitas cambiarla, escríbeme y la renovamos.</p>
 
       <p class="pie"><a href="./index.html">Volver al acceso del panel</a></p>
     </article>

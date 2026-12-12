@@ -622,6 +622,27 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+.enlace-accion {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.45rem;
+  background: var(--marca);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-accion:hover {
+  background: #0b5170;
+  text-decoration: none;
+}
+
+.enlace-accion:focus-visible {
+  outline: 3px solid #7fd4ef;
+  outline-offset: 2px;
+}
+
 @media (max-width: 560px) {
   .barra {
     align-items: flex-start;
