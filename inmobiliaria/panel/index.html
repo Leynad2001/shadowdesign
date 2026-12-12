@@ -38,9 +38,12 @@
   <script type="module">
     import { huellaUsuario, verificarContrasena } from './boveda.mjs?v=5';
     import { esLocal } from './api-local.mjs?v=3';
+    import { entrar } from './api-worker.mjs?v=1';
 
     // Con el servidor de desarrollo se entra directo, sin contraseña.
+    let servidorLocal = false;
     esLocal().then((local) => {
+      servidorLocal = local;
       if (local) location.replace('./panel.html');
     });
 
@@ -54,8 +57,13 @@
 
     olvidarZona.hidden = !sessionStorage.getItem(SESION);
 
-    if (sessionStorage.getItem(SESION)) {
-      location.replace('./panel.html');
+    try {
+      const guardada = JSON.parse(sessionStorage.getItem(SESION) || 'null');
+      // Las sesiones viejas, sin token, no valen en el panel publicado.
+      if (guardada && guardada.token && !servidorLocal) location.replace('./panel.html');
+      if (guardada && !guardada.token && !servidorLocal) sessionStorage.removeItem(SESION);
+    } catch {
+      sessionStorage.removeItem(SESION);
     }
 
     function avisar(texto, tipo = 'info') {
@@ -87,6 +95,16 @@
         }
 
         avisar('Comprobando…', 'info');
+
+        // Panel publicado: las credenciales las comprueba el Worker de Cloudflare.
+        if (!(await esLocal())) {
+          await entrar(usuario, contrasena);
+          form.reset();
+          avisar('Acceso correcto. Abriendo el panel…', 'ok');
+          location.replace('./panel.html');
+          return;
+        }
+
         const datos = await leerUsuarios();
         // El nombre de usuario tampoco se guarda en claro: se busca su huella.
         const huella = await huellaUsuario(usuario);

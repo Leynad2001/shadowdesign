@@ -3,6 +3,7 @@
 // por `../assets/js/`.
 
 import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
+import { comprobarSesion, transporteRemoto } from './api-worker.mjs';
 import { procesarArchivo } from './fotos.mjs';
 import { validarCatalogo, ELECTRICIDAD, CARACTERISTICAS_COMUNES } from '../assets/js/modelo.mjs?v=5';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
@@ -47,30 +48,6 @@ const transporteLocal = {
   guardar: (archivos) => guardarLocal(archivos),
   leerArchivo: (ruta) => leerArchivoLocal(ruta)
 };
-
-function transportePublico() {
-  // El catálogo publicado viaja dentro del propio sitio: no depende de GitHub
-  // ni de un token, y funciona igual en local y en Pages.
-  const datos = new URL('../datos/inmuebles.json', location.href).href;
-  const fotos = new URL('../fotos/', location.href).href;
-  return {
-    nombre: 'publico',
-    cargar: async () => {
-      const res = await fetch(datos, { cache: 'no-store' });
-      if (!res.ok) throw new Error('No se pudo leer el catálogo publicado.');
-      const json = await res.json();
-      return { inmuebles: json.inmuebles || [] };
-    },
-    guardar: async () => {
-      throw new Error('Modo consulta: los cambios se publican desde SHADOW DESIGN.');
-    },
-    leerArchivo: async (ruta) => {
-      const res = await fetch(`${fotos}${ruta}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error('No se pudo leer la foto.');
-      return new Uint8Array(await res.arrayBuffer());
-    }
-  };
-}
 
 function normalizar(texto) {
   return String(texto == null ? '' : texto)
@@ -572,7 +549,7 @@ async function guardarFormulario() {
   if (guardando) return;
   const entrada = leerFicha();
   const original = indiceEditando >= 0 ? catalogo[indiceEditando] : null;
-  entrada.fotos = fotos.map((_, i) => `${String(i + 1).padStart(2, '0')}.jpg`);
+  entrada.fotos = fotos.map((_, i) => `${i + 1}.jpg`);
   entrada.demo = original ? original.demo === true : esDemo();
 
   const nuevoCatalogo = JSON.parse(JSON.stringify(catalogo));
@@ -666,13 +643,14 @@ function mostrarModo() {
     $('btn-salir').hidden = true;
     return;
   }
-  chip.textContent = sesion.rol === 'admin' ? 'Admin' : 'Consulta';
+  const admin = sesion.rol === 'admin';
+  chip.textContent = admin ? 'Admin' : 'Consulta';
   chip.hidden = false;
   $('sesion-repo').textContent = sesion.usuario;
   $('btn-salir').hidden = false;
   for (const id of ['btn-guardar', 'btn-vendido', 'btn-borrar', 'btn-nuevo']) {
     const boton = $(id);
-    if (boton) boton.disabled = true;
+    if (boton) boton.disabled = !admin;
   }
 }
 
@@ -683,10 +661,10 @@ function conectar() {
   prepararLugares();
   mostrarModo();
 
-  if (transporte.nombre === 'publico') {
+  if (transporte.nombre !== 'local' && sesion.rol !== 'admin') {
     const aviso = document.createElement('p');
     aviso.className = 'aviso-solo-lectura';
-    aviso.textContent = 'Modo consulta: puedes revisar el catálogo y los datos de cada inmueble. Los cambios se publican desde SHADOW DESIGN.';
+    aviso.textContent = 'Modo consulta: puedes revisar el catálogo y los datos de cada inmueble. Para cambiarlos hace falta el usuario de administración.';
     $('estado-panel').before(aviso);
   }
 
@@ -737,11 +715,22 @@ async function arrancar() {
     return;
   }
   sesion = leerSesion();
-  if (!sesion) {
+  if (!sesion || !sesion.token) {
     location.replace('./index.html');
     return;
   }
-  transporte = transportePublico();
+  transporte = transporteRemoto;
+  try {
+    const quien = await comprobarSesion();
+    if (!quien) {
+      sessionStorage.removeItem(SESION);
+      location.replace('./index.html');
+      return;
+    }
+    sesion.rol = quien.rol || sesion.rol;
+  } catch {
+    // Sin conexión en este momento: el aviso saldrá al cargar el catálogo.
+  }
   conectar();
 }
 
