@@ -629,6 +629,32 @@
       "estado": "disponible",
       "asesor": "Daniel",
       "demo": true
+    },
+    {
+      "ref": "REF-021",
+      "titulo": "CASA PRUEBA PANEL",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 10000,
+      "zona": "Cubanacán",
+      "municipio": "Playa",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "frecuentes",
+      "caracteristicas": [],
+      "descripcion": "PRUEBA",
+      "fotos": [],
+      "destacado": false,
+      "masBuscada": false,
+      "alta": "2026-12-12",
+      "estado": "disponible",
+      "asesor": "Casa a la Vista",
+      "demo": true
     }
   ]
 }
