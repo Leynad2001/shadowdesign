@@ -194,7 +194,7 @@
       "titulo": "Casa moderna en Vedado",
       "tipo": "casa",
       "operacion": "venta",
-      "precio": 180000,
+      "precio": 55000,
       "zona": "Vedado",
       "municipio": "Plaza de la Revolución",
       "habitaciones": 4,
@@ -207,8 +207,8 @@
       "electricidad": "frecuentes",
       "caracteristicas": [
         "patio",
-        "parqueo",
-        "terraza"
+        "terraza",
+        "parqueo"
       ],
       "descripcion": "Casa de demostración de dos plantas con acabados contemporáneos.",
       "fotos": [
@@ -216,11 +216,11 @@
         "2.jpg"
       ],
       "destacado": true,
+      "masBuscada": true,
+      "alta": "2026-11-18",
       "estado": "reservado",
       "asesor": "Daniel",
-      "demo": true,
-      "alta": "2026-11-18",
-      "masBuscada": true
+      "demo": true
     },
     {
       "ref": "REF-008",
