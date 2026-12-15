@@ -660,6 +660,7 @@
       "asesor": "Casa a la Vista",
       "demo": true,
       "anioConstruccion": 2000,
+      "documentos": "propiedad",
       "negociable": true
     }
   ]
