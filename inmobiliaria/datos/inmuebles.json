@@ -642,11 +642,15 @@
       "banos": 1,
       "metros": 0,
       "plantas": 1,
-      "gasCalle": false,
-      "telefonoFijo": false,
-      "cisterna": false,
+      "gasCalle": true,
+      "telefonoFijo": true,
+      "cisterna": true,
       "electricidad": "frecuentes",
-      "caracteristicas": [],
+      "caracteristicas": [
+        "patio",
+        "garaje",
+        "dos plantas"
+      ],
       "descripcion": "PRUEBA",
       "fotos": [],
       "destacado": false,
@@ -655,6 +659,7 @@
       "estado": "reservado",
       "asesor": "Casa a la Vista",
       "demo": true,
+      "anioConstruccion": 2000,
       "negociable": true
     }
   ]
