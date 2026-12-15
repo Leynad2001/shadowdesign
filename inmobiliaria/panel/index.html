@@ -28,6 +28,11 @@
       <p id="estado" class="estado" role="status" aria-live="polite"></p>
     </form>
 
+    <div id="sesion-cerrada" class="tarjeta sesion-cerrada" hidden>
+      <p><strong>Sesión cerrada.</strong> Puede volver a entrar al panel cuando lo necesite.</p>
+      <button type="button" id="volver-panel">Volver a entrar</button>
+    </div>
+
     <p class="pie">
       ¿Problemas para entrar? <a href="./ayuda.html">Ayuda del panel</a>.
       <span id="olvidar-zona" hidden>· <button type="button" id="olvidar" class="enlace">Salir de este navegador</button></span>
@@ -41,10 +46,19 @@
     import { entrar } from './api-worker.mjs?v=1';
 
     // Con el servidor de desarrollo se entra directo, sin contraseña.
+    // Si se acaba de pulsar «Salir» se muestra el cierre de sesión en lugar
+    // de devolver al panel automáticamente.
+    const sesionCerrada = new URLSearchParams(location.search).get('salir') === '1';
     let servidorLocal = false;
     esLocal().then((local) => {
       servidorLocal = local;
-      if (local) location.replace('./panel.html');
+      if (!local) return;
+      if (sesionCerrada) {
+        form.hidden = true;
+        cerradaCaja.hidden = false;
+      } else {
+        location.replace('./panel.html');
+      }
     });
 
     const SESION = 'inmob_sesion';
@@ -54,11 +68,22 @@
     const estado = document.getElementById('estado');
     const boton = document.getElementById('entrar');
     const olvidarZona = document.getElementById('olvidar-zona');
+    const cerradaCaja = document.getElementById('sesion-cerrada');
+    const volverPanel = document.getElementById('volver-panel');
 
     // Al abrir el panel se pide siempre la contraseña: la sesión anterior se
     // descarta para que nadie entre solo por dejar la pestaña abierta.
     sessionStorage.removeItem(SESION);
     olvidarZona.hidden = true;
+
+    if (sesionCerrada) {
+      estado.textContent = 'Sesión cerrada. Entre de nuevo para continuar.';
+      estado.dataset.tipo = 'info';
+    }
+
+    volverPanel.addEventListener('click', () => {
+      location.replace('./panel.html');
+    });
 
     function avisar(texto, tipo = 'info') {
       estado.textContent = texto;

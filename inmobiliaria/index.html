@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./assets/css/tema.css">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#106a91">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Casa a la Vista","areaServed":{"@type":"City","name":"La Habana"},"address":{"@type":"PostalAddress","addressLocality":"La Habana","addressCountry":"CU"},"sameAs":["https://www.instagram.com/casa_a_la_vista_inmobiliaria/","https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/"],"url":"https://leynad2001.github.io/shadowdesign/inmobiliaria/","logo":"https://leynad2001.github.io/shadowdesign/inmobiliaria/assets/img/logo.jpg","telephone":"+5359729996"}</script>
 </head>
 <body>
 
@@ -32,47 +33,9 @@
     </a>
     <nav class="cabecera-nav" id="menu-principal" aria-label="Principal">
       <a href="./index.html" aria-current="page">Inicio</a>
-      <div class="nav-rama" data-nav-rama>
-        <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
-        <div class="nav-arbol" id="menu-inmuebles" hidden>
-          <ul>
-            <li><a href="./catalogo.html">Todos los inmuebles</a></li>
-            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
-            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
-            <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-            <li><details class="nav-grupo"><summary><span>Por municipio</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
-              <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
-              <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
-              <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
-              <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
-              <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
-              <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-              <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
-              <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
-              <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
-              <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
-              <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
-              <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
-              <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
-              <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
-              <li><a href="./catalogo.html?tipo=local">Local</a></li>
-              <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-                <li><a href="./index.html#municipios">Mapa de municipios</a></li>
-                <li><a href="./comparar.html">Comparar inmuebles</a></li>
-              </ul></details></li>
-          </ul>
-        </div>
-      </div>
-      <a href="./index.html#municipios">Municipios</a>
-      <a href="./index.html#preguntas">Preguntas</a>
-      <a href="./index.html#contacto">Contacto</a>
+      <a href="./catalogo.html">Propiedades</a>
+      <a href="./quienes-somos.html">Nosotros</a>
+      <a href="./contacto.html">Contacto</a>
     </nav>
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -81,8 +44,13 @@
 
   <main>
     <section class="hero" aria-labelledby="titulo-hero">
-      <img class="hero__foto" src="./assets/img/portada.jpg" alt=""
-           width="1600" height="1067" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(max-width: 620px)" srcset="./assets/img/portada-960.jpg">
+        <img class="hero__foto" src="./assets/img/portada-1200.jpg" alt=""
+             srcset="./assets/img/portada-960.jpg 960w, ./assets/img/portada-1200.jpg 1200w"
+             sizes="100vw"
+             width="1200" height="800" fetchpriority="high" decoding="async">
+      </picture>
       <span class="hero__velo"></span>
       <div class="contenedor">
         <div class="hero__texto">
@@ -183,17 +151,18 @@
       <div class="contenedor">
         <div class="titulo-seccion" data-reveal>
           <div>
-            <p class="antetitulo">Dónde buscar</p>
-            <h2 id="titulo-municipios">La Habana, municipio por municipio</h2>
+            <p class="antetitulo">Zona por zona</p>
+            <h2 id="titulo-municipios">Explora por municipio</h2>
           </div>
           <span class="conteo" id="conteo-zonas"></span>
         </div>
+        <p class="seccion-intro" data-reveal>Desde el Vedado hasta Miramar: elija la zona donde quiere vivir y vea las propiedades disponibles en cada barrio.</p>
         <div class="zonas-bloque" data-reveal>
           <div class="mapa">
             <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
             <p class="mapa__nota">Pulse un municipio para ver sus inmuebles; los números coinciden con la lista. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
           </div>
-          <div class="zonas-lista" id="zonas-lista"></div>
+          <div class="municipios-rejilla" id="zonas-lista"></div>
           <button class="ver-mas" type="button" id="zonas-ver-mas" aria-controls="zonas-lista" aria-expanded="false" hidden>Ver los municipios restantes</button>
         </div>
       </div>
@@ -214,14 +183,14 @@
       </div>
     </section>
 
-    <section class="banda banda--alterna" id="quienes-somos" aria-labelledby="titulo-quienes">
+    <section class="banda banda--alterna" id="servicios" aria-labelledby="titulo-servicios">
       <div class="contenedor">
         <div class="quienes-intro" data-reveal>
           <div>
             <p class="antetitulo">Casa a la Vista</p>
-            <h2 id="titulo-quienes">Quiénes somos</h2>
-            <p>Casa a la Vista es un proyecto inmobiliario en La Habana. Reunimos casas y apartamentos con su precio, sus metros y su zona para que comparar sea más fácil y para que cada consulta llegue a una persona que conoce el inmueble.</p>
-            <p>Acompañamos la búsqueda por WhatsApp, coordinamos la visita con el propietario y damos la dirección exacta solo cuando la visita está confirmada. La información importante se dice desde el principio: qué se vende, cuánto cuesta y qué se puede esperar.</p>
+            <h2 id="titulo-servicios">Nuestros servicios</h2>
+            <p>No le entregamos una lista de casas y desaparecemos: le acompañamos en todo el proceso, desde la primera búsqueda hasta la decisión.</p>
+            <p>Qué incluye: catálogo con precio, metros y zona; consulta directa por WhatsApp con la referencia del inmueble; visita coordinada con el propietario; y la dirección exacta solo cuando la visita está confirmada. Sin comisiones escondidas ni letra pequeña.</p>
           </div>
           <figure class="quienes-logo">
             <img src="./assets/img/logo.jpg" alt="Logotipo de Casa a la Vista" width="150" height="150" loading="lazy">
@@ -232,7 +201,7 @@
         <div class="proceso" id="como-funciona">
           <div class="proceso-cabeza" data-reveal>
             <div>
-              <h2>Le acompañamos en todo el proceso</h2>
+              <h3>Le acompañamos en todo el proceso</h3>
               <p>Cuatro pasos, sin formularios que se pierden ni comisiones escondidas.</p>
             </div>
             <p class="pista">
@@ -245,7 +214,7 @@
 
           <ul class="pasos" data-reveal>
             <li class="paso">
-              <img class="paso__foto" src="./assets/img/proceso/buscar.jpg" alt="Persona buscando casas en el teléfono junto a una computadora" loading="lazy" width="1200" height="800">
+              <img class="paso__foto" src="./assets/img/proceso/buscar-opt.jpg" alt="Persona buscando casas en el teléfono junto a una computadora" loading="lazy" decoding="async" width="1200" height="800">
               <span class="paso__velo" aria-hidden="true"></span>
               <span class="paso__num">01</span>
               <span class="paso__vertical">Busque</span>
@@ -257,7 +226,7 @@
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-busque" aria-label="Mostrar el paso Busque"></button>
             </li>
             <li class="paso">
-              <img class="paso__foto" src="./assets/img/proceso/preguntar.jpg" alt="Persona escribiendo por el teléfono mientras toma un café" loading="lazy" width="1200" height="800">
+              <img class="paso__foto" src="./assets/img/proceso/preguntar-opt.jpg" alt="Persona escribiendo por el teléfono mientras toma un café" loading="lazy" decoding="async" width="1200" height="800">
               <span class="paso__velo" aria-hidden="true"></span>
               <span class="paso__num">02</span>
               <span class="paso__vertical">Pregunte</span>
@@ -269,7 +238,7 @@
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-pregunte" aria-label="Mostrar el paso Pregunte"></button>
             </li>
             <li class="paso">
-              <img class="paso__foto" src="./fotos/REF-005/1.jpg" alt="Fachada de una casa en La Habana" loading="lazy" width="1200" height="800">
+              <img class="paso__foto" src="./fotos/REF-005/1-640.jpg" alt="Fachada de una casa en La Habana" loading="lazy" decoding="async" width="640" height="480">
               <span class="paso__velo" aria-hidden="true"></span>
               <span class="paso__num">03</span>
               <span class="paso__vertical">Visite</span>
@@ -281,7 +250,7 @@
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-visite" aria-label="Mostrar el paso Visite"></button>
             </li>
             <li class="paso">
-              <img class="paso__foto" src="./assets/img/proceso/decidir.jpg" alt="Dos personas cerrando un acuerdo en una mesa" loading="lazy" width="1200" height="800">
+              <img class="paso__foto" src="./assets/img/proceso/decidir-opt.jpg" alt="Dos personas cerrando un acuerdo en una mesa" loading="lazy" decoding="async" width="1200" height="800">
               <span class="paso__velo" aria-hidden="true"></span>
               <span class="paso__num">04</span>
               <span class="paso__vertical">Decida</span>
@@ -293,6 +262,50 @@
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-decida" aria-label="Mostrar el paso Decida"></button>
             </li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda" id="propietarios" aria-labelledby="titulo-propietarios">
+      <div class="contenedor">
+        <div class="propietarios-panel" data-reveal>
+          <div class="propietarios-texto">
+            <p class="antetitulo">¿Quiere vender o alquilar?</p>
+            <h2 id="titulo-propietarios">Su casa, en buenas manos</h2>
+            <p class="propietarios-entrada">Si está pensando en vender o alquilar su inmueble, le acompañamos con el mismo cuidado que ponemos en cada visita. Primero conversamos, después visitamos y valoramos, y solo publicamos cuando usted lo decida.</p>
+            <ol class="propietarios-pasos">
+              <li>
+                <span class="propietarios-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Cuéntenos</h3>
+                  <p>Escríbanos por WhatsApp o envíenos los datos básicos de su casa o apartamento: municipio, barrio, tamaño y estado. Sin compromiso.</p>
+                </div>
+              </li>
+              <li>
+                <span class="propietarios-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Visitamos y valoramos</h3>
+                  <p>Acordamos una visita al inmueble para conocerlo, revisar su estado y proponerle un precio realista según la zona y el mercado.</p>
+                </div>
+              </li>
+              <li>
+                <span class="propietarios-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Publicamos y le acompañamos</h3>
+                  <p>Preparamos las fotos y la ficha, publicamos con discreción y coordinamos cada visita con usted hasta cerrar.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="propietarios-acciones">
+              <a class="btn btn-claro" href="https://wa.me/5359729996?text=Hola%2C%20quiero%20vender%20o%20alquilar%20mi%20casa.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">Contar mi caso por WhatsApp</a>
+              <a class="btn btn-linea" href="./contacto.html">Ver formas de contacto</a>
+            </div>
+            <p class="propietarios-nota">Sin compromiso. No publicamos la dirección exacta de su inmueble.</p>
+          </div>
+          <figure class="propietarios-foto">
+            <img src="./assets/img/proceso/decidir-opt.jpg" alt="Dos personas cerrando un acuerdo en una mesa" width="1200" height="800" loading="lazy" decoding="async">
+            <figcaption>Le acompañamos desde la valoración hasta el cierre.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -374,6 +387,15 @@
         <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
       </div>
       <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
+        <ul>
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./catalogo.html">Propiedades</a></li>
+          <li><a href="./quienes-somos.html">Nosotros</a></li>
+          <li><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>Guía de La Habana</h2>
         <ul class="pie-municipios">
             <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
@@ -394,7 +416,7 @@
         </ul>
       </div>
       <div>
-        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>Inmuebles</h2>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>Propiedades</h2>
         <ul>
           <li><a href="./catalogo.html">Catálogo completo</a></li>
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>

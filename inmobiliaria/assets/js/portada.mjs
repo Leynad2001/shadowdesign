@@ -1,6 +1,7 @@
 // Portada: buscador, cifras, más buscadas, recién añadidos y mapa de municipios.
 // Los datos llegan embebidos por el generador en `window.INMUEBLES`.
 import { disponibles, municipiosDisponibles, zonasDisponibles } from './filtros.mjs';
+import { barriosDe } from './lugares.mjs';
 import { tarjetaHTML, iniciarCarruseles } from './tarjeta.mjs';
 import { escaparAtributo, escaparHtml } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
@@ -175,19 +176,43 @@ function pintarMunicipios() {
 
   const contenedor = document.getElementById('zonas-lista');
   if (contenedor) {
-    contenedor.innerHTML = conStock.map(([nombre, cuantos]) => {
+    const porZona = new Map();
+    for (const inmueble of lista) {
+      const municipio = String(inmueble.municipio || '').trim();
+      const zona = String(inmueble.zona || '').trim();
+      if (!municipio || !zona) continue;
+      const clave = `${municipio}|${zona}`;
+      porZona.set(clave, (porZona.get(clave) || 0) + 1);
+    }
+
+    contenedor.innerHTML = conStock.map(([nombre]) => {
       const url = `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(nombre))}`;
       const foto = `./assets/img/municipios/${escaparAtributo(fotoMunicipio(nombre))}`;
-      return `<a class="zona-fila" href="${url}">`
-        + `<img src="${foto}" alt="Vista de ${escaparAtributo(nombre)}, La Habana" loading="lazy" width="800" height="600" data-activa>`
-        + '<span class="zona-fila__velo"></span>'
-        + '<span class="zona-fila__texto">'
-        + `<span class="zona-fila__num">${numero.get(nombre)}</span>`
-        + `<span class="zona-fila__nombre">${escaparHtml(nombre)}</span>`
-        + `<span class="zona-fila__conteo">${textoCuenta(cuantos)}</span></span>`
-        + '</a>';
+      const barrios = barriosDe(nombre);
+      const conStockBarrio = barrios
+        .filter((barrio) => (porZona.get(`${nombre}|${barrio.nombre}`) || 0) > 0)
+        .sort((a, b) => (porZona.get(`${nombre}|${b.nombre}`) || 0) - (porZona.get(`${nombre}|${a.nombre}`) || 0)
+          || a.nombre.localeCompare(b.nombre, 'es'));
+      const resto = barrios.filter((barrio) => !conStockBarrio.includes(barrio));
+      const tres = [...conStockBarrio, ...resto].slice(0, 3).map((barrio) => barrio.nombre);
+      if (!tres.length) {
+        const respaldo = REPRESENTATIVOS.find((barrio) => barrio.municipio === nombre);
+        if (respaldo) tres.push(respaldo.nombre);
+      }
+      const resumen = tres.length > 1
+        ? `${tres.slice(0, -1).join(', ')} y ${tres[tres.length - 1]}`
+        : (tres[0] || '');
+      return `<a class="municipio-tarjeta" href="${url}">`
+        + `<img src="${foto}" alt="Vista de ${escaparAtributo(nombre)}, La Habana" loading="lazy" width="800" height="600">`
+        + '<span class="municipio-tarjeta__velo" aria-hidden="true"></span>'
+        + '<span class="municipio-tarjeta__texto">'
+        + '<span class="municipio-tarjeta__etiqueta">Municipio</span>'
+        + `<span class="municipio-tarjeta__nombre">${escaparHtml(nombre)}</span>`
+        + `<span class="municipio-tarjeta__desc">${escaparHtml(resumen)}</span>`
+        + '<span class="municipio-tarjeta__cuenta">Ver propiedades</span>'
+        + '</span></a>';
     }).join('');
-    prepararVerMas({ contenedor: 'zonas-lista', boton: 'zonas-ver-mas', selector: '.zona-fila', tipo: 'municipios' });
+    prepararVerMas({ contenedor: 'zonas-lista', boton: 'zonas-ver-mas', selector: '.municipio-tarjeta', tipo: 'municipios' });
   }
 
   const conteo = document.getElementById('conteo-zonas');

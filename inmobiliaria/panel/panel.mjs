@@ -324,6 +324,12 @@ function escribirFicha(inmueble) {
   $('f-alta').value = inmueble.alta || '';
   $('f-estado').value = inmueble.estado || 'disponible';
   $('f-asesor').value = inmueble.asesor || '';
+  $('f-anio').value = Number.isInteger(inmueble.anioConstruccion) ? inmueble.anioConstruccion : '';
+  $('f-documentos').value = typeof inmueble.documentos === 'string' ? inmueble.documentos : '';
+  $('f-forma-pago').value = typeof inmueble.formaPago === 'string' ? inmueble.formaPago : '';
+  $('f-negociable').checked = inmueble.negociable === true;
+  $('f-video').value = typeof inmueble.video === 'string' ? inmueble.video : '';
+  $('f-plano').value = typeof inmueble.plano === 'string' ? inmueble.plano : '';
   actualizarBotonVendido();
 }
 
@@ -332,7 +338,7 @@ function leerFicha() {
   const zona = $('f-zona').value.trim();
   const municipioElegido = $('f-municipio').value.trim();
   const municipio = municipioElegido || (BARRIOS.find((b) => b.nombre === zona)?.municipio || '');
-  return {
+  const ficha = {
     ref: /^\d+$/.test(idEscrito) ? `REF-${idEscrito.padStart(3, '0')}` : idEscrito,
     titulo: $('f-titulo').value.trim(),
     tipo: $('f-tipo').value,
@@ -361,6 +367,14 @@ function leerFicha() {
     asesor: $('f-asesor').value.trim(),
     demo: false
   };
+  const anioTexto = $('f-anio').value.trim();
+  if (anioTexto) ficha.anioConstruccion = entero(anioTexto);
+  for (const [id, campo] of [['f-documentos', 'documentos'], ['f-forma-pago', 'formaPago'], ['f-video', 'video'], ['f-plano', 'plano']]) {
+    const valor = $(id).value.trim();
+    if (valor) ficha[campo] = valor;
+  }
+  if ($('f-negociable').checked) ficha.negociable = true;
+  return ficha;
 }
 
 function actualizarBotonVendido() {
@@ -640,7 +654,7 @@ function mostrarModo() {
     $('sesion-repo').textContent = '';
     chip.textContent = 'Modo local (sin conexión)';
     chip.hidden = false;
-    $('btn-salir').hidden = true;
+    $('btn-salir').hidden = false;
     return;
   }
   const admin = sesion.rol === 'admin';
@@ -680,7 +694,7 @@ function conectar() {
   $('btn-reintentar').addEventListener('click', iniciar);
   $('btn-salir').addEventListener('click', () => {
     sessionStorage.removeItem(SESION);
-    location.replace('./index.html');
+    location.replace('./index.html?salir=1');
   });
 
   $('f-estado').addEventListener('change', actualizarBotonVendido);

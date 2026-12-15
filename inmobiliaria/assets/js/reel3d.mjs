@@ -1,7 +1,7 @@
 // Reel 3D de las casas más visitadas: abanico en perspectiva, sin librerías.
 import { disponibles } from './filtros.mjs';
 import { formatearPrecio, idPublico, slugDe } from './formato.mjs';
-import { escaparAtributo, escaparHtml, marcadorFoto } from './html.mjs';
+import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
 import { icono } from './iconos.mjs';
 import { leerVisitas, formatearVisitas } from './visitas.mjs';
 
@@ -15,7 +15,12 @@ const ESPERA = 3500;
 function tarjetaReel(inmueble, visitas) {
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
   const foto = fotos.length > 0
-    ? `<img src="./fotos/${escaparAtributo(inmueble.ref)}/${escaparAtributo(fotos[0])}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="1200" height="800">`
+    ? (() => {
+      const base = `./fotos/${escaparAtributo(inmueble.ref)}/`;
+      const grande = base + escaparAtributo(fotos[0]);
+      const pequena = base + escaparAtributo(variante640(fotos[0]));
+      return `<picture><source media="(max-width: 620px)" srcset="${pequena}"><img src="${pequena}" srcset="${pequena} 640w, ${grande} 1200w" sizes="(max-width: 620px) 88vw, 400px" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" decoding="async" width="1200" height="800"></picture>`;
+    })()
     : marcadorFoto(inmueble);
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
   const precio = Number.isFinite(Number(inmueble.precio)) && inmueble.precio !== null && inmueble.precio !== ''

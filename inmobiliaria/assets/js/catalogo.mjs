@@ -26,6 +26,8 @@ const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [
 
 const porId = (id) => document.getElementById(id);
 
+const SUFIJO_TITULO = ` | ${(document.title.split('|').pop() || '').trim()}`;
+
 function leerFormulario() {
   const marcadas = [...document.querySelectorAll('input[name="c"]:checked')].map((i) => i.value);
   return {
@@ -165,6 +167,12 @@ function pintar(filtros) {
 
   const url = consulta ? `?${consulta}` : location.pathname;
   history.replaceState(null, '', url);
+
+  const tituloResultados = porId('titulo-resultados');
+  const lugar = String(filtros.zona || '').trim() || String(filtros.municipio || '').trim();
+  const titulo = lugar ? `Inmuebles en ${lugar}` : 'Inmuebles en La Habana';
+  if (tituloResultados) tituloResultados.textContent = titulo;
+  document.title = titulo + SUFIJO_TITULO;
 }
 
 /** Pinta el estado guardado de cada botón de tarjeta y la barra de comparación. */

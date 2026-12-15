@@ -176,6 +176,37 @@
         </fieldset>
 
         <fieldset class="bloque">
+          <legend>Ficha ampliada (opcional)</legend>
+          <p class="ayuda">Son datos opcionales. Si los deja vacíos, no se muestran en la ficha.</p>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="f-anio">Año de construcción</label>
+              <input id="f-anio" name="anioConstruccion" type="number" min="1500" max="2100" step="1" inputmode="numeric" placeholder="Ej.: 1950">
+            </div>
+            <div class="campo">
+              <label for="f-documentos">Documentos</label>
+              <input id="f-documentos" name="documentos" type="text" placeholder="Propiedad, usufructo, en trámite…">
+            </div>
+            <div class="campo">
+              <label for="f-forma-pago">Forma de pago</label>
+              <input id="f-forma-pago" name="formaPago" type="text" placeholder="Efectivo, transferencia, a convenir…">
+            </div>
+            <label class="casilla" for="f-negociable">
+              <input id="f-negociable" name="negociable" type="checkbox">
+              <span>Precio negociable</span>
+            </label>
+            <div class="campo">
+              <label for="f-video">Video (dirección web)</label>
+              <input id="f-video" name="video" type="url" placeholder="https://… (YouTube, Vimeo o MP4)">
+            </div>
+            <div class="campo">
+              <label for="f-plano">Plano (dirección web)</label>
+              <input id="f-plano" name="plano" type="url" placeholder="https://… (PDF o imagen)">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="bloque">
           <legend>Fotos</legend>
           <p class="ayuda">Al subirlas se reducen y se les quitan los metadatos, incluidos el GPS y la fecha. La primera foto es la principal.</p>
           <div class="campo">

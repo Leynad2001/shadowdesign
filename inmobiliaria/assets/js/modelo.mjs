@@ -91,6 +91,27 @@ export function validarInmueble(inmueble, { refs = new Set(), demo = false } = {
   if (dato.masBuscada !== undefined && typeof dato.masBuscada !== 'boolean') {
     errores.push(`${prefijo} masBuscada debe ser verdadero o falso.`);
   }
+  if (dato.anioConstruccion !== undefined && dato.anioConstruccion !== null) {
+    if (!Number.isInteger(dato.anioConstruccion) || dato.anioConstruccion < 1500 || dato.anioConstruccion > 2100) {
+      errores.push(`${prefijo} el año de construcción debe ser un número entero entre 1500 y 2100.`);
+    }
+  }
+  for (const campo of ['documentos', 'formaPago']) {
+    if (dato[campo] !== undefined && dato[campo] !== null && typeof dato[campo] !== 'string') {
+      errores.push(`${prefijo} ${campo} debe ser texto.`);
+    }
+  }
+  if (dato.negociable !== undefined && dato.negociable !== null && typeof dato.negociable !== 'boolean') {
+    errores.push(`${prefijo} negociable debe ser verdadero o falso.`);
+  }
+  for (const campo of ['video', 'plano']) {
+    if (dato[campo] !== undefined && dato[campo] !== null) {
+      const url = typeof dato[campo] === 'string' ? dato[campo].trim() : '';
+      if (typeof dato[campo] !== 'string' || (url && !/^https?:\/\//i.test(url))) {
+        errores.push(`${prefijo} ${campo} debe ser una dirección que empiece por http:// o https://.`);
+      }
+    }
+  }
   if (dato.alta !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(dato.alta))) {
     errores.push(`${prefijo} la fecha de alta debe tener el formato AAAA-MM-DD.`);
   }

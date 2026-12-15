@@ -14,12 +14,16 @@ function iniciarGaleria() {
   const caja = document.querySelector('[data-galeria]');
   if (!caja) return;
   const img = caja.querySelector('[data-galeria-img]');
+  const fuente = caja.querySelector('picture > source');
   const cuenta = caja.querySelector('[data-galeria-cuenta]');
   let fotos = [];
+  let fotos640 = [];
   try {
     fotos = JSON.parse(caja.getAttribute('data-fotos') || '[]');
+    fotos640 = JSON.parse(caja.getAttribute('data-fotos-640') || '[]');
   } catch {
     fotos = [];
+    fotos640 = [];
   }
   if (!img || fotos.length < 2) return;
 
@@ -29,6 +33,8 @@ function iniciarGaleria() {
   const pintar = (indice) => {
     actual = (indice + fotos.length) % fotos.length;
     img.src = fotos[actual];
+    if (fotos640[actual]) img.srcset = `${fotos640[actual]} 640w, ${fotos[actual]} 1200w`;
+    if (fuente && fotos640[actual]) fuente.srcset = fotos640[actual];
     const base = img.alt.replace(/ - foto \d+$/, '');
     img.alt = `${base} - foto ${actual + 1}`;
     if (cuenta) cuenta.textContent = `${actual + 1} / ${fotos.length}`;

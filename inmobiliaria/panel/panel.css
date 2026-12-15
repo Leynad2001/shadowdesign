@@ -55,6 +55,10 @@ h1 {
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 }
 
+.sesion-cerrada p {
+  margin: 0 0 1rem;
+}
+
 .campo {
   margin-bottom: 1rem;
 }
