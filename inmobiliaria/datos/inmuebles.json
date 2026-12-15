@@ -654,7 +654,8 @@
       "alta": "2026-12-12",
       "estado": "disponible",
       "asesor": "Casa a la Vista",
-      "demo": true
+      "demo": true,
+      "negociable": true
     }
   ]
 }
