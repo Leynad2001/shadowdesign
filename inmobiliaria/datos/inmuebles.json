@@ -5,7 +5,7 @@
       "titulo": "Casa amplia en Vedado",
       "tipo": "casa",
       "operacion": "venta",
-      "precio": 45000,
+      "precio": 45004,
       "zona": "Vedado",
       "municipio": "Plaza de la Revolución",
       "habitaciones": 3,
@@ -26,11 +26,11 @@
         "2.jpg"
       ],
       "destacado": true,
+      "masBuscada": true,
+      "alta": "2026-09-30",
       "estado": "disponible",
       "asesor": "Daniel",
-      "demo": true,
-      "alta": "2026-09-30",
-      "masBuscada": true
+      "demo": true
     },
     {
       "ref": "REF-002",
