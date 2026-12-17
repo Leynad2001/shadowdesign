@@ -641,12 +641,17 @@ export function cintaNuevos(inmuebles = [], prefijo = '') {
   const contenido = `${texto}<span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">${escaparHtml(lema)}</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="${catalogo}">Ver el catálogo <span aria-hidden="true">→</span></a>`;
   // La segunda copia es solo visual: sus enlaces no entran en el tabulador.
   const copia = contenido.replace(/<a /g, '<a tabindex="-1" ');
+  // Seis grupos idénticos: la pista avanza un grupo por vuelta (1/6) y siempre
+  // quedan cinco grupos cubriendo la pantalla, así que no se corta ni da saltos.
+  const GRUPOS = 6;
+  const grupos = Array.from({ length: GRUPOS }, (_, i) => (i === 0
+    ? `<p class="cinta__grupo"><span class="barra-superior__texto">${contenido}</span></p>`
+    : `<p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">${copia}</span></p>`)).join('\n        ');
 
   return `<div class="barra-superior">
     <div class="cinta">
-      <div class="cinta__pista">
-        <p class="cinta__grupo"><span class="barra-superior__texto">${contenido}</span></p>
-        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">${copia}</span></p>
+      <div class="cinta__pista" style="--cinta-grupos: ${GRUPOS}">
+        ${grupos}
       </div>
     </div>
   </div>`;

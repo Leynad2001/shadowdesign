@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aplicarPlantilla, fichaHTML, robotsTXT, sitemapXML } from './render.mjs';
+import { aplicarPlantilla, cintaNuevos, fichaHTML, robotsTXT, sitemapXML } from './render.mjs';
 
 const config = { marca: { nombre: 'Inmobiliaria', color: '#1F3A5F' },
   sitio: 'https://ejemplo.test/inmobiliaria', whatsapp: '5359729996' };
@@ -126,4 +126,14 @@ test('la plantilla inyecta el JSON-LD de la organización en la portada', () => 
   assert.equal(datos.name, 'Inmobiliaria');
   assert.equal(datos.telephone, '+5359729996');
   assert.equal(datos.url, 'https://ejemplo.test/inmobiliaria/');
+});
+
+test('la cinta repite el mensaje en seis grupos iguales y oculta los enlaces repetidos', () => {
+  const html = cintaNuevos([{ municipio: 'Vedado', estado: 'disponible', alta: '2026-12-10' }, { municipio: 'Miramar', estado: 'disponible', alta: '2026-12-09' }]);
+  assert.match(html, /--cinta-grupos: 6/);
+  assert.equal((html.match(/class="cinta__grupo"/g) || []).length, 6);
+  assert.equal((html.match(/aria-hidden="true"><span class="barra-superior__texto">/g) || []).length, 5);
+  // Cada grupo oculto repite los tres enlaces (dos municipios y el catálogo) fuera del tabulador.
+  assert.equal((html.match(/tabindex="-1"/g) || []).length, 15);
+  assert.match(html, /Nuevos inmuebles en <a href="catalogo\.html\?municipio=Vedado">Vedado<\/a> y <a href="catalogo\.html\?municipio=Miramar">Miramar<\/a>/);
 });

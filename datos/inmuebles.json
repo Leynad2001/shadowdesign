@@ -530,6 +530,33 @@
       "estado": "disponible",
       "asesor": "Casa  la vista",
       "demo": true
+    },
+    {
+      "ref": "REF-023",
+      "titulo": "Casa prueba final appwrite",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 50000,
+      "zona": "Colón",
+      "municipio": "Centro Habana",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "frecuentes",
+      "caracteristicas": [],
+      "descripcion": "OK",
+      "fotos": [],
+      "destacado": false,
+      "masBuscada": false,
+      "alta": "2026-12-17",
+      "estado": "disponible",
+      "asesor": "Tania",
+      "demo": true,
+      "negociable": true
     }
   ]
 }

@@ -186,6 +186,7 @@ p {
 .cinta__pista {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: cinta-mover 34s linear infinite;
 }
 
@@ -226,17 +227,29 @@ p {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / var(--cinta-grupos, 6)));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cinta__pista {
+    display: block;
+    width: auto;
     animation: none;
+  }
+
+  .cinta__grupo {
+    display: block;
+    padding: 0.34rem 0.9rem;
+    white-space: normal;
   }
 
   .cinta__grupo[aria-hidden="true"] {
     display: none;
+  }
+
+  .barra-superior__texto {
+    display: inline;
   }
 }
 
