@@ -925,9 +925,12 @@ input:hover {
   right: 0.6rem;
 }
 
+/* Al pasar el puntero o pulsar, las flechas se aclaran igual que las del reel
+   de las más destacadas (0.42 de base, 0.65 al pulsar), nunca más oscuras. */
 .tarjeta__media:hover .foto-flecha,
-.foto-flecha:focus-visible {
-  background: rgba(4, 26, 36, 0.82);
+.foto-flecha:focus-visible,
+.foto-flecha:active {
+  background: rgba(4, 26, 36, 0.65);
 }
 
 .foto-flecha:hover {
