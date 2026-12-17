@@ -114,6 +114,12 @@ export function paginaBarrio({ barrio, barrios = [], config = {}, inmuebles = []
   <meta property="og:url" content="${escaparAtributo(url)}">
   <link rel="canonical" href="${escaparAtributo(url)}">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preload" href="../assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/montserrat-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/montserrat-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/dancing-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/estilos.css">
   <link rel="stylesheet" href="../assets/css/tema.css">
   <link rel="manifest" href="../manifest.json">
@@ -135,6 +141,7 @@ export function paginaBarrio({ barrio, barrios = [], config = {}, inmuebles = []
       <a href="../catalogo.html">Propiedades</a>
       <a href="../quienes-somos.html">Nosotros</a>
       <a href="../contacto.html">Contacto</a>
+      <div class="cuenta-nav"><a class="cuenta-nav__entrar" href="../cuenta.html?entrar=1"><span class="cuenta-nav__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Iniciar sesión</span></a></div>
     </nav>
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

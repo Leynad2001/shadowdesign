@@ -137,3 +137,13 @@ test('la cinta repite el mensaje en seis grupos iguales y oculta los enlaces rep
   assert.equal((html.match(/tabindex="-1"/g) || []).length, 15);
   assert.match(html, /Nuevos inmuebles en <a href="catalogo\.html\?municipio=Vedado">Vedado<\/a> y <a href="catalogo\.html\?municipio=Miramar">Miramar<\/a>/);
 });
+
+test('la ficha precarga las fuentes en el head y trae el enlace de sesión en la cabecera', () => {
+  const html = fichaHTML(casa, config);
+  assert.equal((html.match(/rel="preload"/g) || []).length, 6);
+  assert.match(html, /<link rel="preload" href="\.\.\/assets\/fuentes\/montserrat-700\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.match(html, /<link rel="preload" href="\.\.\/assets\/fuentes\/dancing-600\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.equal((html.match(/class="cuenta-nav"/g) || []).length, 1);
+  assert.match(html, /<div class="cuenta-nav"><a class="cuenta-nav__entrar" href="\.\.\/cuenta\.html\?entrar=1">/);
+  assert.match(html, /Iniciar sesión<\/span><\/a><\/div>\s*<\/nav>/);
+});
