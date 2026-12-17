@@ -2318,7 +2318,7 @@ input:hover {
 
 .llavero__anilla {
   width: 1.35rem;
-  height: 1.35rem;
+  height: 1.7rem;
   border-radius: 50%;
   border: 0.22rem solid #a9bcc5;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
@@ -2331,7 +2331,7 @@ input:hover {
   display: grid;
   place-items: center;
   width: 8.4rem;
-  height: 8.4rem;
+  height: 10.4rem;
   border-radius: 1.7rem;
   background: radial-gradient(circle at 30% 22%, #ffffff 0%, #eef7fa 48%, #d5e9f0 100%);
   border: 1px solid rgba(13, 105, 145, 0.28);
@@ -2689,7 +2689,7 @@ input:hover {
 
   .llavero__dije {
     width: 6.2rem;
-    height: 6.2rem;
+    height: 7.7rem;
     border-radius: 1.25rem;
   }
 
