@@ -8202,3 +8202,91 @@ body:has(.barra-comparar:not([hidden])) .chat {
     transition: none;
   }
 }
+
+
+/* Los campos de archivo ocultos no deben heredar el ancho completo del formulario. */
+.acceso-panel .cuenta__archivo {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+
+/* Sesión iniciada: la marca pasa arriba como en móvil y la ficha de cuenta se reparte en dos columnas. */
+.cuenta__sesion-rejilla {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 961px) {
+  .acceso--sesion {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .acceso--sesion .acceso-marca {
+    align-items: flex-start;
+    padding: 1.6rem clamp(1.1rem, 4vw, 3rem) 1.8rem;
+  }
+
+  .acceso--sesion .acceso-marca__caja {
+    max-width: 780px;
+    margin-inline: auto;
+    gap: 0.55rem;
+  }
+
+  .acceso--sesion .acceso-marca__logo {
+    width: 68px;
+    height: 68px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .acceso--sesion .acceso-marca h1 {
+    max-width: 20ch;
+    font-size: clamp(1.9rem, 1.35rem + 2.6vw, 2.7rem);
+  }
+
+  .acceso--sesion .acceso-marca__texto {
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  .acceso--sesion .acceso-marca__ventajas {
+    display: none;
+  }
+
+  .acceso--sesion .acceso-marca__sello {
+    right: 2rem;
+    bottom: -5rem;
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .acceso--sesion .acceso-panel {
+    padding: 1.8rem clamp(1rem, 4vw, 3rem) 3.2rem;
+  }
+
+  .acceso--sesion .acceso-panel .cuenta {
+    max-width: 1080px;
+  }
+
+  .acceso--sesion #cuenta-sesion {
+    padding: clamp(1.4rem, 2.4vw, 2.1rem);
+  }
+
+  .acceso--sesion .cuenta__sesion-rejilla {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    column-gap: 2.2rem;
+    align-items: start;
+  }
+
+  .acceso--sesion .cuenta__sesion-col:last-child > :first-child {
+    margin-top: 0.9rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .acceso--sesion .cuenta__sesion-col > :last-child {
+    margin-bottom: 0;
+  }
+}

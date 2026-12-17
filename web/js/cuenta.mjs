@@ -820,6 +820,8 @@ function activarPestana(nombre) {
 }
 
 function mostrarVistaCuenta(vista) {
+  const principal = document.querySelector('main.acceso');
+  if (principal) principal.classList.toggle('acceso--sesion', vista === 'sesion');
   const vistas = [
     ['invitado', 'cuenta-invitado'],
     ['enviado', 'cuenta-enviado'],
