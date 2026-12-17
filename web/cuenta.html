@@ -40,21 +40,37 @@
     </button>
   </header>
 
-  <main>
-    <section class="cuenta-heroe">
-      <div class="contenedor cuenta-heroe__caja">
-        <span class="cuenta-heroe__medallon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+  <main class="acceso">
+    <aside class="acceso-marca" aria-label="Casa a la Vista">
+      <span class="acceso-marca__sello" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="11.2"/><path d="M3.6 11.2 12 4.2l8.4 7"/><path d="M5.6 9.8v9.7h12.8V9.8"/><path d="M9.7 19.5v-5.2h4.6v5.2"/><path d="M12 9.4a1.5 1.5 0 0 0-2.6-1 1.5 1.5 0 0 0-2.6 1c0 1.9 2.6 3.6 5.2 5.2 2.6-1.6 5.2-3.3 5.2-5.2a1.5 1.5 0 0 0-2.6-1 1.5 1.5 0 0 0-2.6 1z"/></svg>
+      </span>
+      <div class="acceso-marca__caja">
+        <span class="acceso-marca__logo">
+          <img src="./assets/img/logo-movil.svg" alt="Casa a la Vista — Inmobiliaria" width="72" height="72">
         </span>
-        <div class="cuenta-heroe__texto">
-          <p class="antetitulo">Tu cuenta</p>
-          <h1>Favoritos en todos tus dispositivos</h1>
-          <p>Entra con tu correo y contraseña, o pide un enlace mágico si la olvidas. Tus favoritos se guardan en tu cuenta y también en este navegador.</p>
-        </div>
+        <p class="antetitulo">Tu cuenta</p>
+        <h1>Tu hogar, siempre a la vista.</h1>
+        <p class="acceso-marca__texto">Entra con tu correo y contraseña, o pide un enlace mágico si la olvidas. Tus favoritos se guardan en tu cuenta y también en este navegador.</p>
+        <ul class="acceso-marca__ventajas">
+          <li>
+            <span class="acceso-marca__vicono" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <div><strong>Guarda tus favoritos</strong><span>Los inmuebles que te gustan quedan en tu cuenta.</span></div>
+          </li>
+          <li>
+            <span class="acceso-marca__vicono" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 18h6"/><path d="M9 14v4"/><rect x="17" y="9" width="5" height="10" rx="1.5"/></svg></span>
+            <div><strong>Sigue desde cualquier dispositivo</strong><span>Entra con tu correo y contraseña o con un enlace mágico.</span></div>
+          </li>
+          <li>
+            <span class="acceso-marca__vicono" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m17 6 2 2"/><path d="m14 9 2 2"/></svg></span>
+            <div><strong>Vuelve cuando quieras</strong><span>Retoma tus búsquedas y compara opciones con calma.</span></div>
+          </li>
+        </ul>
       </div>
-    </section>
+    </aside>
 
-    <article class="contenedor cuenta" id="cuenta">
+    <div class="acceso-panel">
+      <article class="cuenta" id="cuenta">
       <p id="cuenta-aviso" class="cuenta__aviso" role="status" aria-live="polite" hidden></p>
 
       <section id="cuenta-invitado" class="cuenta__caja cuenta__caja--acceso cuenta__caja--entrar" aria-labelledby="h-entrar" data-reveal>
@@ -145,6 +161,8 @@
           <p>Si ese correo tiene una cuenta, te enviamos un enlace para crear una contraseña nueva. Revisa también la carpeta de correo no deseado.</p>
           <p class="cuenta__alternativa"><button class="cuenta__enlace-boton" id="btn-recuperar-volver" type="button">Volver a iniciar sesión</button></p>
         </div>
+
+        <p class="cuenta__legal">Al continuar aceptas el tratamiento de tus datos según nuestra <a href="./legal.html#informacion-legal">información legal</a>.</p>
       </section>
 
       <section id="cuenta-enviado" class="cuenta__caja cuenta__caja--acceso" aria-labelledby="h-enviado" data-reveal hidden>

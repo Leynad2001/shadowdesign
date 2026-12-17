@@ -7767,3 +7767,438 @@ body:has(.barra-comparar:not([hidden])) .chat {
   text-align: center;
   padding-bottom: 5.5rem;
 }
+
+/* Acceso: composición en dos columnas (marca a la izquierda, formulario a la derecha)
+   inspirada en referencias de login modernas, con la paleta y tipografía propias. */
+.acceso {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: stretch;
+  min-height: calc(100vh - 127px);
+}
+
+.acceso-marca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(circle at 16% 10%, rgba(6, 174, 217, 0.42), transparent 46%),
+    radial-gradient(circle at 92% 96%, rgba(1, 175, 218, 0.26), transparent 44%),
+    linear-gradient(150deg, #0b4e6b 0%, #106a91 60%, #0a7fa8 100%);
+  color: #fff;
+}
+
+.acceso-marca::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+  opacity: 0.38;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), transparent 78%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), transparent 78%);
+  pointer-events: none;
+}
+
+.acceso-marca::after {
+  content: "";
+  position: absolute;
+  top: -9rem;
+  right: -8rem;
+  z-index: 0;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.6rem rgba(255, 255, 255, 0.05), 0 0 0 5.2rem rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.acceso-marca__caja {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.05rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.acceso-marca__logo {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(4, 40, 56, 0.32);
+}
+
+.acceso-marca__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.acceso-marca .antetitulo {
+  margin: 0.35rem 0 0;
+  color: #bfefff;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+}
+
+.acceso-marca h1 {
+  margin: 0;
+  max-width: 11ch;
+  color: #fff;
+  font-size: clamp(2.35rem, 1.6rem + 2.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.acceso-marca__texto {
+  margin: 0;
+  max-width: 44ch;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.acceso-marca__ventajas {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acceso-marca__ventajas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.acceso-marca__vicono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #d8f6ff;
+}
+
+.acceso-marca__ventajas strong {
+  display: block;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.acceso-marca__ventajas span span,
+.acceso-marca__ventajas div > span {
+  display: block;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.acceso-marca__sello {
+  position: absolute;
+  right: -3.5rem;
+  bottom: -4rem;
+  z-index: 0;
+  width: 23rem;
+  height: 23rem;
+  color: #fff;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.acceso-marca__sello svg {
+  width: 100%;
+  height: 100%;
+}
+
+.acceso-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.6rem, 4vw, 3.6rem) clamp(1rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(6, 174, 217, 0.1), transparent 46%),
+    #f8fbfd;
+}
+
+.acceso-panel .cuenta {
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+/* El id #cuenta trae margin: 0 de la hoja base; se recupera el centrado. */
+.acceso-panel #cuenta {
+  margin-inline: auto;
+}
+
+.acceso-panel .cuenta__caja {
+  border-radius: 18px;
+  border-color: rgba(221, 232, 237, 0.9);
+  box-shadow: 0 18px 46px rgba(11, 78, 107, 0.1);
+}
+
+.acceso-panel .cuenta__caja--entrar {
+  max-width: none;
+  margin-inline: 0;
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+}
+
+.acceso-panel .cuenta__titulo {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.85rem, 1.5rem + 1vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.acceso-panel .cuenta__subtitulo {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.acceso-panel .cuenta__pestanas {
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding: 0.3rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--banda);
+}
+
+.acceso-panel .cuenta__pestana {
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.acceso-panel .cuenta__pestana[aria-selected="true"] {
+  background: #fff;
+  color: var(--marca);
+  box-shadow: 0 2px 8px rgba(11, 78, 107, 0.12);
+}
+
+.acceso-panel .cuenta__form {
+  gap: 0.95rem;
+  margin-top: 1.15rem;
+}
+
+.acceso-panel .cuenta__campo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.acceso-panel .cuenta__entrada input {
+  min-height: 50px;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  border-color: var(--borde);
+  border-radius: 11px;
+  background: #fbfdfe;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.acceso-panel .cuenta__entrada input:hover {
+  border-color: var(--borde-fuerte);
+}
+
+.acceso-panel .cuenta__entrada input:focus {
+  outline: none;
+  border-color: var(--marca);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(16, 106, 145, 0.14);
+}
+
+.acceso-panel .cuenta__entrada:focus-within .cuenta__entrada-icono {
+  color: var(--marca);
+}
+
+.acceso-panel .cuenta__btn-enviar {
+  min-height: 50px;
+  margin-top: 0.35rem;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--marca) 0%, var(--acento) 100%);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 24px rgba(16, 106, 145, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.acceso-panel .cuenta__btn-enviar:hover {
+  background: linear-gradient(120deg, var(--marca-oscuro) 0%, var(--marca) 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(11, 78, 107, 0.32);
+}
+
+.acceso-panel .cuenta__btn-enviar:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(11, 78, 107, 0.26);
+}
+
+.acceso-panel .cuenta__alternativa {
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+  margin: 1.2rem 0 0;
+  text-align: center;
+}
+
+.acceso-panel .cuenta__alternativa::before {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: var(--borde);
+}
+
+.acceso-panel .cuenta__alternativa .cuenta__enlace-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--marca);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.acceso-panel .cuenta__alternativa .cuenta__enlace-boton:hover {
+  border-color: var(--marca);
+  background: var(--acento-suave);
+  color: var(--marca-oscuro);
+}
+
+.acceso-panel .cuenta__alternativa .cuenta__enlace-boton:focus-visible {
+  outline: 3px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.acceso-panel .cuenta__subform {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.acceso-panel .cuenta__subform .cuenta__alternativa {
+  margin-top: 0.9rem;
+}
+
+.acceso-panel .cuenta__legal {
+  margin: 1rem 0 0;
+  color: var(--tenue);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.acceso-panel .cuenta__legal a {
+  color: var(--marca);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .acceso {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .acceso-marca {
+    align-items: flex-start;
+    padding: 1.5rem clamp(1.1rem, 5vw, 2.5rem) 1.7rem;
+  }
+
+  .acceso-marca::after {
+    top: -12rem;
+    right: -10rem;
+    width: 22rem;
+    height: 22rem;
+  }
+
+  .acceso-marca__caja {
+    max-width: none;
+    gap: 0.65rem;
+  }
+
+  .acceso-marca__logo {
+    width: 68px;
+    height: 68px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .acceso-marca h1 {
+    max-width: 18ch;
+    font-size: clamp(1.9rem, 1.35rem + 2.6vw, 2.7rem);
+  }
+
+  .acceso-marca__texto {
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  .acceso-marca__ventajas {
+    display: none;
+  }
+
+  .acceso-marca__sello {
+    right: -4rem;
+    bottom: -5rem;
+    width: 17rem;
+    height: 17rem;
+  }
+
+  .acceso-panel {
+    padding: 1.4rem clamp(1rem, 4vw, 2.2rem) 2.3rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .acceso-panel .cuenta__caja--entrar {
+    padding: 1.2rem 1.05rem;
+  }
+
+  .acceso-panel .cuenta__caja {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acceso-panel .cuenta__entrada input,
+  .acceso-panel .cuenta__btn-enviar,
+  .acceso-panel .cuenta__alternativa .cuenta__enlace-boton {
+    transition: none;
+  }
+}
