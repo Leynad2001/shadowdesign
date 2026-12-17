@@ -78,14 +78,13 @@ export async function descifrar(paquete, clave) {
   return new TextDecoder().decode(plano);
 }
 
-/** Deriva 32 bytes de la contraseña y los devuelve en base64. */
-export async function hashContrasena(contrasena, saltB64) {
+/** Deriva 32 bytes de la contraseña y los devuelve en base64. */export async function hashContrasena(contrasena, saltB64, iteraciones = ITERACIONES) {
   const base = await importarFrase(contrasena);
   const bits = await globalThis.crypto.subtle.deriveBits(
     {
       name: 'PBKDF2',
       salt: deBase64(saltB64),
-      iterations: ITERACIONES,
+      iterations: iteraciones,
       hash: 'SHA-256'
     },
     base,
@@ -95,12 +94,27 @@ export async function hashContrasena(contrasena, saltB64) {
 }
 
 /** Compara la contraseña con su hash sin cortar en el primer byte distinto. */
-export async function verificarContrasena(contrasena, saltB64, hash) {
-  const calculado = await hashContrasena(contrasena, saltB64);
+export async function verificarContrasena(contrasena, saltB64, hash, iteraciones = ITERACIONES) {
+  const calculado = await hashContrasena(contrasena, saltB64, iteraciones);
   if (calculado.length !== hash.length) return false;
   let diferencia = 0;
   for (let i = 0; i < calculado.length; i += 1) {
     diferencia |= calculado.charCodeAt(i) ^ hash.charCodeAt(i);
   }
   return diferencia === 0;
+}
+
+/**
+ * Huella del nombre de usuario (SHA-256 en hexadecimal, con prefijo).
+ * El nombre no se guarda en claro en `usuarios.json`: se compara su huella.
+ */
+export async function huellaUsuario(usuario) {
+  const datos = new TextEncoder().encode(String(usuario).trim().toLowerCase());
+  const bits = await globalThis.crypto.subtle.digest('SHA-256', datos);
+  const bytes = new Uint8Array(bits);
+  let hex = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    hex += bytes[i].toString(16).padStart(2, '0');
+  }
+  return `sha256:${hex}`;
 }

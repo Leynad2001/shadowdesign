@@ -3,13 +3,13 @@
 // por `../assets/js/`.
 
 import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
-import { comprobarSesion, transporteRemoto } from './api-worker.mjs';
+import { transporteRemoto } from './api-worker.mjs';
+import { esAdmin, sesionActual, cerrarSesion, leerFotoPerfil } from '../assets/js/cuenta.mjs';
 import { procesarArchivo } from './fotos.mjs';
 import { validarCatalogo, ELECTRICIDAD, CARACTERISTICAS_COMUNES } from '../assets/js/modelo.mjs?v=5';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
 import { MUNICIPIOS, BARRIOS, barriosDe } from '../assets/js/lugares.mjs';
 
-const SESION = 'inmob_sesion';
 const ESTADOS = [
   ['disponible', 'Disponible'],
   ['reservado', 'Reservado'],
@@ -31,16 +31,6 @@ let catalogo = [];
 let indiceEditando = -1;
 let fotos = [];
 let guardando = false;
-
-function leerSesion() {
-  try {
-    const datos = JSON.parse(sessionStorage.getItem(SESION) || 'null');
-    if (!datos || !datos.usuario || !datos.rol) return null;
-    return datos;
-  } catch {
-    return null;
-  }
-}
 
 const transporteLocal = {
   nombre: 'local',
@@ -648,13 +638,77 @@ async function recargar() {
   await iniciar();
 }
 
+function pintarSesionPanel() {
+  const caja = $('sesion-panel');
+  if (!caja) return;
+  if (!sesion) {
+    caja.hidden = true;
+    return;
+  }
+  caja.hidden = false;
+  const nombre = sesion.nombre || sesion.usuario || 'Cuenta';
+  const correo = sesion.email || '';
+  if ($('sesion-panel-nombre')) $('sesion-panel-nombre').textContent = nombre;
+  if ($('sesion-panel-correo')) $('sesion-panel-correo').textContent = correo;
+  const avatar = $('sesion-panel-avatar');
+  if (avatar) {
+    avatar.replaceChildren();
+    if (sesion.foto) {
+      const img = document.createElement('img');
+      img.src = sesion.foto;
+      img.alt = '';
+      img.width = 36;
+      img.height = 36;
+      avatar.append(img);
+    } else {
+      avatar.textContent = String(nombre).trim().slice(0, 1).toUpperCase() || 'C';
+    }
+  }
+  const boton = $('sesion-panel-boton');
+  if (boton) {
+    boton.setAttribute('aria-label', `Menú de sesión de ${nombre}${correo ? ` (${correo})` : ''}`);
+    boton.title = correo || nombre;
+  }
+}
+
+function conectarMenuSesion() {
+  const boton = $('sesion-panel-boton');
+  const menu = $('sesion-panel-menu');
+  if (!boton || !menu) return;
+  const cerrar = () => {
+    menu.hidden = true;
+    boton.setAttribute('aria-expanded', 'false');
+  };
+  boton.addEventListener('click', (evento) => {
+    evento.stopPropagation();
+    const abrir = menu.hidden;
+    menu.hidden = !abrir;
+    boton.setAttribute('aria-expanded', String(abrir));
+  });
+  document.addEventListener('click', (evento) => {
+    if (!menu.hidden && !evento.target.closest('#sesion-panel')) cerrar();
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && !menu.hidden) {
+      cerrar();
+      boton.focus();
+    }
+  });
+  $('sesion-panel-salir')?.addEventListener('click', async () => {
+    await cerrarSesion();
+    location.href = './index.html?salir=1';
+  });
+}
+
 function mostrarModo() {
   const chip = $('modo-panel');
   if (transporte.nombre === 'local') {
     $('sesion-repo').textContent = '';
-    chip.textContent = 'Modo local (sin conexión)';
+    chip.textContent = 'Modo local';
+    chip.title = 'Los cambios se guardan solo en este navegador';
     chip.hidden = false;
     $('btn-salir').hidden = false;
+    pintarSesionPanel();
     return;
   }
   const admin = sesion.rol === 'admin';
@@ -662,6 +716,7 @@ function mostrarModo() {
   chip.hidden = false;
   $('sesion-repo').textContent = sesion.nombre || sesion.usuario;
   $('btn-salir').hidden = false;
+  pintarSesionPanel();
   for (const id of ['btn-guardar', 'btn-vendido', 'btn-borrar', 'btn-nuevo']) {
     const boton = $(id);
     if (boton) boton.disabled = !admin;
@@ -692,8 +747,12 @@ function conectar() {
     avisar('', 'info');
   });
   $('btn-reintentar').addEventListener('click', iniciar);
-  $('btn-salir').addEventListener('click', () => {
-    sessionStorage.removeItem(SESION);
+  $('btn-salir').addEventListener('click', async () => {
+    if (transporte.nombre === 'local') {
+      location.replace('./index.html?salir=1');
+      return;
+    }
+    await cerrarSesion();
     location.replace('./index.html?salir=1');
   });
 
@@ -725,28 +784,52 @@ function conectar() {
 async function arrancar() {
   if (await esLocal()) {
     transporte = transporteLocal;
+    try {
+      const usuario = await sesionActual();
+      if (usuario) {
+        sesion = {
+          usuario: usuario.$id || usuario.email || '',
+          nombre: usuario.name || usuario.email || 'Cuenta',
+          email: usuario.email || '',
+          rol: esAdmin(usuario) ? 'admin' : 'consulta',
+          foto: await leerFotoPerfil().catch(() => '')
+        };
+      }
+    } catch {
+      sesion = null;
+    }
     conectar();
     return;
   }
-  sesion = leerSesion();
-  if (!sesion || !sesion.token) {
+  let usuario = null;
+  try {
+    usuario = await sesionActual({ forzar: true });
+  } catch {
+    usuario = null;
+  }
+  if (!usuario) {
     location.replace('./index.html');
     return;
   }
-  transporte = transporteRemoto;
-  try {
-    const quien = await comprobarSesion();
-    if (!quien) {
-      sessionStorage.removeItem(SESION);
-      location.replace('./index.html');
-      return;
-    }
-    sesion.rol = quien.rol || sesion.rol;
-    sesion.nombre = quien.nombre || sesion.nombre || sesion.usuario;
-  } catch {
-    // Sin conexión en este momento: el aviso saldrá al cargar el catálogo.
+  if (!esAdmin(usuario)) {
+    location.replace('../cuenta.html?destino=panel');
+    return;
   }
+  sesion = {
+    usuario: usuario.$id || usuario.email || '',
+    nombre: usuario.name || usuario.email || 'Cuenta',
+    email: usuario.email || '',
+    rol: 'admin',
+    foto: ''
+  };
+  try {
+    sesion.foto = await leerFotoPerfil();
+  } catch {
+    sesion.foto = '';
+  }
+  transporte = transporteRemoto;
   conectar();
 }
 
+conectarMenuSesion();
 arrancar();

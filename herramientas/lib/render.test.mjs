@@ -67,3 +67,63 @@ test('la plantilla inyecta tokens y el JSON de inmuebles sin cerrar el script', 
 test('robots.txt prohíbe el panel', () => {
   assert.match(robotsTXT(), /Disallow: \/panel\//);
 });
+
+test('la ficha muestra los datos opcionales y el multimedia', () => {
+  const html = fichaHTML({ ...casa, anioConstruccion: 1950, documentos: 'Propiedad',
+    formaPago: 'Efectivo', negociable: true,
+    video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    plano: 'https://ejemplo.test/plano.pdf' }, config);
+  assert.match(html, /Año de construcción<\/th><td>1950/);
+  assert.match(html, /Documentos<\/th><td>Propiedad/);
+  assert.match(html, /Forma de pago<\/th><td>Efectivo/);
+  assert.match(html, /Negociable<\/th><td>Sí/);
+  assert.match(html, /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/);
+  assert.match(html, /href="https:\/\/ejemplo\.test\/plano\.pdf"/);
+  assert.match(html, /class="ficha-multimedia"/);
+  assert.doesNotMatch(fichaHTML(casa, config), /class="ficha-multimedia"/);
+});
+
+test('la ficha resalta la electricidad y admite circuito priorizado', () => {
+  const html = fichaHTML({ ...casa, electricidad: 'priorizado' }, config);
+  assert.match(html, /class="ficha-electricidad ficha-electricidad--priorizado ficha-electricidad--si"/);
+  assert.match(html, /Electricidad en la zona<\/span><strong class="ficha-electricidad__valor">Circuito priorizado<\/strong>/);
+  assert.match(html, /Zona con prioridad de corriente ante los apagones\./);
+  const alerta = fichaHTML({ ...casa, electricidad: 'constantes' }, config);
+  assert.match(alerta, /class="ficha-electricidad ficha-electricidad--constantes ficha-electricidad--alerta"/);
+  assert.match(alerta, /Apagones constantes/);
+});
+
+test('la ficha incluye JSON-LD de RealEstateListing válido', () => {
+  const html = fichaHTML(casa, config);
+  const bloque = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(bloque);
+  const datos = JSON.parse(bloque[1]);
+  assert.equal(datos['@type'], 'RealEstateListing');
+  assert.equal(datos.offers.priceCurrency, 'USD');
+  assert.equal(datos.offers.price, 45000);
+  assert.equal(datos.address.addressLocality, 'La Habana');
+  assert.equal(datos.identifier, 'REF-004');
+  assert.equal(datos.provider.telephone, '+5359729996');
+});
+
+test('la tarjeta del asesor muestra el nombre y las iniciales sin foto', () => {
+  const html = fichaHTML(casa, { ...config, asesor: 'Daniel Pérez' });
+  assert.match(html, /class="ficha-asesor"/);
+  assert.match(html, /Le atiende/);
+  assert.match(html, /Daniel Pérez/);
+  assert.match(html, /class="ficha-asesor__iniciales"[^>]*>DP</);
+  assert.doesNotMatch(html, /ficha-asesor__foto/);
+  const conFoto = fichaHTML(casa, { ...config, asesor: 'Daniel', asesorFoto: 'https://ejemplo.test/daniel.jpg' });
+  assert.match(conFoto, /class="ficha-asesor__foto" src="https:\/\/ejemplo\.test\/daniel\.jpg"/);
+});
+
+test('la plantilla inyecta el JSON-LD de la organización en la portada', () => {
+  const html = aplicarPlantilla('<html><head><!--JSONLD--></head><body></body></html>', { config });
+  const bloque = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(bloque);
+  const datos = JSON.parse(bloque[1]);
+  assert.equal(datos['@type'], 'RealEstateAgent');
+  assert.equal(datos.name, 'Inmobiliaria');
+  assert.equal(datos.telephone, '+5359729996');
+  assert.equal(datos.url, 'https://ejemplo.test/inmobiliaria/');
+});

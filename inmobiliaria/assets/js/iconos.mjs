@@ -3,7 +3,7 @@
 
 const TRAZOS = {
   metros: '<path d="M4 20V4h16"/><path d="M4 20h16"/><path d="M8 16h.01M12 16h.01M16 12h.01M16 8h.01"/>',
-  cama: '<path d="M3 18v-7h18v7"/><path d="M3 18v2M21 18v2"/><path d="M6 11V7h12v4"/><path d="M9 7v4"/>',
+  cama: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
   bano: '<path d="M6 10V7a3 3 0 0 1 6 0v1"/><path d="M4 11h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M7 18v2M17 18v2"/>',
   plantas: '<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20h16"/>',
   parqueo: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M10 16V8h3a3 3 0 0 1 0 6h-3"/>',

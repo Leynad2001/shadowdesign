@@ -2,7 +2,7 @@
 // Las comparten el navegador (`catalogo.mjs`) y las pruebas (`filtros.test.mjs`).
 import { coincide } from './formato.mjs';
 
-export const CLAVES_URL = ['municipio', 'zona', 'tipo', 'operacion', 'min', 'max', 'c', 'gas', 'tel', 'cis', 'elec', 'q'];
+export const CLAVES_URL = ['municipio', 'zona', 'tipo', 'operacion', 'min', 'max', 'c', 'gas', 'tel', 'cis', 'cp', 'elec', 'q', 'favoritos'];
 
 function si(valor) {
   return valor === true || valor === 1 || valor === '1' || valor === 'true' || valor === 'si';
@@ -30,9 +30,10 @@ export function normalizarFiltros(filtros = {}) {
     gas: si(f.gas),
     telefono: si(f.telefono),
     cisterna: si(f.cisterna),
-    electricidad: ['estable', 'frecuentes', 'constantes'].includes(String(f.electricidad || '').trim())
+    electricidad: ['estable', 'frecuentes', 'constantes', 'priorizado'].includes(String(f.electricidad || '').trim())
       ? String(f.electricidad).trim()
       : '',
+    favoritos: si(f.favoritos),
     q: f.q ? String(f.q).trim() : ''
   };
 }
@@ -62,6 +63,7 @@ export function leerFiltros(search = '') {
     telefono: params.get('tel'),
     cisterna: params.get('cis'),
     electricidad: params.get('elec'),
+    favoritos: params.get('favoritos'),
     q: params.get('q') || ''
   });
 }
@@ -80,6 +82,7 @@ export function escribirFiltros(filtros = {}) {
   if (f.telefono) params.set('tel', '1');
   if (f.cisterna) params.set('cis', '1');
   if (f.electricidad) params.set('elec', f.electricidad);
+  if (f.favoritos) params.set('favoritos', '1');
   if (f.q) params.set('q', f.q);
   return params.toString();
 }

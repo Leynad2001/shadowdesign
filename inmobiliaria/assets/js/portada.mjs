@@ -9,6 +9,7 @@ import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
 import { esNuevo, slugBarrio } from './formato.mjs';
 import { REPRESENTATIVOS, fotoMunicipio } from './barrios-representativos.mjs';
+import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
 
 const MAX_NUEVOS = 8;
 const MAX_ULTIMAS = 3;
@@ -23,12 +24,15 @@ function mostrarAvisoDemo() {
   }
 }
 
-function rellenarZonas() {
-  const select = document.getElementById('b-zona');
+function rellenarMunicipios() {
+  const select = document.getElementById('b-municipio');
   if (!select) return;
-  select.innerHTML = '<option value="">Todas las zonas</option>' + zonasDisponibles(inmuebles)
-    .map((zona) => `<option value="${escaparAtributo(zona)}">${escaparHtml(zona)}</option>`)
+  const opciones = [['', 'Todos los municipios'], ...municipiosDisponibles(inmuebles).map((m) => [m, m])];
+  const actual = select.value;
+  select.innerHTML = opciones
+    .map(([valor, texto]) => `<option value="${escaparAtributo(valor)}">${escaparHtml(texto)}</option>`)
     .join('');
+  select.value = opciones.some(([valor]) => valor === actual) ? actual : '';
 }
 
 function cifras() {
@@ -137,6 +141,48 @@ function prepararVerMas({ contenedor, boton, selector, tipo }) {
   };
 }
 
+function enlazarGloboMapa(svg) {
+  const caja = svg.closest('.mapa');
+  if (!caja) return;
+  let globo = caja.querySelector('.mapa__globo');
+  if (!globo) {
+    globo = document.createElement('div');
+    globo.className = 'mapa__globo';
+    globo.setAttribute('role', 'status');
+    globo.setAttribute('aria-live', 'polite');
+    globo.hidden = true;
+    caja.appendChild(globo);
+  }
+  const mostrar = (elemento, x, y) => {
+    const nombre = elemento.getAttribute('data-municipio') || '';
+    const cuantos = Number(elemento.getAttribute('data-cuenta') || 0);
+    globo.textContent = `${nombre} · ${textoCuenta(cuantos)}`;
+    globo.hidden = false;
+    const r = caja.getBoundingClientRect();
+    const mitad = (globo.offsetWidth || 0) / 2;
+    const izquierda = Math.min(Math.max(x - r.left, mitad + 6), Math.max(mitad + 6, r.width - mitad - 6));
+    const arriba = Math.max(y - r.top - 12, globo.offsetHeight + 6);
+    globo.style.left = `${izquierda}px`;
+    globo.style.top = `${arriba}px`;
+  };
+  const ocultar = () => { globo.hidden = true; };
+
+  svg.addEventListener('pointermove', (evento) => {
+    const objetivo = evento.target.closest?.('[data-municipio]');
+    if (!objetivo) { ocultar(); return; }
+    mostrar(objetivo, evento.clientX, evento.clientY);
+  });
+  svg.addEventListener('pointerleave', ocultar);
+  svg.addEventListener('focusin', (evento) => {
+    const enlace = evento.target.closest?.('.mapa__enlace');
+    if (!enlace) return;
+    const punto = enlace.querySelector('.mapa__punto');
+    const r = (punto || enlace).getBoundingClientRect();
+    mostrar(enlace, r.left + r.width / 2, r.top);
+  });
+  svg.addEventListener('focusout', ocultar);
+}
+
 function pintarMunicipios() {
   const lista = disponibles(inmuebles);
   const cuentas = new Map(municipiosDisponibles(lista).map((nombre) => [
@@ -144,34 +190,33 @@ function pintarMunicipios() {
     lista.filter((inmueble) => String(inmueble.municipio || '').trim() === nombre).length
   ]));
 
-  // Solo se numeran los municipios con inmuebles; el resto queda como referencia.
+  // Solo se destaca el municipio con inmuebles y el número dice cuántos tiene.
+  // Los que no tienen quedan en gris, pero siguen en el mapa y en los filtros.
   const conStock = [...cuentas.entries()]
     .filter(([, cuantos]) => cuantos > 0)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
-  const numero = new Map(conStock.map(([nombre], indice) => [nombre, indice + 1]));
 
   const svg = document.getElementById('mapa-habana');
   if (svg) {
     const capas = MUNICIPIOS.map((municipio) => {
       const cuantos = cuentas.get(municipio.nombre) || 0;
-      const indice = numero.get(municipio.nombre);
-      const titulo = `${municipio.nombre}: ${cuantos === 0 ? 'sin inmuebles por ahora' : textoCuenta(cuantos)}`;
-      if (!indice) {
-        return `<path class="mapa__mun" d="${municipio.d}"><title>${escaparHtml(titulo)}</title></path>`;
+      const titulo = `${municipio.nombre}: ${textoCuenta(cuantos)}`;
+      const datos = `data-municipio="${escaparAtributo(municipio.nombre)}" data-cuenta="${cuantos}"`;
+      if (cuantos === 0) {
+        return `<path class="mapa__mun mapa__mun--off" d="${municipio.d}" ${datos} role="img" aria-label="${escaparAtributo(titulo)}"></path>`;
       }
       const url = `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(municipio.nombre))}`;
-      return `<a class="mapa__enlace" href="${url}" aria-label="${escaparAtributo(titulo)}">`
+      return `<a class="mapa__enlace" href="${url}" aria-label="${escaparAtributo(titulo)}" ${datos}>`
         + `<path class="mapa__mun mapa__mun--con" d="${municipio.d}"></path>`
-        + `<title>${escaparHtml(titulo)}</title>`
         + `<circle class="mapa__punto" cx="${municipio.cx}" cy="${municipio.cy}" r="12"></circle>`
-        + `<text class="mapa__num" x="${municipio.cx}" y="${municipio.cy}" text-anchor="middle" dominant-baseline="central">${indice}</text>`
+        + `<text class="mapa__num" x="${municipio.cx}" y="${municipio.cy}" text-anchor="middle" dominant-baseline="central">${cuantos}</text>`
         + '</a>';
     }).join('');
 
     svg.setAttribute('viewBox', `0 0 ${CAJA.ancho} ${CAJA.alto}`);
-    svg.innerHTML = '<title>Municipios de La Habana con inmuebles disponibles</title>'
-      + `<rect class="mapa__fondo" width="${CAJA.ancho}" height="${CAJA.alto}"></rect>`
+    svg.innerHTML = `<rect class="mapa__fondo" width="${CAJA.ancho}" height="${CAJA.alto}"></rect>`
       + capas;
+    enlazarGloboMapa(svg);
   }
 
   const contenedor = document.getElementById('zonas-lista');
@@ -225,7 +270,7 @@ function pintarMunicipios() {
 
 function iniciar() {
   mostrarAvisoDemo();
-  rellenarZonas();
+  rellenarMunicipios();
   cifras();
   montarReel({ datos: inmuebles });
   const ultimas = pintarUltimas();
@@ -233,8 +278,38 @@ function iniciar() {
   pintarListados();
   pintarBarrios();
   pintarMunicipios();
+  iniciarMapa();
   prepararFiltros();
   revelar();
+}
+
+/** Maximiza el mapa con su leyenda y lo devuelve a su sitio con Escape. */
+function iniciarMapa() {
+  const mapa = document.querySelector('.mapa');
+  const boton = document.getElementById('mapa-maximizar');
+  if (!mapa || !boton) return;
+  const etiqueta = boton.querySelector('.mapa__maximizar-texto');
+
+  const cambiar = (abrir) => {
+    mapa.classList.toggle('mapa--max', abrir);
+    document.body.classList.toggle('mapa-max', abrir);
+    boton.setAttribute('aria-pressed', String(abrir));
+    boton.setAttribute('aria-label', abrir ? 'Minimizar el mapa' : 'Maximizar el mapa');
+    if (etiqueta) etiqueta.textContent = abrir ? 'Minimizar' : 'Maximizar';
+  };
+
+  boton.addEventListener('click', () => {
+    const abrir = !mapa.classList.contains('mapa--max');
+    cambiar(abrir);
+    boton.focus({ preventScroll: true });
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && mapa.classList.contains('mapa--max')) {
+      cambiar(false);
+      boton.focus();
+    }
+  });
 }
 
 // En el móvil el buscador del héroe vive detrás del botón «Filtros».
@@ -250,6 +325,24 @@ function prepararFiltros() {
   };
 
   boton.addEventListener('click', () => alternar());
+
+  const precio = form.querySelector('#b-max');
+  if (precio) {
+    const paso = Number(precio.step) || 500;
+    const minimo = Number(precio.min) || 0;
+    for (const control of form.querySelectorAll('.paso-numero')) {
+      conRepeticion(control, () => {
+        const nuevo = valorConPaso(precio.value, control.dataset.paso, { paso, minimo });
+        if (nuevo === null) {
+          precio.focus();
+          return;
+        }
+        precio.value = String(nuevo);
+        precio.dispatchEvent(new Event('input', { bubbles: true }));
+        precio.focus();
+      });
+    }
+  }
 
   window.matchMedia?.('(min-width: 621px)').addEventListener?.('change', (evento) => {
     if (evento.matches) alternar(false);
@@ -303,8 +396,10 @@ function pintarBarrios() {
     conPagina.add(slugBarrio(nombre));
   }
 
+  const conStock = new Set(vivas.map((inmueble) => String(inmueble.municipio || '').trim()).filter(Boolean));
   const vistos = new Set();
   const seleccion = REPRESENTATIVOS.filter((barrio) => {
+    if (!conStock.has(barrio.municipio)) return false;
     if (vistos.has(barrio.municipio)) return false;
     vistos.add(barrio.municipio);
     return true;

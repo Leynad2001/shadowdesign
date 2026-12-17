@@ -5,23 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de la inmobiliaria</title>
   <meta name="robots" content="noindex,nofollow">
-  <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="./panel.css">
 </head>
 <body class="panel-cuerpo">
   <header class="barra">
     <div class="barra-marca">
-      <img class="barra-logo" src="../assets/img/logo.jpg" alt="Casa a la Vista" width="150" height="150">
-      <strong>Panel de la inmobiliaria</strong>
-      <span id="sesion-repo" class="barra-repo"></span>
+      <img class="barra-logo" src="../assets/img/favicon.svg" alt="Casa a la Vista" width="320" height="320">
+      <strong class="barra-titulo">Panel de la inmobiliaria</strong>
       <span id="modo-panel" class="modo-panel" hidden></span>
+      <span id="sesion-repo" class="barra-repo" hidden></span>
     </div>
-    <nav class="barra-nav" aria-label="Panel">
-      <a class="ver-sitio" href="../" target="_blank" rel="noopener noreferrer">Ver el sitio ↗</a>
-      <a href="./ayuda.html">Ayuda</a>
-      <button type="button" id="btn-recargar" class="enlace">Recargar</button>
-      <button type="button" id="btn-salir" class="enlace">Salir</button>
-    </nav>
+    <div class="barra-acciones">
+      <div class="sesion-panel" id="sesion-panel" hidden>
+        <button type="button" class="sesion-panel__boton" id="sesion-panel-boton" aria-expanded="false" aria-haspopup="true" aria-controls="sesion-panel-menu">
+          <span class="sesion-panel__avatar" id="sesion-panel-avatar" aria-hidden="true">C</span>
+          <span class="sesion-panel__texto">
+            <strong class="sesion-panel__nombre" id="sesion-panel-nombre"></strong>
+            <span class="sesion-panel__correo" id="sesion-panel-correo"></span>
+          </span>
+          <svg class="sesion-panel__flecha" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="sesion-panel__menu" id="sesion-panel-menu" hidden>
+          <li><a href="../cuenta.html">Configuración de la cuenta</a></li>
+          <li><a href="../" target="_blank" rel="noopener noreferrer">Ver el sitio</a></li>
+          <li><a href="./ayuda.html">Ayuda del panel</a></li>
+          <li><button type="button" id="sesion-panel-salir">Cerrar sesión</button></li>
+        </ul>
+      </div>
+      <nav class="barra-nav" aria-label="Panel">
+        <span class="barra-nav__grupo">
+          <a class="ver-sitio" href="../" target="_blank" rel="noopener noreferrer">Ver el sitio ↗</a>
+          <a href="./ayuda.html">Ayuda</a>
+        </span>
+        <span class="barra-nav__separador" aria-hidden="true"></span>
+        <span class="barra-nav__grupo">
+          <button type="button" id="btn-recargar" class="enlace">Recargar</button>
+          <button type="button" id="btn-salir" class="enlace">Salir</button>
+        </span>
+      </nav>
+    </div>
   </header>
 
   <main class="panel">
@@ -130,6 +153,7 @@
                 <option value="estable">Estable</option>
                 <option value="frecuentes">Cortes frecuentes</option>
                 <option value="constantes">Apagones constantes</option>
+                <option value="priorizado">Circuito priorizado</option>
               </select>
             </div>
             <label class="casilla" for="f-gas">

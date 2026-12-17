@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta | Casa a la Vista</title>
+  <meta name="description" content="Entra con tu correo y contraseña, o con un enlace mágico, para guardar tus favoritos de Casa a la Vista en todos tus dispositivos.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/estilos.css">
+  <link rel="stylesheet" href="./assets/css/tema.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#106a91">
+</head>
+<body data-whatsapp="5350524448">
+  <div class="barra-superior">
+    <div class="cinta">
+      <div class="cinta__pista">
+        <p class="cinta__grupo"><span class="barra-superior__texto">Nuevos inmuebles en <a href="catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a> y <a href="catalogo.html?municipio=Playa">Playa</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+        <p class="cinta__grupo" aria-hidden="true"><span class="barra-superior__texto">Nuevos inmuebles en <a tabindex="-1" href="catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a> y <a tabindex="-1" href="catalogo.html?municipio=Playa">Playa</a><span class="cinta__punto" aria-hidden="true">✦</span><span class="cinta__lema">Con Casa a la Vista, su felicidad a la vista</span><span class="cinta__punto" aria-hidden="true">✦</span><a tabindex="-1" class="barra-superior__enlace" href="catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a></span></p>
+      </div>
+    </div>
+  </div>
+
+  <header class="sitio-cabecera">
+    <a class="marca" href="./index.html">
+      <picture class="marca__icono">
+        <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+        <img class="marca__logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+      </picture>
+    </a>
+    <nav class="cabecera-nav" id="menu-principal" aria-label="Principal">
+      <a href="./index.html">Inicio</a>
+      <a href="./catalogo.html">Propiedades</a>
+      <a href="./quienes-somos.html">Nosotros</a>
+      <a href="./contacto.html">Contacto</a>
+    </nav>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="cuenta-heroe">
+      <div class="contenedor cuenta-heroe__caja">
+        <span class="cuenta-heroe__medallon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <div class="cuenta-heroe__texto">
+          <p class="antetitulo">Tu cuenta</p>
+          <h1>Favoritos en todos tus dispositivos</h1>
+          <p>Entra con tu correo y contraseña, o pide un enlace mágico si la olvidas. Tus favoritos se guardan en tu cuenta y también en este navegador.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="contenedor cuenta" id="cuenta">
+      <p id="cuenta-aviso" class="cuenta__aviso" role="status" aria-live="polite" hidden></p>
+
+      <section id="cuenta-invitado" class="cuenta__caja cuenta__caja--acceso cuenta__caja--entrar" aria-labelledby="h-entrar" data-reveal>
+        <h2 id="h-entrar" class="cuenta__titulo">Bienvenido</h2>
+        <p class="cuenta__subtitulo">Entra para guardar tus favoritos y seguir desde cualquier dispositivo.</p>
+
+        <div class="cuenta__pestanas" role="tablist" aria-label="Acceso a tu cuenta">
+          <button class="cuenta__pestana" id="tab-entrar" type="button" role="tab" aria-selected="true" aria-controls="panel-entrar" tabindex="0">Iniciar sesión</button>
+          <button class="cuenta__pestana" id="tab-crear" type="button" role="tab" aria-selected="false" aria-controls="panel-crear" tabindex="-1">Crear cuenta</button>
+        </div>
+
+        <div id="panel-entrar" role="tabpanel" aria-labelledby="tab-entrar">
+          <form id="form-entrar" class="cuenta__form" novalidate>
+            <div class="cuenta__campo">
+              <label for="email">Correo o usuario</label>
+              <div class="cuenta__entrada">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <input id="email" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="correo@ejemplo.com o tu usuario" required>
+              </div>
+            </div>
+            <div class="cuenta__campo">
+              <div class="cuenta__fila">
+                <label for="clave">Contraseña</label>
+                <button class="cuenta__enlace-boton" id="btn-olvido" type="button">¿Olvidaste tu contraseña?</button>
+              </div>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave" name="clave" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                <button class="cuenta__ver" type="button" data-objetivo="clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn cuenta__btn-enviar" id="btn-entrar" type="submit">Entrar</button>
+          </form>
+          <p class="cuenta__alternativa"><button class="cuenta__enlace-boton" id="btn-enlace-magico" type="button">Prefiero entrar con un enlace al correo</button></p>
+        </div>
+
+        <div id="panel-crear" role="tabpanel" aria-labelledby="tab-crear" hidden>
+          <form id="form-crear" class="cuenta__form" novalidate>
+            <div class="cuenta__campo">
+              <label for="email-crear">Correo electrónico</label>
+              <div class="cuenta__entrada">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <input id="email-crear" name="email-crear" type="email" autocomplete="email" inputmode="email" placeholder="correo@ejemplo.com" required>
+              </div>
+            </div>
+            <div class="cuenta__campo">
+              <label for="clave-crear">Contraseña</label>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave-crear" name="clave-crear" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+                <button class="cuenta__ver" type="button" data-objetivo="clave-crear" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cuenta__campo">
+              <label for="clave-crear-repetir">Repetir contraseña</label>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave-crear-repetir" name="clave-crear-repetir" type="password" autocomplete="new-password" placeholder="Repite la contraseña" required>
+                <button class="cuenta__ver" type="button" data-objetivo="clave-crear-repetir" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn cuenta__btn-enviar" id="btn-crear" type="submit">Crear cuenta</button>
+          </form>
+        </div>
+
+        <form id="form-recuperar" class="cuenta__form cuenta__subform" novalidate hidden>
+          <h3>Recuperar contraseña</h3>
+          <p>Escribe tu correo y te enviamos un enlace para crear una contraseña nueva.</p>
+          <div class="cuenta__campo">
+            <label for="email-recuperar">Correo electrónico</label>
+            <div class="cuenta__entrada">
+              <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <input id="email-recuperar" name="email-recuperar" type="email" autocomplete="email" inputmode="email" placeholder="correo@ejemplo.com" required>
+            </div>
+          </div>
+          <button class="btn cuenta__btn-enviar" id="btn-recuperar" type="submit">Enviarme el enlace</button>
+          <p class="cuenta__alternativa"><button class="cuenta__enlace-boton" id="btn-volver-entrar" type="button">Volver a iniciar sesión</button></p>
+        </form>
+
+        <div id="recuperar-enviado" class="cuenta__subform" hidden>
+          <h3>Revisa tu correo</h3>
+          <p>Si ese correo tiene una cuenta, te enviamos un enlace para crear una contraseña nueva. Revisa también la carpeta de correo no deseado.</p>
+          <p class="cuenta__alternativa"><button class="cuenta__enlace-boton" id="btn-recuperar-volver" type="button">Volver a iniciar sesión</button></p>
+        </div>
+      </section>
+
+      <section id="cuenta-enviado" class="cuenta__caja cuenta__caja--acceso" aria-labelledby="h-enviado" data-reveal hidden>
+        <header class="cuenta__caja-cabeza">
+          <span class="cuenta__icono cuenta__icono--ok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 7-10 6L2 7"/><path d="m16 18 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h2 id="h-enviado">Revisa tu correo</h2>
+            <p>Enviamos un enlace de acceso a <strong id="cuenta-correo-enviado"></strong>. Ábrelo desde este mismo dispositivo para entrar.</p>
+          </div>
+        </header>
+        <div class="cuenta__acciones">
+          <button class="btn btn-secundario" id="btn-otro-correo" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Usar otro correo
+          </button>
+        </div>
+      </section>
+
+      <section id="cuenta-recuperacion" class="cuenta__caja cuenta__caja--acceso" aria-labelledby="h-recuperacion" data-reveal hidden>
+        <header class="cuenta__caja-cabeza">
+          <span class="cuenta__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <div>
+            <h2 id="h-recuperacion">Nueva contraseña</h2>
+            <p>Escribe una contraseña nueva para tu cuenta. Mínimo 8 caracteres.</p>
+          </div>
+        </header>
+        <form id="form-recuperacion" class="cuenta__form" novalidate>
+          <div class="cuenta__campo">
+            <label for="recuperar-clave">Nueva contraseña</label>
+            <div class="cuenta__entrada cuenta__entrada--clave">
+              <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="recuperar-clave" name="recuperar-clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+              <button class="cuenta__ver" type="button" data-objetivo="recuperar-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cuenta__campo">
+            <label for="recuperar-clave-repetir">Repetir contraseña</label>
+            <div class="cuenta__entrada cuenta__entrada--clave">
+              <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="recuperar-clave-repetir" name="recuperar-clave-repetir" type="password" autocomplete="new-password" placeholder="Repite la contraseña" required>
+              <button class="cuenta__ver" type="button" data-objetivo="recuperar-clave-repetir" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cuenta__acciones">
+            <button class="btn" id="btn-guardar-recuperacion" type="submit">Guardar contraseña</button>
+            <button class="btn btn-secundario" id="btn-recuperacion-cancelar" type="button">Volver a iniciar sesión</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="cuenta-sesion" class="cuenta__caja cuenta__caja--acceso" aria-labelledby="h-sesion" data-reveal hidden>
+        <header class="cuenta__caja-cabeza">
+          <span class="cuenta__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </span>
+          <div>
+            <h2 id="h-sesion">Tu cuenta</h2>
+            <p>Has entrado como <strong id="cuenta-email"></strong>.</p>
+          </div>
+        </header>
+
+        <section class="cuenta__bloque cuenta__bloque--perfil" aria-labelledby="h-perfil">
+          <h3 id="h-perfil">
+            <span class="cuenta__icono-chico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            Tu perfil
+          </h3>
+          <div class="cuenta__perfil">
+            <span class="cuenta__perfil-avatar" id="perfil-avatar" aria-hidden="true">
+              <img id="perfil-avatar-img" alt="" width="72" height="72" hidden>
+              <span id="perfil-avatar-inicial">C</span>
+            </span>
+            <div class="cuenta__perfil-datos">
+              <p class="cuenta__perfil-nombre" id="perfil-nombre-actual">Cuenta</p>
+              <p class="cuenta__ayuda">Así te saludamos en la barra de la web y en el panel.</p>
+              <form id="form-perfil-nombre" class="cuenta__form cuenta__form--perfil" novalidate>
+                <div class="cuenta__campo">
+                  <label for="perfil-nombre">Nombre visible</label>
+                  <div class="cuenta__entrada cuenta__entrada--con-boton">
+                    <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                    <input id="perfil-nombre" name="perfil-nombre" type="text" autocomplete="name" maxlength="80" placeholder="Escribe tu nombre">
+                    <button class="btn cuenta__btn-mini" id="btn-guardar-nombre" type="submit">Guardar</button>
+                  </div>
+                </div>
+              </form>
+              <div class="cuenta__campo cuenta__campo--foto">
+                <span class="cuenta__etiqueta" id="etiqueta-perfil-foto">Foto de perfil</span>
+                <div class="cuenta__foto-acciones">
+                  <label class="btn btn-secundario cuenta__btn-foto" for="perfil-foto">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+                    Elegir foto
+                  </label>
+                  <input class="cuenta__archivo" id="perfil-foto" name="perfil-foto" type="file" accept="image/png,image/jpeg,image/webp" aria-labelledby="etiqueta-perfil-foto">
+                  <button class="cuenta__enlace-boton" id="perfil-quitar-foto" type="button" hidden>Quitar foto</button>
+                </div>
+                <p class="cuenta__ayuda">JPG, PNG o WebP. La reducimos a 160×160 y queda en tu cuenta.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="cuenta__resumen">
+          <span class="cuenta__resumen-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span>
+          <div>
+            <p id="cuenta-favoritos">Todavía no tienes favoritos guardados.</p>
+            <p><a class="cuenta__enlace" href="./catalogo.html?favoritos=1">Ver mis favoritos <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+
+        <div class="cuenta__bloque cuenta__bloque--acceso">
+          <h3>
+            <span class="cuenta__icono-chico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            Cómo funciona el acceso
+          </h3>
+          <p>Puedes entrar con tu correo y contraseña, o pedir un enlace mágico si olvidas la contraseña. Cuando cierres sesión se borran de este dispositivo tus favoritos sincronizados y la lista de comparación.</p>
+        </div>
+
+        <div id="cuenta-panel" class="cuenta__bloque cuenta__bloque--panel" hidden>
+          <h3>
+            <span class="cuenta__icono-chico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            Administración
+          </h3>
+          <p>Esta cuenta tiene permiso de administración.</p>
+          <p><a class="btn" href="./panel/panel.html">Abrir el panel de propiedades</a></p>
+        </div>
+        <p id="cuenta-sin-panel" class="cuenta__nota" hidden>Esta cuenta no tiene acceso al panel de propiedades. Puedes seguir usando tus favoritos o entrar con la cuenta de administración.</p>
+
+        <div class="cuenta__bloque cuenta__bloque--clave" id="cuenta-clave">
+          <h3>
+            <span class="cuenta__icono-chico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            Cambiar contraseña
+          </h3>
+          <p id="cuenta-clave-nota" hidden>Tu cuenta todavía no tiene contraseña. Al guardar una podrás entrar sin pedir enlace.</p>
+          <form id="form-clave" class="cuenta__form" novalidate>
+            <div class="cuenta__campo" id="cuenta-campo-actual">
+              <label for="clave-actual">Contraseña actual</label>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave-actual" name="clave-actual" type="password" autocomplete="current-password" placeholder="Tu contraseña actual">
+                <button class="cuenta__ver" type="button" data-objetivo="clave-actual" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cuenta__campo">
+              <label for="clave-nueva">Nueva contraseña</label>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave-nueva" name="clave-nueva" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+                <button class="cuenta__ver" type="button" data-objetivo="clave-nueva" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cuenta__campo">
+              <label for="clave-nueva-repetir">Repetir nueva contraseña</label>
+              <div class="cuenta__entrada cuenta__entrada--clave">
+                <svg class="cuenta__entrada-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="clave-nueva-repetir" name="clave-nueva-repetir" type="password" autocomplete="new-password" placeholder="Repite la contraseña">
+                <button class="cuenta__ver" type="button" data-objetivo="clave-nueva-repetir" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cuenta__acciones">
+              <button class="btn" id="btn-cambiar-clave" type="submit">Guardar contraseña</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="cuenta__acciones">
+          <button class="btn btn-secundario" id="cuenta-borrar-favoritos" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg>
+            Borrar mis favoritos
+          </button>
+          <button class="btn btn-secundario" id="cuenta-salir" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+            Cerrar sesión
+          </button>
+        </div>
+
+        <div class="cuenta__peligro">
+          <h3>
+            <span class="cuenta__icono-chico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m10.29 3.86-8.18 14A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </span>
+            Eliminar mi cuenta
+          </h3>
+          <p>Se borran la cuenta y sus favoritos guardados. Esta acción no se puede deshacer.</p>
+          <button class="btn btn-peligro" id="cuenta-eliminar" type="button">Eliminar mi cuenta</button>
+        </div>
+      </section>
+
+      <section class="cuenta__caja cuenta__privacidad" aria-labelledby="h-privacidad" data-reveal>
+        <header class="cuenta__caja-cabeza">
+          <span class="cuenta__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h2 id="h-privacidad">Qué datos usamos</h2>
+          </div>
+        </header>
+        <p>Para la cuenta guardamos tu correo, tus favoritos y el acceso. La contraseña la guarda Appwrite con hash seguro y nosotros no la vemos. La gestión de cuentas y el envío de correos los presta Appwrite. No publicamos tus datos ni los compartimos con terceros. La lista de comparación sigue siendo solo de este navegador.</p>
+        <p class="cuenta__nota">Texto provisional: la información legal y de privacidad completa se revisará con un abogado. Más detalles en <a href="./legal.html#informacion-legal">Información legal</a>.</p>
+      </section>
+    </article>
+  </main>
+
+<footer class="sitio-pie" id="contacto">
+  <div class="pie-cta">
+    <div class="contenedor pie-cta__caja" data-reveal>
+      <div>
+        <h2>¿Busca casa o quiere vender la suya?</h2>
+        <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
+      </div>
+      <div class="pie-cta__botones">
+        <a class="btn btn-claro" href="https://wa.me/5350524448">Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie-cuerpo" data-reveal>
+    <div class="pie-columnas">
+      <div class="pie-marca-bloque">
+        <picture class="pie-logo-marco">
+          <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+          <img class="pie-logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+        </picture>
+        <p>Tu hogar en manos seguras. Confianza que abre puertas</p>
+        <p>Gestión y asesoría inmobiliarias. Compra y venta de casas, apartamentos y penthouses.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
+        <ul>
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./catalogo.html">Propiedades</a></li>
+          <li><a href="./quienes-somos.html">Nosotros</a></li>
+          <li><a href="./contacto.html">Contacto</a></li>
+          <li><a href="./cuenta.html">Iniciar sesión</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>Guía de La Habana</h2>
+        <ul class="pie-municipios">
+            <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
+            <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
+            <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
+            <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
+            <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
+            <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
+            <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+            <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>Propiedades</h2>
+        <ul>
+          <li><a href="./catalogo.html">Catálogo completo</a></li>
+          <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+          <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+          <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
+          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contacto</h2>
+        <ul class="pie-lista">
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><a href="https://wa.me/5350524448">WhatsApp +53 5052 4448</a></li><li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="https://wa.me/5353396474">Tel. +53 5339 6474</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:casaalavistainmobiliaria@gmail.com">casaalavistainmobiliaria@gmail.com</a></li>
+          <li class="pie-red pie-red--instagram"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 1 1-7.75 1.26 4 4 0 0 1 7.75-1.26z"/><path d="M17.5 6.5h.01"/></svg><a href="https://www.instagram.com/casa_a_la_vista_inmobiliaria/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+          <li class="pie-red pie-red--facebook"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><a href="https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Calle 3ra entre C y D, La Habana, Cuba</span></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Lun a sáb · 9:00 a 18:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p class="pie-legal__credito"><img class="pie-legal__logo" src="./assets/img/favicon.svg" alt="" width="22" height="22">&copy; 2026 Casa a la Vista</p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#privacidad">Privacidad</a> · <a href="./legal.html#creditos-fotos">Créditos de fotos</a> · <a href="./panel/">Acceso clientes</a></p>
+    </div>
+  </div>
+</footer>
+
+  <script>window.INMUEBLES = [{"ref":"REF-001","titulo":"Casa amplia en Vedado","tipo":"casa","operacion":"venta","precio":45004,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":3,"banos":2,"metros":120,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en zona céntrica, lista para remodelar a gusto del comprador.","fotos":["1.jpg","2.jpg"],"destacado":true,"masBuscada":true,"alta":"2026-09-30","estado":"disponible","asesor":"Daniel","demo":true},{"ref":"REF-002","titulo":"Apartamento en Miramar","tipo":"apartamento","operacion":"venta","precio":85000,"zona":"Miramar","municipio":"Playa","habitaciones":2,"banos":2,"metros":95,"plantas":4,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["amueblado"],"descripcion":"Apartamento de demostración con buena iluminación y cercanía a servicios.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-10","masBuscada":false},{"ref":"REF-003","titulo":"Apartamento en Cayo Hueso","tipo":"apartamento","operacion":"alquiler","precio":350,"zona":"Cayo Hueso","municipio":"Centro Habana","habitaciones":2,"banos":1,"metros":60,"plantas":2,"gasCalle":true,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":["agua las 24 h"],"descripcion":"Apartamento de demostración en alquiler, ideal para estancia corta o larga.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-19","masBuscada":false},{"ref":"REF-004","titulo":"Casa con patio en Palatino","tipo":"casa","operacion":"venta","precio":32000,"zona":"Palatino","municipio":"Cerro","habitaciones":3,"banos":1,"metros":110,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":false,"electricidad":"constantes","caracteristicas":["patio","terraza"],"descripcion":"Casa de demostración con patio amplio y posibilidades de ampliación.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-10-27","masBuscada":true},{"ref":"REF-005","titulo":"Apartamento cerca del mar en Buenavista","tipo":"apartamento","operacion":"venta","precio":120000,"zona":"Buenavista","municipio":"Playa","habitaciones":3,"banos":2,"metros":140,"plantas":5,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["cerca del mar","parqueo"],"descripcion":"Apartamento de demostración con vistas y acceso rápido al malecón.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-05","masBuscada":true},{"ref":"REF-006","titulo":"Local comercial en Alamar","tipo":"local","operacion":"alquiler","precio":250,"zona":"Alamar","municipio":"Habana del Este","habitaciones":0,"banos":1,"metros":45,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["parqueo"],"descripcion":"Local de demostración para negocio, con buena circulación de personas.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-12","masBuscada":false},{"ref":"REF-007","titulo":"Casa moderna en Vedado","tipo":"casa","operacion":"venta","precio":55000,"zona":"Vedado","municipio":"Plaza de la Revolución","habitaciones":4,"banos":3,"metros":200,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","terraza","parqueo"],"descripcion":"Casa de demostración de dos plantas con acabados contemporáneos.","fotos":["1.jpg","2.jpg"],"destacado":true,"masBuscada":true,"alta":"2026-11-18","estado":"reservado","asesor":"Daniel","demo":true},{"ref":"REF-008","titulo":"Oficina en Miramar","tipo":"oficina","operacion":"alquiler","precio":600,"zona":"Miramar","municipio":"Playa","habitaciones":0,"banos":1,"metros":80,"plantas":2,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["agua las 24 h"],"descripcion":"Oficina de demostración en zona empresarial, lista para trabajar.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-24","masBuscada":false},{"ref":"REF-009","titulo":"Apartamento económico en Casino Deportivo","tipo":"apartamento","operacion":"venta","precio":25000,"zona":"Casino Deportivo","municipio":"Cerro","habitaciones":2,"banos":1,"metros":55,"plantas":1,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"constantes","caracteristicas":[],"descripcion":"Apartamento de demostración con buen precio para primera compra.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-28","masBuscada":false},{"ref":"REF-010","titulo":"Casa amplia en Cojímar","tipo":"casa","operacion":"alquiler","precio":900,"zona":"Cojímar","municipio":"Habana del Este","habitaciones":4,"banos":2,"metros":180,"plantas":1,"gasCalle":false,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en alquiler para familia grande, con espacio exterior.","fotos":["1.jpg","2.jpg"],"destacado":true,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-01","masBuscada":false},{"ref":"REF-012","titulo":"Casa en Santiago de las Vegas","tipo":"casa","operacion":"venta","precio":42000,"zona":"Santiago de las Vegas","municipio":"Boyeros","habitaciones":3,"banos":2,"metros":130,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"estable","caracteristicas":["patio","jardín","parqueo"],"descripcion":"Casa de demostración en Santiago de las Vegas, Boyeros, con jardín y patio.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-22","masBuscada":false},{"ref":"REF-014","titulo":"Apartamento en La Víbora","tipo":"apartamento","operacion":"venta","precio":30000,"zona":"La Víbora","municipio":"Diez de Octubre","habitaciones":2,"banos":1,"metros":75,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en La Víbora, Diez de Octubre, con balcón y buena conexión con el centro.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-26","masBuscada":false},{"ref":"REF-016","titulo":"Apartamento en La Coronela","tipo":"apartamento","operacion":"venta","precio":26000,"zona":"La Coronela","municipio":"La Lisa","habitaciones":2,"banos":1,"metros":70,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en La Coronela, La Lisa, con balcón y precio contenido.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-11-30","masBuscada":false},{"ref":"REF-017","titulo":"Casa en Pogolotti","tipo":"casa","operacion":"venta","precio":30000,"zona":"Pogolotti","municipio":"Marianao","habitaciones":3,"banos":2,"metros":105,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","parqueo"],"descripcion":"Casa de demostración en Pogolotti, Marianao, con patio y espacio para familia.","fotos":["1.jpg","2.jpg"],"destacado":false,"estado":"disponible","asesor":"Daniel","demo":true,"alta":"2026-12-02","masBuscada":false},{"ref":"REF-020","titulo":"Apartamento en Plaza Vieja","tipo":"apartamento","operacion":"venta","precio":70000,"zona":"Plaza Vieja","municipio":"La Habana Vieja","habitaciones":2,"banos":1,"metros":78,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["balcón"],"descripcion":"Apartamento de demostración en Plaza Vieja, La Habana Vieja, con balcón y buena iluminación.","fotos":["1.jpg","2.jpg"],"destacado":false,"masBuscada":false,"alta":"2026-12-06","estado":"disponible","asesor":"Daniel","demo":true},{"ref":"REF-021","titulo":"CASA PRUEBA PANEL v2","tipo":"casa","operacion":"venta","precio":10000,"zona":"Cubanacán","municipio":"Playa","habitaciones":2,"banos":1,"metros":0,"plantas":1,"gasCalle":true,"telefonoFijo":true,"cisterna":true,"electricidad":"frecuentes","caracteristicas":["patio","garaje","dos plantas"],"descripcion":"PRUEBA","fotos":[],"destacado":false,"masBuscada":false,"alta":"2026-12-12","estado":"reservado","asesor":"Casa a la Vista","demo":true,"anioConstruccion":2005,"documentos":"propiedad","negociable":true},{"ref":"REF-022","titulo":"CASA prueba municipio","tipo":"casa","operacion":"venta","precio":50000,"zona":"Martín Pérez","municipio":"San Miguel del Padrón","habitaciones":0,"banos":0,"metros":0,"plantas":0,"gasCalle":false,"telefonoFijo":false,"cisterna":false,"electricidad":"priorizado","caracteristicas":[],"descripcion":"OK","fotos":[],"destacado":false,"masBuscada":false,"alta":"2026-12-16","estado":"disponible","asesor":"Casa  la vista","demo":true}];</script>
+  <script type="module" src="./assets/js/revelar-pagina.mjs"></script>
+  <script type="module" src="./assets/js/nav.mjs"></script>
+</body>
+</html>

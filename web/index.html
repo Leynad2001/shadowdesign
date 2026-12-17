@@ -9,78 +9,44 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{marca.nombre}} — Inmuebles en La Habana">
   <meta property="og:description" content="Casas y apartamentos en venta y alquiler. Filtra por zona, tipo y precio.">
-  <link rel="icon" type="image/jpeg" href="./assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="stylesheet" href="./assets/css/estilos.css">
   <link rel="stylesheet" href="./assets/css/tema.css">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#106a91">
+  <!--JSONLD-->
 </head>
-<body>
+<body data-whatsapp="{{whatsapp}}">
 
-  <div class="barra-superior">
-    <div class="contenedor">
-      <span>Venta y alquiler en La Habana · Precios en USD</span>
-      <nav aria-label="Accesos rápidos">
-        <a href="./catalogo.html">Ver inmuebles</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-    </div>
-  </div>
+  {{cinta}}
 
   <header class="sitio-cabecera">
     <a class="marca" href="./index.html">
-      <img class="marca__logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+      <picture class="marca__icono">
+        <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+        <img class="marca__logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+      </picture>
     </a>
-    <nav class="cabecera-nav" aria-label="Principal">
+    <nav class="cabecera-nav" id="menu-principal" aria-label="Principal">
       <a href="./index.html" aria-current="page">Inicio</a>
-      <div class="nav-rama" data-nav-rama>
-        <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
-        <div class="nav-arbol" id="menu-inmuebles" hidden>
-          <ul>
-            <li><a href="./catalogo.html">Todos los inmuebles</a></li>
-            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
-            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
-            <li><details class="nav-grupo"><summary><span>Por municipio</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
-              <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
-              <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
-              <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
-              <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
-              <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
-              <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
-              <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
-              <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
-              <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
-              <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
-              <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
-              <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
-              <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
-              <li><a href="./catalogo.html?tipo=solar">Solar</a></li>
-              <li><a href="./catalogo.html?tipo=local">Local</a></li>
-              <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-                <li><a href="./index.html#municipios">Mapa de municipios</a></li>
-                <li><a href="./mapa.html">Mapa del sitio</a></li>
-              </ul></details></li>
-          </ul>
-        </div>
-      </div>
-      <a href="./index.html#municipios">Municipios</a>
-      <a href="./index.html#preguntas">Preguntas</a>
-      <a href="./index.html#contacto">Contacto</a>
+      <a href="./catalogo.html">Propiedades</a>
+      <a href="./quienes-somos.html">Nosotros</a>
+      <a href="./contacto.html">Contacto</a>
     </nav>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="titulo-hero">
-      <img class="hero__foto" src="./assets/img/portada.jpg" alt=""
-           width="1600" height="1067" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(max-width: 620px)" srcset="./assets/img/portada-960.jpg">
+        <img class="hero__foto" src="./assets/img/portada-1200.jpg" alt=""
+             srcset="./assets/img/portada-960.jpg 960w, ./assets/img/portada-1200.jpg 1200w"
+             sizes="100vw"
+             width="1200" height="800" fetchpriority="high" decoding="async">
+      </picture>
       <span class="hero__velo"></span>
       <div class="contenedor">
         <div class="hero__texto">
@@ -88,10 +54,16 @@
           <p class="hero__entrada">Venta y alquiler · Precios en USD · Sin dirección exacta publicada</p>
         </div>
 
-        <form class="buscador" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
-          <label for="b-zona">Zona
-            <select id="b-zona" name="zona">
-              <option value="">Todas las zonas</option>
+        <button type="button" class="buscador-boton" aria-expanded="false" aria-controls="buscador-principal">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5h18M6 12h12M10 19h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Filtros
+        </button>
+
+
+        <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
+          <label for="b-municipio">Municipios
+            <select id="b-municipio" name="municipio">
+              <option value="">Todos los municipios</option>
             </select>
           </label>
           <label for="b-tipo">Tipo
@@ -99,7 +71,6 @@
               <option value="">Todos los tipos</option>
               <option value="casa">Casa</option>
               <option value="apartamento">Apartamento</option>
-              <option value="solar">Solar</option>
               <option value="local">Local</option>
               <option value="oficina">Oficina</option>
             </select>
@@ -111,9 +82,20 @@
               <option value="alquiler">Alquiler</option>
             </select>
           </label>
-          <label for="b-max">Precio máximo (USD)
-            <input type="number" id="b-max" name="max" min="0" step="500" inputmode="numeric" placeholder="Sin límite">
-          </label>
+          <div class="buscador-campo">
+            <label for="b-max">Precio máximo (USD)</label>
+            <div class="campo-numero">
+              <input type="number" id="b-max" name="max" min="0" step="500" inputmode="numeric" placeholder="Sin límite">
+              <span class="campo-numero__pasos" role="group" aria-label="Ajustar precio máximo">
+                <button type="button" class="paso-numero" data-paso="1" aria-label="Subir precio máximo 500 USD">
+                  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="paso-numero" data-paso="-1" aria-label="Bajar precio máximo 500 USD">
+                  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </span>
+            </div>
+          </div>
           <button class="btn" type="submit">Buscar</button>
         </form>
 
@@ -127,28 +109,41 @@
     </section>
 
     <section class="banda contenedor" id="seccion-visitadas" aria-labelledby="titulo-visitadas">
-      <div class="titulo-seccion">
+      <div class="titulo-seccion" data-reveal>
         <div>
-          <p class="antetitulo">Las que más se miran</p>
-          <h2 id="titulo-visitadas">Las más visitadas</h2>
+          <p class="antetitulo">Las más visitadas</p>
+          <h2 id="titulo-visitadas">Las más destacadas</h2>
         </div>
         <a href="./catalogo.html">Ver todo el catálogo</a>
       </div>
 
-      <div class="reel">
-        <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior">&#8249;</button>
+      <div class="reel" data-reveal>
+        <button class="reel__flecha reel__flecha--prev" type="button" id="reel-prev" aria-label="Vivienda anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="reel__escena">
-          <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más visitadas"></div>
+          <div class="reel__pista" id="reel-pista" role="group" aria-label="Viviendas más destacadas"></div>
         </div>
-        <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente">&#8250;</button>
+        <button class="reel__flecha reel__flecha--next" type="button" id="reel-next" aria-label="Vivienda siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="reel__puntos" id="reel-puntos" role="group" aria-label="Elegir vivienda"></div>
       <p class="reel__nota">El orden se actualiza con las visitas de cada ficha.</p>
     </section>
 
-    <section class="banda banda--alterna" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
+    <section class="banda banda--alterna" id="seccion-ultimas" aria-labelledby="titulo-ultimas">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
+          <div>
+            <p class="antetitulo">Recién publicadas</p>
+            <h2 id="titulo-ultimas">Últimas propiedades</h2>
+          </div>
+          <a href="./catalogo.html">Ver todo el catálogo</a>
+        </div>
+        <div id="ultimas-propiedades" class="rejilla"></div>
+      </div>
+    </section>
+
+    <section class="banda" id="seccion-nuevos" aria-labelledby="titulo-nuevos">
+      <div class="contenedor">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Una muestra de lo que hay</p>
             <h2 id="titulo-nuevos">Inmuebles disponibles</h2>
@@ -161,65 +156,192 @@
 
     <section class="banda" id="municipios" aria-labelledby="titulo-municipios">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
-            <p class="antetitulo">Dónde buscar</p>
-            <h2 id="titulo-municipios">La Habana, municipio por municipio</h2>
+            <p class="antetitulo">Zona por zona</p>
+            <h2 id="titulo-municipios">Explora por municipio</h2>
           </div>
           <span class="conteo" id="conteo-zonas"></span>
         </div>
-        <div class="zonas-bloque">
+        <p class="seccion-intro" data-reveal>Desde el Vedado hasta Miramar: elija la zona donde quiere vivir y vea las propiedades disponibles en cada barrio.</p>
+        <div class="zonas-bloque" data-reveal>
           <div class="mapa">
-            <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
-            <p class="mapa__nota">Pulse un municipio para ver sus inmuebles; los números coinciden con la lista. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
+            <div class="mapa__marco">
+              <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
+              <div class="mapa__leyenda" aria-label="Leyenda del mapa">
+                <span class="mapa__leyenda-titulo">Leyenda</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--con" aria-hidden="true"></span>Con inmuebles</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--off" aria-hidden="true"></span>Sin inmuebles</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--num" aria-hidden="true">3</span>Número de inmuebles</span>
+              </div>
+              <button type="button" class="mapa__maximizar" id="mapa-maximizar" aria-pressed="false" aria-label="Maximizar el mapa">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="mapa__maximizar-texto">Maximizar</span>
+              </button>
+            </div>
+            <p class="mapa__nota">Pulse un municipio con inmuebles para ver sus propiedades. El número indica cuántos inmuebles tiene cada uno; los municipios en gris no tienen propiedades publicadas por ahora. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
           </div>
-          <div class="zonas-lista" id="zonas-lista"></div>
+          <div class="municipios-rejilla" id="zonas-lista"></div>
+          <button class="ver-mas" type="button" id="zonas-ver-mas" aria-controls="zonas-lista" aria-expanded="false" hidden>Ver los municipios restantes</button>
         </div>
       </div>
     </section>
 
     <section class="banda" id="barrios" aria-labelledby="titulo-barrios">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Zona por zona</p>
             <h2 id="titulo-barrios">Barrios de La Habana</h2>
           </div>
           <a href="./catalogo.html">Ver todos los inmuebles</a>
         </div>
-        <div class="barrios-chips" id="barrios-chips"></div>
+        <div class="barrios-chips" id="barrios-chips" data-reveal></div>
+        <p class="barrios-nota">Un barrio representativo de cada municipio con inmuebles disponibles. Para ver todos, filtre por barrio en el <a href="./catalogo.html">catálogo</a>.</p>
+        <button class="ver-mas" type="button" id="barrios-ver-mas" aria-controls="barrios-chips" aria-expanded="false" hidden>Ver los barrios restantes</button>
       </div>
     </section>
 
-    <section class="banda banda--alterna" id="como-funciona" aria-label="Sobre nosotros">
+    <section class="banda banda--alterna" id="servicios" aria-labelledby="titulo-servicios">
       <div class="contenedor">
-        <div class="editorial">
+        <div class="quienes-intro" data-reveal>
           <div>
-            <h2>Le acompañamos en todo el proceso</h2>
-            <p>Vender o alquilar una casa en La Habana no debería depender de la suerte. Aquí cada inmueble se publica con su precio, sus metros y sus cuartos a la vista, y cada consulta llega a la misma persona que lo conoce.</p>
-            <p>Sin formularios que se pierden ni comisiones escondidas: usted escribe, se acuerda una visita y decide con calma.</p>
+            <p class="antetitulo">Casa a la Vista</p>
+            <h2 id="titulo-servicios">Nuestros servicios</h2>
+            <p>No le entregamos una lista de casas y desaparecemos: le acompañamos en todo el proceso, desde la primera búsqueda hasta la decisión.</p>
+            <p>Qué incluye: catálogo con precio, metros y zona; consulta directa por WhatsApp con la referencia del inmueble; visita coordinada con el propietario; y la dirección exacta solo cuando la visita está confirmada. Sin comisiones escondidas ni letra pequeña.</p>
+            <p class="servicios-enlace"><a class="btn btn-secundario" href="./quienes-somos.html">Conozca más sobre nosotros</a></p>
           </div>
-          <div>
-            <h2>Cómo funciona</h2>
-            <ul class="lista-pasos">
-              <li><strong>Busque</strong> por municipio, zona, tipo y precio hasta dar con lo que busca.</li>
-              <li><strong>Pregunte</strong> por WhatsApp con el ID del inmueble.</li>
-              <li><strong>Visite</strong>: la visita se acuerda con el propietario, en el día y la hora que convengan.</li>
-            </ul>
-            <a class="btn btn-secundario" href="./catalogo.html">Ver inmuebles disponibles</a>
+          <figure class="quienes-logo">
+            <picture class="quienes-logo__imagen">
+              <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+              <img src="./assets/img/logo-escritorio.svg" alt="Logotipo de Casa a la Vista" width="640" height="320" loading="lazy">
+            </picture>
+            <figcaption>Casa a la Vista · La Habana</figcaption>
+          </figure>
+        </div>
+
+        <div class="proceso" id="como-funciona">
+          <div class="proceso-cabeza" data-reveal>
+            <div>
+              <h3>Le acompañamos en todo el proceso</h3>
+              <p>Cuatro pasos, sin formularios que se pierden ni comisiones escondidas.</p>
+            </div>
+            <p class="pista">
+              <svg class="pista__raton" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg>
+              <svg class="pista__dedo" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11V6a2 2 0 1 1 4 0v5"/><path d="M13 11V9.5a2 2 0 1 1 4 0V15a6 6 0 0 1-6 6h-.5a5.5 5.5 0 0 1-5.5-5.5V13a2 2 0 0 1 4 0"/></svg>
+              <span class="pista__raton">Pase el cursor por cada paso</span>
+              <span class="pista__dedo">Toque cada paso para verlo</span>
+            </p>
           </div>
+
+          <ul class="pasos" data-reveal>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/buscar-opt.jpg" alt="Persona buscando casas en el teléfono junto a una computadora" loading="lazy" decoding="async" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">01</span>
+              <span class="paso__vertical">Busque</span>
+              <div class="paso__caja" id="paso-busque">
+                <h3>Busque</h3>
+                <p>Filtre por municipio, zona, tipo y precio hasta dar con lo que busca.</p>
+                <a class="paso__mas" href="./catalogo.html">Ver inmuebles <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-busque" aria-label="Mostrar el paso Busque"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/preguntar-opt.jpg" alt="Persona escribiendo por el teléfono mientras toma un café" loading="lazy" decoding="async" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">02</span>
+              <span class="paso__vertical">Pregunte</span>
+              <div class="paso__caja" id="paso-pregunte">
+                <h3>Pregunte</h3>
+                <p>Escriba por WhatsApp con el ID del inmueble. Le responde la misma persona que conoce la casa.</p>
+                <a class="paso__mas" href="https://wa.me/{{whatsapp}}">Escribir <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-pregunte" aria-label="Mostrar el paso Pregunte"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./fotos/REF-005/1-640.jpg" alt="Fachada de una casa en La Habana" loading="lazy" decoding="async" width="640" height="480">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">03</span>
+              <span class="paso__vertical">Visite</span>
+              <div class="paso__caja" id="paso-visite">
+                <h3>Visite</h3>
+                <p>La visita se acuerda con el propietario, en el día y la hora que elija. La dirección exacta se da cuando está confirmada.</p>
+                <a class="paso__mas" href="https://wa.me/{{whatsapp}}">Pedir visita <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-visite" aria-label="Mostrar el paso Visite"></button>
+            </li>
+            <li class="paso">
+              <img class="paso__foto" src="./assets/img/proceso/decidir-opt.jpg" alt="Dos personas cerrando un acuerdo en una mesa" loading="lazy" decoding="async" width="1200" height="800">
+              <span class="paso__velo" aria-hidden="true"></span>
+              <span class="paso__num">04</span>
+              <span class="paso__vertical">Decida</span>
+              <div class="paso__caja" id="paso-decida">
+                <h3>Decida</h3>
+                <p>Compare con calma. Sin comisiones escondidas ni letra pequeña.</p>
+                <a class="paso__mas" href="./catalogo.html">Ver el catálogo <span aria-hidden="true">→</span></a>
+              </div>
+              <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-decida" aria-label="Mostrar el paso Decida"></button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda" id="propietarios" aria-labelledby="titulo-propietarios">
+      <div class="contenedor">
+        <div class="propietarios-panel" data-reveal>
+          <div class="propietarios-texto">
+            <p class="antetitulo">¿Quiere vender o alquilar?</p>
+            <h2 id="titulo-propietarios">Su casa, en buenas manos</h2>
+            <p class="propietarios-entrada">Si está pensando en vender o alquilar su inmueble, le acompañamos con el mismo cuidado que ponemos en cada visita. Primero conversamos, después visitamos y valoramos, y solo publicamos cuando usted lo decida.</p>
+            <ol class="propietarios-pasos">
+              <li>
+                <span class="propietarios-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Cuéntenos</h3>
+                  <p>Escríbanos por WhatsApp o envíenos los datos básicos de su casa o apartamento: municipio, barrio, tamaño y estado. Sin compromiso.</p>
+                </div>
+              </li>
+              <li>
+                <span class="propietarios-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Visitamos y valoramos</h3>
+                  <p>Acordamos una visita al inmueble para conocerlo, revisar su estado y proponerle un precio realista según la zona y el mercado.</p>
+                </div>
+              </li>
+              <li>
+                <span class="propietarios-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Publicamos y le acompañamos</h3>
+                  <p>Preparamos las fotos y la ficha, publicamos con discreción y coordinamos cada visita con usted hasta cerrar.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="propietarios-acciones">
+              <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20vender%20o%20alquilar%20mi%20casa.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">Contar mi caso por WhatsApp</a>
+              <a class="btn btn-linea" href="./contacto.html">Ver formas de contacto</a>
+            </div>
+            <p class="propietarios-nota">Sin compromiso. No publicamos la dirección exacta de su inmueble.</p>
+          </div>
+          <figure class="propietarios-foto">
+            <img src="./assets/img/proceso/decidir-opt.jpg" alt="Dos personas cerrando un acuerdo en una mesa" width="1200" height="800" loading="lazy" decoding="async">
+            <figcaption>Le acompañamos desde la valoración hasta el cierre.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <section class="banda contenedor" id="preguntas" aria-labelledby="titulo-faq">
-      <div class="titulo-seccion">
+      <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Antes de escribir</p>
           <h2 id="titulo-faq">Preguntas frecuentes</h2>
         </div>
       </div>
-      <div class="faq">
+      <div class="faq-bloque" data-reveal>
+        <div class="faq">
         <details>
           <summary>¿Los precios son en dólares?</summary>
           <p>Sí. Todos los precios se publican en USD, tanto en la venta como en el alquiler. En los alquileres el importe es mensual.</p>
@@ -244,33 +366,32 @@
           <summary>¿Cómo publico mi casa?</summary>
           <p>Escríbanos por WhatsApp. Se revisan los datos, se toman las fotos y el inmueble se publica con su ID.</p>
         </details>
+        </div>
+        <figure class="faq-foto">
+          <img src="./fotos/REF-007/1-640.jpg" alt="Interior de una casa en La Habana" loading="lazy" width="640" height="480">
+          <figcaption>Las visitas se acuerdan con el propietario y la dirección exacta se da al confirmarlas.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="banda" id="listados" aria-labelledby="titulo-listados">
       <div class="contenedor">
-        <div class="titulo-seccion">
+        <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Qué se puede encontrar</p>
             <h2 id="titulo-listados">Listados residenciales</h2>
           </div>
           <a href="./catalogo.html">Ver todos los inmuebles</a>
         </div>
-        <div class="listados" id="listados-lista"></div>
+        <div class="listados" id="listados-lista" data-reveal></div>
       </div>
     </section>
 
   </main>
 
-  <div class="franja-imagen" aria-hidden="true">
-    <img class="franja-imagen__foto" src="./assets/img/franja.jpg" alt=""
-         width="1600" height="600" loading="lazy" decoding="async">
-    <span class="franja-imagen__velo"></span>
-  </div>
-
   <footer class="sitio-pie" id="contacto">
   <div class="pie-cta">
-    <div class="contenedor pie-cta__caja">
+    <div class="contenedor pie-cta__caja" data-reveal>
       <div>
         <h2>¿Busca casa o quiere vender la suya?</h2>
         <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
@@ -281,35 +402,44 @@
       </div>
     </div>
   </div>
-  <div class="contenedor pie-cuerpo">
+  <div class="contenedor pie-cuerpo" data-reveal>
     <div class="pie-columnas">
       <div class="pie-marca-bloque">
-        <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
-        <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
+        <picture class="pie-logo-marco">
+          <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+          <img class="pie-logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+        </picture>
+        <p>{{eslogan}}</p>
+        <p>{{bio}}</p>
         <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
       </div>
       <div>
-        <h2>Guía de La Habana</h2>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
+        <ul>
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./catalogo.html">Propiedades</a></li>
+          <li><a href="./quienes-somos.html">Nosotros</a></li>
+          <li><a href="./contacto.html">Contacto</a></li>
+          <li><a href="./cuenta.html">Iniciar sesión</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>Guía de La Habana</h2>
         <ul class="pie-municipios">
-            <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
             <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
             <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
             <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
-            <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
             <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
-            <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
             <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-            <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
             <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
             <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
             <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
             <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
-            <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
-            <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
         </ul>
       </div>
       <div>
-        <h2>Inmuebles</h2>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>Propiedades</h2>
         <ul>
           <li><a href="./catalogo.html">Catálogo completo</a></li>
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
@@ -319,24 +449,27 @@
         </ul>
       </div>
       <div>
-        <h2>Contacto</h2>
-        <ul>
-          <li><a href="https://wa.me/{{whatsapp}}">WhatsApp +53 5972 9996</a></li>
-          <li><a href="mailto:leynadshadow@gmail.com">leynadshadow@gmail.com</a></li>
-          <li>La Habana, Cuba</li>
-          <li>Lun a sáb · 9:00 a 18:00</li>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contacto</h2>
+        <ul class="pie-lista">
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><a href="https://wa.me/{{whatsapp}}">WhatsApp {{telefono}}</a></li><li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="https://wa.me/{{telefono2Digitos}}">Tel. {{telefono2}}</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:{{correo}}">{{correo}}</a></li>
+          <li class="pie-red pie-red--instagram"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 1 1-7.75 1.26 4 4 0 0 1 7.75-1.26z"/><path d="M17.5 6.5h.01"/></svg><a href="https://www.instagram.com/casa_a_la_vista_inmobiliaria/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+          <li class="pie-red pie-red--facebook"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><a href="https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>{{direccion}}</span></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>{{horario}}</span></li>
         </ul>
       </div>
     </div>
     <div class="pie-legal">
-      <p>&copy; {{anio}} {{marca.nombre}}</p>
-      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./mapa.html">Mapa del sitio</a> · <a href="./panel/">Acceso clientes</a></p>
+      <p class="pie-legal__credito"><img class="pie-legal__logo" src="./assets/img/favicon.svg" alt="" width="22" height="22">&copy; {{anio}} {{marca.nombre}}</p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#privacidad">Privacidad</a> · <a href="./legal.html#creditos-fotos">Créditos de fotos</a> · <a href="./panel/">Acceso clientes</a></p>
     </div>
   </div>
 </footer>
 
   <!--DATOS-->
   <script type="module" src="./assets/js/portada.mjs"></script>
+  <script type="module" src="./assets/js/proceso.mjs"></script>
   <script type="module" src="./assets/js/nav.mjs"></script>
 </body>
 </html>

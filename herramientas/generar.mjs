@@ -239,20 +239,6 @@ export async function generar({ raiz, destino }) {
     aplicarPlantilla(plantillaLegal, { config, datos: publicados }), 'utf8');
   paginas.push('legal.html');
 
-  const plantillaMapa = await plantillaDe(
-    join(raiz, 'web', 'mapa.html'),
-    () => fallbackHTML({
-      config,
-      inmuebles: publicados,
-      titulo: `Mapa del sitio | ${config.marca?.nombre || 'Inmobiliaria'}`,
-      encabezado: 'Mapa del sitio',
-      introduccion: 'Todas las páginas del sitio.'
-    })
-  );
-  await writeFile(join(destino, 'mapa.html'),
-    aplicarPlantilla(plantillaMapa, { config, datos: publicados }), 'utf8');
-  paginas.push('mapa.html');
-
   const plantillaComparar = await plantillaDe(
     join(raiz, 'web', 'comparar.html'),
     () => fallbackHTML({
@@ -267,6 +253,58 @@ export async function generar({ raiz, destino }) {
     aplicarPlantilla(plantillaComparar, { config, datos: publicados }), 'utf8');
   paginas.push('comparar.html');
 
+  const plantillaQuienes = await plantillaDe(
+    join(raiz, 'web', 'quienes-somos.html'),
+    () => fallbackHTML({
+      config,
+      inmuebles: publicados,
+      titulo: `Nosotros | ${config.marca?.nombre || 'Inmobiliaria'}`,
+      encabezado: 'Nosotros',
+      introduccion: 'El equipo y la forma de trabajar de Casa a la Vista.'
+    })
+  );
+  await writeFile(join(destino, 'quienes-somos.html'),
+    aplicarPlantilla(plantillaQuienes, { config, datos: publicados }), 'utf8');
+  paginas.push('quienes-somos.html');
+
+  const plantillaContacto = await plantillaDe(
+    join(raiz, 'web', 'contacto.html'),
+    () => fallbackHTML({
+      config,
+      inmuebles: publicados,
+      titulo: `Contacto | ${config.marca?.nombre || 'Inmobiliaria'}`,
+      encabezado: 'Contacto',
+      introduccion: 'WhatsApp, correo, redes y horario de atención.'
+    })
+  );
+  await writeFile(join(destino, 'contacto.html'),
+    aplicarPlantilla(plantillaContacto, { config, datos: publicados }), 'utf8');
+  paginas.push('contacto.html');
+
+  const plantillaCuenta = await plantillaDe(
+    join(raiz, 'web', 'cuenta.html'),
+    () => null
+  );
+  if (plantillaCuenta) {
+    await writeFile(join(destino, 'cuenta.html'),
+      aplicarPlantilla(plantillaCuenta, { config, datos: publicados }), 'utf8');
+    paginas.push('cuenta.html');
+  }
+
+  const plantilla404 = await plantillaDe(
+    join(raiz, 'web', '404.html'),
+    () => fallbackHTML({
+      config,
+      inmuebles: publicados,
+      titulo: `Página no encontrada | ${config.marca?.nombre || 'Inmobiliaria'}`,
+      encabezado: 'Página no encontrada',
+      introduccion: 'La página que busca no existe o cambió de lugar.'
+    })
+  );
+  await writeFile(join(destino, '404.html'),
+    aplicarPlantilla(plantilla404, { config, datos: publicados }), 'utf8');
+  paginas.push('404.html');
+
   for (const inmueble of publicados) {
     const archivo = `${slugDe(inmueble)}.html`;
     await writeFile(join(paginasDir, archivo), fichaHTML(inmueble, config, publicados), 'utf8');
@@ -279,7 +317,7 @@ export async function generar({ raiz, destino }) {
   await mkdir(barriosDir, { recursive: true });
   for (const barrio of barrios) {
     await writeFile(join(barriosDir, `${barrio.slug}.html`),
-      paginaBarrio({ barrio, barrios, config }), 'utf8');
+      paginaBarrio({ barrio, barrios, config, inmuebles: publicados }), 'utf8');
     paginas.push(`barrio/${barrio.slug}.html`);
   }
 
@@ -301,11 +339,26 @@ export async function generar({ raiz, destino }) {
     `:root{--marca:${config.marca?.color || ''};--marca-oscuro:${config.marca?.colorOscuro || config.marca?.color || ''}}`,
     'utf8');
   await copiarModulosJS(join(raiz, 'web', 'js'), jsDir);
+  if (config.appwrite && config.appwrite.endpoint && config.appwrite.proyecto) {
+    const publico = {
+      endpoint: String(config.appwrite.endpoint),
+      proyecto: String(config.appwrite.proyecto),
+      funcion: String(config.appwrite.funcion || 'panel-github'),
+      funcionBorrarCuenta: String(config.appwrite.funcionBorrarCuenta || 'borrar-cuenta'),
+      funcionResolverAcceso: String(config.appwrite.funcionResolverAcceso || 'borrar-cuenta')
+    };
+    await writeFile(join(jsDir, 'appwrite-config.mjs'),
+      `// Generado desde datos/config.json. Datos públicos del proyecto de Appwrite.\nexport const APPWRITE = Object.freeze(${JSON.stringify(publico, null, 2)});\n`,
+      'utf8');
+  }
   await copiarSiExiste(join(raiz, 'web', 'fuentes'), join(destino, 'assets', 'fuentes'));
   await copiarSiExiste(join(raiz, 'web', 'img'), join(destino, 'assets', 'img'));
   // Resto de la versión anterior: el manifest pasó de .webmanifest a .json.
   await rm(join(destino, 'manifest.webmanifest'), { force: true });
   await copiarSiExiste(join(raiz, 'web', 'manifest.json'), join(destino, 'manifest.json'));
+// El panel en solo lectura lee el catálogo desde el propio sitio, sin token.
+await mkdir(join(destino, 'datos'), { recursive: true });
+await copiarSiExiste(join(raiz, 'datos', 'inmuebles.json'), join(destino, 'datos', 'inmuebles.json'));
   await copiarSiExiste(join(aqui, 'lib', 'modelo.mjs'), join(jsDir, 'modelo.mjs'));
   await copiarPanel(join(raiz, 'web', 'panel'), join(destino, 'panel'));
 

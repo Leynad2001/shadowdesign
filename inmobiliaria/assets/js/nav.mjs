@@ -1,5 +1,8 @@
 // Árbol de navegación de la cabecera: abrir, cerrar y teclado.
 import { revelar } from './animar.mjs';
+import { iniciarBarraComparar } from './comparar-barra.mjs';
+import { iniciarChatbot } from './chatbot.mjs';
+import { iniciarCuenta } from './cuenta.mjs';
 
 function iniciar() {
   const marca = document.querySelector('.sitio-cabecera .marca');
@@ -93,9 +96,13 @@ function iniciar() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', iniciar);
+  document.addEventListener('DOMContentLoaded', () => {
+    iniciar();
+    iniciarCuenta();
+  });
 } else {
   iniciar();
+  iniciarCuenta();
 }
 
 // Si se entra directo a un ancla, el contenido se pinta después y el navegador
@@ -228,6 +235,8 @@ function crearFlotantes() {
 
 prepararWhatsApp();
 crearFlotantes();
+iniciarBarraComparar();
+iniciarChatbot();
 
 // Aparición suave: los bloques con `data-reveal` entran al llegar a pantalla.
 // Se hace aquí, y no en cada página, para que funcione en las 21 igual.

@@ -20,10 +20,13 @@ const shots = join(raiz, '.shots');
 const ANCHOS = [1440, 820, 390];
 const PAGINAS = [
   { nombre: 'portada', ruta: '/index.html' },
+  { nombre: '404', ruta: '/404.html' },
   { nombre: 'catalogo', ruta: '/catalogo.html' },
   { nombre: 'legal', ruta: '/legal.html' },
-  { nombre: 'mapa', ruta: '/mapa.html' },
   { nombre: 'comparar', ruta: '/comparar.html' },
+  { nombre: 'quienes-somos', ruta: '/quienes-somos.html' },
+  { nombre: 'contacto', ruta: '/contacto.html' },
+  { nombre: 'cuenta', ruta: '/cuenta.html', opcional: true },
   { nombre: 'barrio-vedado', ruta: '/barrio/vedado.html', opcional: true },
   { nombre: 'barrio-centro-habana', ruta: '/barrio/centro-habana.html', opcional: true },
   { nombre: 'panel', ruta: '/panel/index.html', opcional: true }
@@ -151,10 +154,14 @@ async function abrirPagina(conexion, base, ruta) {
 async function medir(conexion, sessionId, url, ancho) {
   const errores = [];
   const fallidas = [];
+  const pedidos = new Map();
   let carga = null;
 
   const oyente = (mensaje) => {
     if (mensaje.method === 'Page.loadEventFired') carga?.();
+    if (mensaje.method === 'Network.requestWillBeSent') {
+      pedidos.set(mensaje.params.requestId, mensaje.params.request.url);
+    }
     if (mensaje.method === 'Runtime.exceptionThrown') {
       errores.push(mensaje.params.exceptionDetails?.exception?.description || 'excepción');
     }
@@ -165,7 +172,8 @@ async function medir(conexion, sessionId, url, ancho) {
       errores.push(mensaje.params.entry.text);
     }
     if (mensaje.method === 'Network.loadingFailed') {
-      fallidas.push(mensaje.params.errorText || 'petición fallida');
+      const url = pedidos.get(mensaje.params.requestId) || '';
+      fallidas.push(`${mensaje.params.errorText || 'petición fallida'} ${url}`.trim());
     }
   };
   conexion.escuchar(oyente);
@@ -177,11 +185,10 @@ async function medir(conexion, sessionId, url, ancho) {
   await conexion.enviar('Emulation.setDeviceMetricsOverride',
     { width: ancho, height: 900, deviceScaleFactor: 1, mobile: ancho < 620 }, sessionId);
 
-  const esperaCarga = new Promise((resolve) => { carga = resolve; });
+  let esperaCarga = new Promise((resolve) => { carga = resolve; });
   await conexion.enviar('Page.navigate', { url }, sessionId);
   await Promise.race([esperaCarga, esperar(8000)]);
   await esperar(900);
-
   const { result } = await conexion.enviar('Runtime.evaluate', {
     expression: '({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })',
     returnByValue: true
@@ -209,7 +216,6 @@ async function main() {
     const primera = readdirSync(dirInmueble).filter((f) => f.endsWith('.html')).sort()[0];
     if (primera) paginas.splice(2, 0, { nombre: 'ficha', ruta: `/inmueble/${primera}` });
   }
-
   const { proceso, perfil, wsUrl } = await abrirNavegador();
   const conexion = crearConexion(wsUrl);
   await conexion.listo;

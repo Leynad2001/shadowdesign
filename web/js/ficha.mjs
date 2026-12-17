@@ -1,12 +1,60 @@
 // Acciones de la ficha: visitas, favorito, comparar, compartir y pedir visita.
 import { formatearVisitas, sumarVisita } from './visitas.mjs';
 import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './favoritos.mjs';
+import { actualizarBarraComparar } from './comparar-barra.mjs';
+import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
+import { haceCuanto } from './formato.mjs';
 
 function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
   boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
   boton.classList.toggle('es-activo', dentro);
   const etiqueta = boton.querySelector('.btn__texto');
   if (etiqueta) etiqueta.textContent = dentro ? dentroTexto : fueraTexto;
+}
+
+function iniciarGaleria() {
+  const caja = document.querySelector('[data-galeria]');
+  if (!caja) return;
+  const img = caja.querySelector('[data-galeria-img]');
+  const fuente = caja.querySelector('picture > source');
+  const cuenta = caja.querySelector('[data-galeria-cuenta]');
+  let fotos = [];
+  let fotos640 = [];
+  try {
+    fotos = JSON.parse(caja.getAttribute('data-fotos') || '[]');
+    fotos640 = JSON.parse(caja.getAttribute('data-fotos-640') || '[]');
+  } catch {
+    fotos = [];
+    fotos640 = [];
+  }
+  if (!img || fotos.length < 2) return;
+
+  const thumbs = [...document.querySelectorAll('[data-galeria-thumb]')];
+  let actual = 0;
+
+  const pintar = (indice) => {
+    actual = (indice + fotos.length) % fotos.length;
+    img.src = fotos[actual];
+    if (fotos640[actual]) img.srcset = `${fotos640[actual]} 640w, ${fotos[actual]} 1200w`;
+    if (fuente && fotos640[actual]) fuente.srcset = fotos640[actual];
+    const base = img.alt.replace(/ - foto \d+$/, '');
+    img.alt = `${base} - foto ${actual + 1}`;
+    if (cuenta) cuenta.textContent = `${actual + 1} / ${fotos.length}`;
+    thumbs.forEach((thumb, n) => thumb.classList.toggle('es-activa', n === actual));
+  };
+
+  caja.querySelector('[data-galeria-prev]')?.addEventListener('click', () => pintar(actual - 1));
+  caja.querySelector('[data-galeria-next]')?.addEventListener('click', () => pintar(actual + 1));
+  thumbs.forEach((thumb, n) => thumb.addEventListener('click', () => pintar(n)));
+  caja.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowLeft') {
+      pintar(actual - 1);
+      evento.preventDefault();
+    } else if (evento.key === 'ArrowRight') {
+      pintar(actual + 1);
+      evento.preventDefault();
+    }
+  });
 }
 
 export async function compartir({ titulo = '', texto = '', url = location.href } = {}) {
@@ -30,6 +78,13 @@ export function iniciarFicha() {
   const raiz = document.querySelector('[data-ficha]');
   if (!raiz) return;
 
+  for (const sello of raiz.querySelectorAll('[data-publicado]')) {
+    const cuando = haceCuanto(sello.getAttribute('datetime'));
+    if (cuando) sello.textContent = cuando;
+  }
+
+  iniciarGaleria();
+
   const ref = raiz.getAttribute('data-ref') || '';
   const id = raiz.getAttribute('data-id') || ref;
   const titulo = raiz.getAttribute('data-titulo') || document.title;
@@ -44,11 +99,16 @@ export function iniciarFicha() {
 
   const favorito = document.querySelector('[data-accion="favorito"]');
   if (favorito) {
-    textoBoton(favorito, esFavorito(id), 'Guardado', 'Guardar');
+    const refrescarFavorito = () => textoBoton(favorito, esFavorito(id), 'Guardado', 'Guardar');
+    refrescarFavorito();
     favorito.addEventListener('click', () => {
       const { dentro } = alternarFavorito(id);
       textoBoton(favorito, dentro, 'Guardado', 'Guardar');
+      sincronizarFavoritos();
+      avisarFavoritos();
     });
+    document.addEventListener(EVENTO_FAVORITOS, refrescarFavorito);
+    window.addEventListener('storage', refrescarFavorito);
   }
 
   const comparar = document.querySelector('[data-accion="comparar"]');
@@ -57,11 +117,12 @@ export function iniciarFicha() {
     comparar.addEventListener('click', () => {
       const { dentro } = alternarComparado(id);
       textoBoton(comparar, dentro, 'En la comparación', 'Comparar');
+      actualizarBarraComparar();
       const aviso = document.getElementById('comparar-aviso');
       if (aviso) {
         aviso.hidden = false;
         aviso.innerHTML = dentro
-          ? 'Añadido a la comparación. <a href="./comparar.html">Ver comparación</a>'
+          ? 'Añadido a la comparación. <a href="../comparar.html">Ver comparación</a>'
           : 'Quitado de la comparación.';
       }
     });

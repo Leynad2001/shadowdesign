@@ -6,73 +6,33 @@
   <title>Catálogo de inmuebles | {{marca.nombre}}</title>
   <meta name="description" content="Todos los inmuebles disponibles y reservados en La Habana. Filtra por zona, tipo, operación, precio y características.">
   <meta name="robots" content="index,follow">
-  <link rel="icon" type="image/jpeg" href="./assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="stylesheet" href="./assets/css/estilos.css">
   <link rel="stylesheet" href="./assets/css/tema.css">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#106a91">
 </head>
-<body>
+<body data-whatsapp="{{whatsapp}}">
   <div id="aviso-demo" class="aviso-demo" role="note" hidden>Contenido de demostración. Los inmuebles que aparecen aquí son ficticios.</div>
 
-  <div class="barra-superior">
-    <div class="contenedor">
-      <span>Venta y alquiler en La Habana · Precios en USD</span>
-      <nav aria-label="Accesos rápidos">
-        <a href="./index.html">Inicio</a>
-        <a href="#resultados">Resultados</a>
-      </nav>
-    </div>
-  </div>
+  {{cinta}}
 
   <header class="sitio-cabecera">
     <a class="marca" href="./index.html">
-      <img class="marca__logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
+      <picture class="marca__icono">
+        <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+        <img class="marca__logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+      </picture>
     </a>
-    <nav class="cabecera-nav" aria-label="Principal">
+    <nav class="cabecera-nav" id="menu-principal" aria-label="Principal">
       <a href="./index.html">Inicio</a>
-      <div class="nav-rama" data-nav-rama>
-        <button type="button" class="nav-rama__boton" aria-expanded="false" aria-controls="menu-inmuebles">Inmuebles <span aria-hidden="true">▾</span></button>
-        <div class="nav-arbol" id="menu-inmuebles" hidden>
-          <ul>
-            <li><a href="./catalogo.html">Todos los inmuebles</a></li>
-            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
-            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
-            <li><details class="nav-grupo"><summary><span>Por municipio</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
-              <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
-              <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
-              <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
-              <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
-              <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
-              <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-              <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
-              <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
-              <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
-              <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
-              <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
-              <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
-              <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Por tipo</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-              <li><a href="./catalogo.html?tipo=casa">Casa</a></li>
-              <li><a href="./catalogo.html?tipo=apartamento">Apartamento</a></li>
-              <li><a href="./catalogo.html?tipo=solar">Solar</a></li>
-              <li><a href="./catalogo.html?tipo=local">Local</a></li>
-              <li><a href="./catalogo.html?tipo=oficina">Oficina</a></li>
-              </ul></details></li>
-            <li><details class="nav-grupo"><summary><span>Más</span><span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary><ul>
-                <li><a href="./index.html#municipios">Mapa de municipios</a></li>
-                <li><a href="./mapa.html">Mapa del sitio</a></li>
-              </ul></details></li>
-          </ul>
-        </div>
-      </div>
-      <a href="./index.html#municipios">Municipios</a>
-      <a href="./index.html#preguntas">Preguntas</a>
-      <a href="./index.html#contacto">Contacto</a>
+      <a href="./catalogo.html" aria-current="page">Propiedades</a>
+      <a href="./quienes-somos.html">Nosotros</a>
+      <a href="./contacto.html">Contacto</a>
     </nav>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </header>
 
   <main>
@@ -95,9 +55,9 @@
             </select>
           </label>
 
-          <label class="campo" for="f-zona">Zona
+          <label class="campo" for="f-zona">Barrio
             <select id="f-zona" name="zona">
-              <option value="">Todas las zonas</option>
+              <option value="">Todos los barrios</option>
             </select>
           </label>
 
@@ -116,17 +76,55 @@
           </label>
 
           <div class="campo-doble">
-            <label class="campo" for="f-min">Precio mínimo (USD)
-              <input type="number" id="f-min" name="min" min="0" step="50" inputmode="numeric" placeholder="0">
-            </label>
-            <label class="campo" for="f-max">Precio máximo (USD)
-              <input type="number" id="f-max" name="max" min="0" step="50" inputmode="numeric" placeholder="Sin límite">
-            </label>
+            <div class="campo">
+              <label for="f-min">Precio mínimo (USD)</label>
+              <div class="campo-numero">
+                <input type="number" id="f-min" name="min" min="0" step="50" inputmode="numeric" placeholder="0">
+                <span class="campo-numero__pasos" role="group" aria-label="Ajustar precio mínimo">
+                  <button type="button" class="paso-numero" data-paso="1" aria-label="Subir precio mínimo 50 USD">
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="paso-numero" data-paso="-1" aria-label="Bajar precio mínimo 50 USD">
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="f-max">Precio máximo (USD)</label>
+              <div class="campo-numero">
+                <input type="number" id="f-max" name="max" min="0" step="50" inputmode="numeric" placeholder="Sin límite">
+                <span class="campo-numero__pasos" role="group" aria-label="Ajustar precio máximo">
+                  <button type="button" class="paso-numero" data-paso="1" aria-label="Subir precio máximo 50 USD">
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="paso-numero" data-paso="-1" aria-label="Bajar precio máximo 50 USD">
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </span>
+              </div>
+            </div>
           </div>
 
           <fieldset class="casillas">
             <legend>Características</legend>
             <div id="f-caracteristicas"></div>
+          </fieldset>
+
+          <fieldset class="casillas">
+            <legend>Servicios</legend>
+            <label class="casilla"><input type="checkbox" id="f-gas" name="gas"> <span>Gas de la calle</span></label>
+            <label class="casilla"><input type="checkbox" id="f-telefono" name="telefono"> <span>Teléfono fijo</span></label>
+            <label class="casilla"><input type="checkbox" id="f-cisterna" name="cisterna"> <span>Cisterna propia</span></label>
+            <label class="campo" for="f-electricidad">Electricidad en la zona
+              <select id="f-electricidad" name="electricidad">
+                <option value="">Cualquiera</option>
+                <option value="estable">Estable</option>
+                <option value="frecuentes">Cortes frecuentes</option>
+                <option value="constantes">Apagones constantes</option>
+                <option value="priorizado">Circuito priorizado</option>
+              </select>
+            </label>
           </fieldset>
 
           <label class="casilla casilla--favoritos" for="f-favoritos">
@@ -138,7 +136,7 @@
         </form>
 
         <section aria-labelledby="titulo-resultados">
-          <div class="resultados__cabeza">
+          <div class="resultados__cabeza" data-reveal>
             <div>
               <h1 id="titulo-resultados">Inmuebles en La Habana</h1>
               <p id="cuenta" aria-live="polite"></p>
@@ -161,7 +159,7 @@
 
   <footer class="sitio-pie" id="contacto">
   <div class="pie-cta">
-    <div class="contenedor pie-cta__caja">
+    <div class="contenedor pie-cta__caja" data-reveal>
       <div>
         <h2>¿Busca casa o quiere vender la suya?</h2>
         <p>Cuéntenos qué necesita y le enviamos opciones que encajen. Sin compromiso y sin publicar su dirección.</p>
@@ -172,35 +170,44 @@
       </div>
     </div>
   </div>
-  <div class="contenedor pie-cuerpo">
+  <div class="contenedor pie-cuerpo" data-reveal>
     <div class="pie-columnas">
       <div class="pie-marca-bloque">
-        <img class="pie-logo" src="./assets/img/logo.jpg" alt="Casa a la Vista — Inmobiliaria" width="150" height="150">
-        <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
+        <picture class="pie-logo-marco">
+          <source media="(max-width: 620px)" srcset="./assets/img/logo-movil.svg">
+          <img class="pie-logo" src="./assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+        </picture>
+        <p>{{eslogan}}</p>
+        <p>{{bio}}</p>
         <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
       </div>
       <div>
-        <h2>Guía de La Habana</h2>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
+        <ul>
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./catalogo.html">Propiedades</a></li>
+          <li><a href="./quienes-somos.html">Nosotros</a></li>
+          <li><a href="./contacto.html">Contacto</a></li>
+          <li><a href="./cuenta.html">Iniciar sesión</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>Guía de La Habana</h2>
         <ul class="pie-municipios">
-            <li><a href="./catalogo.html?municipio=Arroyo%20Naranjo">Arroyo Naranjo</a></li>
             <li><a href="./catalogo.html?municipio=Boyeros">Boyeros</a></li>
             <li><a href="./catalogo.html?municipio=Centro%20Habana">Centro Habana</a></li>
             <li><a href="./catalogo.html?municipio=Cerro">Cerro</a></li>
-            <li><a href="./catalogo.html?municipio=Cotorro">Cotorro</a></li>
             <li><a href="./catalogo.html?municipio=Diez%20de%20Octubre">Diez de Octubre</a></li>
-            <li><a href="./catalogo.html?municipio=Guanabacoa">Guanabacoa</a></li>
             <li><a href="./catalogo.html?municipio=Habana%20del%20Este">Habana del Este</a></li>
-            <li><a href="./catalogo.html?municipio=Habana%20Vieja">Habana Vieja</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
             <li><a href="./catalogo.html?municipio=La%20Lisa">La Lisa</a></li>
             <li><a href="./catalogo.html?municipio=Marianao">Marianao</a></li>
             <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
             <li><a href="./catalogo.html?municipio=Plaza%20de%20la%20Revoluci%C3%B3n">Plaza de la Revolución</a></li>
-            <li><a href="./catalogo.html?municipio=Regla">Regla</a></li>
-            <li><a href="./catalogo.html?municipio=San%20Miguel%20del%20Padr%C3%B3n">San Miguel del Padrón</a></li>
         </ul>
       </div>
       <div>
-        <h2>Inmuebles</h2>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>Propiedades</h2>
         <ul>
           <li><a href="./catalogo.html">Catálogo completo</a></li>
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
@@ -210,18 +217,20 @@
         </ul>
       </div>
       <div>
-        <h2>Contacto</h2>
-        <ul>
-          <li><a href="https://wa.me/{{whatsapp}}">WhatsApp +53 5972 9996</a></li>
-          <li><a href="mailto:leynadshadow@gmail.com">leynadshadow@gmail.com</a></li>
-          <li>La Habana, Cuba</li>
-          <li>Lun a sáb · 9:00 a 18:00</li>
+        <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contacto</h2>
+        <ul class="pie-lista">
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><a href="https://wa.me/{{whatsapp}}">WhatsApp {{telefono}}</a></li><li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="https://wa.me/{{telefono2Digitos}}">Tel. {{telefono2}}</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:{{correo}}">{{correo}}</a></li>
+          <li class="pie-red pie-red--instagram"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 1 1-7.75 1.26 4 4 0 0 1 7.75-1.26z"/><path d="M17.5 6.5h.01"/></svg><a href="https://www.instagram.com/casa_a_la_vista_inmobiliaria/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+          <li class="pie-red pie-red--facebook"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><a href="https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>{{direccion}}</span></li>
+          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>{{horario}}</span></li>
         </ul>
       </div>
     </div>
     <div class="pie-legal">
-      <p>&copy; {{anio}} {{marca.nombre}}</p>
-      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#informacion-legal">Privacidad</a> · <a href="./mapa.html">Mapa del sitio</a> · <a href="./panel/">Acceso clientes</a></p>
+      <p class="pie-legal__credito"><img class="pie-legal__logo" src="./assets/img/favicon.svg" alt="" width="22" height="22">&copy; {{anio}} {{marca.nombre}}</p>
+      <p><a href="./legal.html#aviso-legal">Aviso legal</a> · <a href="./legal.html#privacidad">Privacidad</a> · <a href="./panel/">Acceso clientes</a></p>
     </div>
   </div>
 </footer>

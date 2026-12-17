@@ -1,0 +1,18 @@
+# Casa a la Vista — redirecciones para Cloudflare Pages.
+#
+# Este archivo SOLO lo lee Cloudflare Pages. En GitHub Pages no hace nada.
+# El HTTPS obligatorio y la compresión ya los pone Cloudflare por su cuenta,
+# así que no hace falta traducir esas partes del `.htaccess`.
+#
+# Formato: `origen destino [código]`. El código por defecto es 301.
+#
+# Ejemplos para cuando el sitio tenga dominio propio (descomentar y ajustar):
+#
+# # Todo el sitio por https y sin www (o al revés, pero solo una dirección).
+# https://www.casaalavista.cu/*  https://casaalavista.cu/:splat  301
+#
+# # Enlaces viejos que convenga conservar.
+# /propiedades  /catalogo.html  301
+#
+# # Atajo cómodo para el panel.
+# /admin  /panel/  302

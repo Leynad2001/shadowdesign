@@ -10,9 +10,11 @@
 //
 // Escucha solo en 127.0.0.1. Sin dependencias.
 
+import { execFile } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { promisify } from 'node:util';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generar } from './generar.mjs';
@@ -48,6 +50,30 @@ async function existe(ruta) {
   } catch {
     return false;
   }
+}
+
+const ejecutar = promisify(execFile);
+
+/**
+ * Regenera `sitio/` con el código que hay en disco.
+ *
+ * En el proyecto real el generador se lanza en un proceso aparte: si no, el
+ * servidor seguiría usando las plantillas que cargó al arrancar y los campos
+ * nuevos (por ejemplo los de la ficha ampliada) no llegarían a las páginas.
+ * En las pruebas, que trabajan sobre una carpeta temporal sin `herramientas/`,
+ * se genera en memoria.
+ */
+async function regenerarSitio(raiz, destino) {
+  const generador = join(raiz, 'herramientas', 'generar.mjs');
+  if (!(await existe(generador))) {
+    return generar({ raiz, destino });
+  }
+  await ejecutar(process.execPath, [generador], {
+    cwd: raiz,
+    windowsHide: true,
+    maxBuffer: 10 * 1024 * 1024
+  });
+  return { eliminadas: [] };
 }
 
 function leerCatalogo(datos) {
@@ -311,7 +337,7 @@ async function apiLote(req, res, raiz) {
   // 4. Regenerar el sitio con lo recién guardado.
   let resultado;
   try {
-    resultado = await generar({ raiz, destino: join(raiz, 'sitio') });
+    resultado = await regenerarSitio(raiz, join(raiz, 'sitio'));
   } catch (error) {
     responderError(res, 500, `Los datos se guardaron pero el sitio no se regeneró: ${error.message}`);
     return;
@@ -372,7 +398,7 @@ async function manejar(req, res, raiz) {
 export async function crearServidor({ raiz = process.cwd(), puerto = PUERTO_POR_DEFECTO } = {}) {
   const destino = join(raiz, 'sitio');
   if (!(await existe(destino))) {
-    await generar({ raiz, destino });
+    await regenerarSitio(raiz, destino);
   }
 
   const servidor = createServer((req, res) => {

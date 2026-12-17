@@ -8,6 +8,29 @@ const menosMovimiento = () => {
   }
 };
 
+// Los elementos de un mismo grupo entran escalonados: 55 ms entre uno y otro,
+// y a partir del sexto todos a la vez para no hacer esperar al visitante.
+const PASO_CASCADA = 55;
+const TOPE_CASCADA = 6;
+
+/** Retardo, en milisegundos, de un elemento según su posición en el grupo. */
+export function retardoCascada(indice) {
+  const posicion = Number.isFinite(indice) ? Math.max(0, Math.floor(indice)) : 0;
+  return Math.min(posicion, TOPE_CASCADA - 1) * PASO_CASCADA;
+}
+
+/** Posición del elemento entre sus hermanos que también aparecen. */
+function posicionEnGrupo(elemento) {
+  const padre = elemento.parentElement;
+  if (!padre) return 0;
+  let posicion = 0;
+  for (const hermano of padre.children) {
+    if (hermano === elemento) return posicion;
+    if (hermano.hasAttribute('data-reveal')) posicion += 1;
+  }
+  return 0;
+}
+
 let observador = null;
 
 function observar(elementos) {
@@ -38,11 +61,12 @@ function observar(elementos) {
  * pantalla, así que lo que ya se ve no parpadea y sin JavaScript no se pierde nada.
  */
 export function revelar(raiz = document) {
-  const pendientes = [...raiz.querySelectorAll('[data-reveal]:not(.es-visible)')];
+  const pendientes = [...raiz.querySelectorAll('[data-reveal]:not(.es-visible):not(.pendiente)')];
   if (pendientes.length === 0) return;
 
   const abajo = [];
   for (const elemento of pendientes) {
+    elemento.style.transitionDelay = `${retardoCascada(posicionEnGrupo(elemento))}ms`;
     const caja = elemento.getBoundingClientRect();
     if (caja.top > globalThis.innerHeight * 0.9) {
       elemento.classList.add('pendiente');

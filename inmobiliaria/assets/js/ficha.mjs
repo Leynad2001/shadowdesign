@@ -1,6 +1,8 @@
 // Acciones de la ficha: visitas, favorito, comparar, compartir y pedir visita.
 import { formatearVisitas, sumarVisita } from './visitas.mjs';
 import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './favoritos.mjs';
+import { actualizarBarraComparar } from './comparar-barra.mjs';
+import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
 import { haceCuanto } from './formato.mjs';
 
 function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
@@ -97,11 +99,16 @@ export function iniciarFicha() {
 
   const favorito = document.querySelector('[data-accion="favorito"]');
   if (favorito) {
-    textoBoton(favorito, esFavorito(id), 'Guardado', 'Guardar');
+    const refrescarFavorito = () => textoBoton(favorito, esFavorito(id), 'Guardado', 'Guardar');
+    refrescarFavorito();
     favorito.addEventListener('click', () => {
       const { dentro } = alternarFavorito(id);
       textoBoton(favorito, dentro, 'Guardado', 'Guardar');
+      sincronizarFavoritos();
+      avisarFavoritos();
     });
+    document.addEventListener(EVENTO_FAVORITOS, refrescarFavorito);
+    window.addEventListener('storage', refrescarFavorito);
   }
 
   const comparar = document.querySelector('[data-accion="comparar"]');
@@ -110,11 +117,12 @@ export function iniciarFicha() {
     comparar.addEventListener('click', () => {
       const { dentro } = alternarComparado(id);
       textoBoton(comparar, dentro, 'En la comparación', 'Comparar');
+      actualizarBarraComparar();
       const aviso = document.getElementById('comparar-aviso');
       if (aviso) {
         aviso.hidden = false;
         aviso.innerHTML = dentro
-          ? 'Añadido a la comparación. <a href="./comparar.html">Ver comparación</a>'
+          ? 'Añadido a la comparación. <a href="../comparar.html">Ver comparación</a>'
           : 'Quitado de la comparación.';
       }
     });

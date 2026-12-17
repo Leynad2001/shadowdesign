@@ -3,7 +3,7 @@
 export const ESTADOS = ['disponible', 'reservado', 'vendido'];
 export const TIPOS = ['casa', 'apartamento', 'solar', 'local', 'oficina'];
 export const OPERACIONES = ['venta', 'alquiler'];
-export const ELECTRICIDAD = ['estable', 'frecuentes', 'constantes'];
+export const ELECTRICIDAD = ['estable', 'frecuentes', 'constantes', 'priorizado'];
 
 // Características que se marcan con una casilla en el panel. Cualquier otra se
 // escribe a mano en «Otras características».

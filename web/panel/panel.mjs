@@ -2,13 +2,14 @@
 // GitHub. Se sirve en `sitio/panel/`, así que los módulos compartidos llegan
 // por `../assets/js/`.
 
-import { cargar as cargarGitHub, guardar as guardarGitHub, leerArchivo as leerArchivoGitHub } from './api-github.mjs';
 import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
+import { transporteRemoto } from './api-worker.mjs';
+import { esAdmin, sesionActual, cerrarSesion, leerFotoPerfil } from '../assets/js/cuenta.mjs';
 import { procesarArchivo } from './fotos.mjs';
-import { validarCatalogo } from '../assets/js/modelo.mjs';
+import { validarCatalogo, ELECTRICIDAD, CARACTERISTICAS_COMUNES } from '../assets/js/modelo.mjs?v=5';
 import { formatearPrecio, idPublico } from '../assets/js/formato.mjs';
+import { MUNICIPIOS, BARRIOS, barriosDe } from '../assets/js/lugares.mjs';
 
-const SESION = 'inmob_sesion';
 const ESTADOS = [
   ['disponible', 'Disponible'],
   ['reservado', 'Reservado'],
@@ -30,31 +31,6 @@ let catalogo = [];
 let indiceEditando = -1;
 let fotos = [];
 let guardando = false;
-
-function leerSesion() {
-  try {
-    const datos = JSON.parse(sessionStorage.getItem(SESION) || 'null');
-    if (!datos || !datos.token || !datos.usuario || !datos.repo) return null;
-    return datos;
-  } catch {
-    return null;
-  }
-}
-
-function transporteGitHub() {
-  const comun = {
-    token: sesion.token,
-    owner: sesion.usuario,
-    repo: sesion.repo,
-    branch: sesion.rama
-  };
-  return {
-    nombre: 'github',
-    cargar: () => cargarGitHub(comun),
-    guardar: (archivos) => guardarGitHub({ ...comun, archivos }),
-    leerArchivo: (ruta) => leerArchivoGitHub({ ...comun, ruta })
-  };
-}
 
 const transporteLocal = {
   nombre: 'local',
@@ -220,6 +196,10 @@ function inmuebleVacio() {
     banos: 0,
     metros: 0,
     plantas: 0,
+    gasCalle: false,
+    telefonoFijo: false,
+    cisterna: false,
+    electricidad: 'frecuentes',
     caracteristicas: [],
     descripcion: '',
     fotos: [],
@@ -232,48 +212,142 @@ function inmuebleVacio() {
   };
 }
 
+const normalizarTexto = (texto) => String(texto || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+function pintarCaracteristicas() {
+  const caja = $('f-caracteristicas');
+  if (!caja || caja.children.length > 0) return;
+  caja.innerHTML = CARACTERISTICAS_COMUNES.map((nombre, i) => {
+    const id = `f-c-${i}`;
+    return `<label class="casilla" for="${id}"><input id="${id}" name="c" type="checkbox" value="${nombre}"><span>${nombre}</span></label>`;
+  }).join('');
+}
+
+function opcionesLugar(select, valores, vacio) {
+  select.innerHTML = '';
+  const primera = document.createElement('option');
+  primera.value = '';
+  primera.textContent = vacio;
+  select.append(primera);
+  for (const valor of valores) {
+    const opcion = document.createElement('option');
+    opcion.value = valor;
+    opcion.textContent = valor;
+    select.append(opcion);
+  }
+}
+
+function asegurarValor(select, valor) {
+  if (!valor) return;
+  if ([...select.options].some((opcion) => opcion.value === valor)) return;
+  const opcion = document.createElement('option');
+  opcion.value = valor;
+  opcion.textContent = valor;
+  select.append(opcion);
+}
+
+// Barrios de un municipio; sin municipio, todos agrupados por municipio.
+function llenarBarrios(municipio, actual = '') {
+  const select = $('f-zona');
+  const grupos = municipio
+    ? [[municipio, barriosDe(municipio)]]
+    : MUNICIPIOS.map((m) => [m.nombre, barriosDe(m.nombre)]).filter(([, lista]) => lista.length > 0);
+  select.innerHTML = '';
+  const primera = document.createElement('option');
+  primera.value = '';
+  primera.textContent = municipio ? 'Elegir barrio' : 'Elegir municipio y barrio';
+  select.append(primera);
+  for (const [nombre, barrios] of grupos) {
+    if (barrios.length === 0) continue;
+    const grupo = document.createElement('optgroup');
+    grupo.label = nombre;
+    for (const barrio of barrios) {
+      const opcion = document.createElement('option');
+      opcion.value = barrio.nombre;
+      opcion.textContent = barrio.nombre;
+      grupo.append(opcion);
+    }
+    select.append(grupo);
+  }
+  if (actual) asegurarValor(select, actual);
+  select.value = actual;
+}
+
+function prepararLugares() {
+  opcionesLugar($('f-municipio'), MUNICIPIOS.map((m) => m.nombre), 'Elegir municipio');
+  llenarBarrios('');
+  $('f-municipio').addEventListener('change', () => {
+    llenarBarrios($('f-municipio').value);
+  });
+}
+
 function escribirFicha(inmueble) {
   $('f-ref').value = idPublico(inmueble.ref);
   $('f-titulo').value = inmueble.titulo || '';
   $('f-tipo').value = inmueble.tipo || 'casa';
   $('f-operacion').value = inmueble.operacion || 'venta';
   $('f-precio').value = Number.isFinite(inmueble.precio) ? inmueble.precio : '';
-  $('f-zona').value = inmueble.zona || '';
-  $('f-municipio').value = inmueble.municipio || '';
+  const municipio = inmueble.municipio || '';
+  asegurarValor($('f-municipio'), municipio);
+  $('f-municipio').value = municipio;
+  llenarBarrios(municipio, inmueble.zona || '');
   $('f-habitaciones').value = Number.isFinite(inmueble.habitaciones) ? inmueble.habitaciones : 0;
   $('f-banos').value = Number.isFinite(inmueble.banos) ? inmueble.banos : 0;
   $('f-metros').value = Number.isFinite(inmueble.metros) ? inmueble.metros : 0;
   $('f-plantas').value = Number.isFinite(inmueble.plantas) ? inmueble.plantas : 0;
-  $('f-caracteristicas').value = Array.isArray(inmueble.caracteristicas)
-    ? inmueble.caracteristicas.join(', ')
-    : '';
+  $('f-electricidad').value = ELECTRICIDAD.includes(inmueble.electricidad) ? inmueble.electricidad : 'frecuentes';
+  $('f-gas').checked = inmueble.gasCalle === true;
+  $('f-telefono').checked = inmueble.telefonoFijo === true;
+  $('f-cisterna').checked = inmueble.cisterna === true;
+  const caracteristicas = Array.isArray(inmueble.caracteristicas) ? inmueble.caracteristicas.map((c) => String(c)) : [];
+  const conocidas = new Set(CARACTERISTICAS_COMUNES.map(normalizarTexto));
+  const marcadas = new Set(caracteristicas.map(normalizarTexto));
+  for (const casilla of document.querySelectorAll('#f-caracteristicas input[type="checkbox"]')) {
+    casilla.checked = marcadas.has(normalizarTexto(casilla.value));
+  }
+  $('f-caracteristicas-otras').value = caracteristicas
+    .filter((texto) => !conocidas.has(normalizarTexto(texto)))
+    .join(', ');
   $('f-descripcion').value = inmueble.descripcion || '';
   $('f-destacado').checked = inmueble.destacado === true;
   $('f-masbuscada').checked = inmueble.masBuscada === true;
   $('f-alta').value = inmueble.alta || '';
   $('f-estado').value = inmueble.estado || 'disponible';
   $('f-asesor').value = inmueble.asesor || '';
+  $('f-anio').value = Number.isInteger(inmueble.anioConstruccion) ? inmueble.anioConstruccion : '';
+  $('f-documentos').value = typeof inmueble.documentos === 'string' ? inmueble.documentos : '';
+  $('f-forma-pago').value = typeof inmueble.formaPago === 'string' ? inmueble.formaPago : '';
+  $('f-negociable').checked = inmueble.negociable === true;
+  $('f-video').value = typeof inmueble.video === 'string' ? inmueble.video : '';
+  $('f-plano').value = typeof inmueble.plano === 'string' ? inmueble.plano : '';
   actualizarBotonVendido();
 }
 
 function leerFicha() {
   const idEscrito = $('f-ref').value.trim();
-  return {
+  const zona = $('f-zona').value.trim();
+  const municipioElegido = $('f-municipio').value.trim();
+  const municipio = municipioElegido || (BARRIOS.find((b) => b.nombre === zona)?.municipio || '');
+  const ficha = {
     ref: /^\d+$/.test(idEscrito) ? `REF-${idEscrito.padStart(3, '0')}` : idEscrito,
     titulo: $('f-titulo').value.trim(),
     tipo: $('f-tipo').value,
     operacion: $('f-operacion').value,
     precio: entero($('f-precio').value),
-    zona: $('f-zona').value.trim(),
-    municipio: $('f-municipio').value.trim(),
+    zona,
+    municipio,
     habitaciones: entero($('f-habitaciones').value),
     banos: entero($('f-banos').value),
     metros: entero($('f-metros').value),
     plantas: entero($('f-plantas').value),
-    caracteristicas: $('f-caracteristicas').value
-      .split(',')
-      .map((texto) => texto.trim())
-      .filter(Boolean),
+    gasCalle: $('f-gas').checked,
+    telefonoFijo: $('f-telefono').checked,
+    cisterna: $('f-cisterna').checked,
+    electricidad: $('f-electricidad').value,
+    caracteristicas: [
+      ...[...document.querySelectorAll('#f-caracteristicas input[type="checkbox"]:checked')].map((casilla) => casilla.value),
+      ...$('f-caracteristicas-otras').value.split(',').map((texto) => texto.trim()).filter(Boolean)
+    ].filter((valor, i, lista) => lista.findIndex((otro) => normalizarTexto(otro) === normalizarTexto(valor)) === i),
     descripcion: $('f-descripcion').value.trim(),
     fotos: [],
     destacado: $('f-destacado').checked,
@@ -283,6 +357,14 @@ function leerFicha() {
     asesor: $('f-asesor').value.trim(),
     demo: false
   };
+  const anioTexto = $('f-anio').value.trim();
+  if (anioTexto) ficha.anioConstruccion = entero(anioTexto);
+  for (const [id, campo] of [['f-documentos', 'documentos'], ['f-forma-pago', 'formaPago'], ['f-video', 'video'], ['f-plano', 'plano']]) {
+    const valor = $(id).value.trim();
+    if (valor) ficha[campo] = valor;
+  }
+  if ($('f-negociable').checked) ficha.negociable = true;
+  return ficha;
 }
 
 function actualizarBotonVendido() {
@@ -471,7 +553,7 @@ async function guardarFormulario() {
   if (guardando) return;
   const entrada = leerFicha();
   const original = indiceEditando >= 0 ? catalogo[indiceEditando] : null;
-  entrada.fotos = fotos.map((_, i) => `${String(i + 1).padStart(2, '0')}.jpg`);
+  entrada.fotos = fotos.map((_, i) => `${i + 1}.jpg`);
   entrada.demo = original ? original.demo === true : esDemo();
 
   const nuevoCatalogo = JSON.parse(JSON.stringify(catalogo));
@@ -556,24 +638,104 @@ async function recargar() {
   await iniciar();
 }
 
+function pintarSesionPanel() {
+  const caja = $('sesion-panel');
+  if (!caja) return;
+  if (!sesion) {
+    caja.hidden = true;
+    return;
+  }
+  caja.hidden = false;
+  const nombre = sesion.nombre || sesion.usuario || 'Cuenta';
+  const correo = sesion.email || '';
+  if ($('sesion-panel-nombre')) $('sesion-panel-nombre').textContent = nombre;
+  if ($('sesion-panel-correo')) $('sesion-panel-correo').textContent = correo;
+  const avatar = $('sesion-panel-avatar');
+  if (avatar) {
+    avatar.replaceChildren();
+    if (sesion.foto) {
+      const img = document.createElement('img');
+      img.src = sesion.foto;
+      img.alt = '';
+      img.width = 36;
+      img.height = 36;
+      avatar.append(img);
+    } else {
+      avatar.textContent = String(nombre).trim().slice(0, 1).toUpperCase() || 'C';
+    }
+  }
+  const boton = $('sesion-panel-boton');
+  if (boton) {
+    boton.setAttribute('aria-label', `Menú de sesión de ${nombre}${correo ? ` (${correo})` : ''}`);
+    boton.title = correo || nombre;
+  }
+}
+
+function conectarMenuSesion() {
+  const boton = $('sesion-panel-boton');
+  const menu = $('sesion-panel-menu');
+  if (!boton || !menu) return;
+  const cerrar = () => {
+    menu.hidden = true;
+    boton.setAttribute('aria-expanded', 'false');
+  };
+  boton.addEventListener('click', (evento) => {
+    evento.stopPropagation();
+    const abrir = menu.hidden;
+    menu.hidden = !abrir;
+    boton.setAttribute('aria-expanded', String(abrir));
+  });
+  document.addEventListener('click', (evento) => {
+    if (!menu.hidden && !evento.target.closest('#sesion-panel')) cerrar();
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && !menu.hidden) {
+      cerrar();
+      boton.focus();
+    }
+  });
+  $('sesion-panel-salir')?.addEventListener('click', async () => {
+    await cerrarSesion();
+    location.href = './index.html?salir=1';
+  });
+}
+
 function mostrarModo() {
   const chip = $('modo-panel');
   if (transporte.nombre === 'local') {
     $('sesion-repo').textContent = '';
-    chip.textContent = 'Modo local (sin conexión)';
+    chip.textContent = 'Modo local';
+    chip.title = 'Los cambios se guardan solo en este navegador';
     chip.hidden = false;
-    $('btn-salir').hidden = true;
-  } else {
-    chip.hidden = true;
-    $('sesion-repo').textContent = `${sesion.usuario}/${sesion.repo} · ${sesion.rama}`;
     $('btn-salir').hidden = false;
+    pintarSesionPanel();
+    return;
+  }
+  const admin = sesion.rol === 'admin';
+  chip.textContent = admin ? 'Admin' : 'Consulta';
+  chip.hidden = false;
+  $('sesion-repo').textContent = sesion.nombre || sesion.usuario;
+  $('btn-salir').hidden = false;
+  pintarSesionPanel();
+  for (const id of ['btn-guardar', 'btn-vendido', 'btn-borrar', 'btn-nuevo']) {
+    const boton = $(id);
+    if (boton) boton.disabled = !admin;
   }
 }
 
 function conectar() {
   opciones($('f-tipo'), TIPOS);
   opciones($('f-estado'), ESTADOS);
+  pintarCaracteristicas();
+  prepararLugares();
   mostrarModo();
+
+  if (transporte.nombre !== 'local' && sesion.rol !== 'admin') {
+    const aviso = document.createElement('p');
+    aviso.className = 'aviso-solo-lectura';
+    aviso.textContent = 'Modo consulta: puedes revisar el catálogo y los datos de cada inmueble. Para cambiarlos hace falta el usuario de administración.';
+    $('estado-panel').before(aviso);
+  }
 
   $('buscar').addEventListener('input', pintarLista);
   $('filtro-estado').addEventListener('change', pintarLista);
@@ -585,9 +747,13 @@ function conectar() {
     avisar('', 'info');
   });
   $('btn-reintentar').addEventListener('click', iniciar);
-  $('btn-salir').addEventListener('click', () => {
-    sessionStorage.removeItem(SESION);
-    location.replace('./index.html');
+  $('btn-salir').addEventListener('click', async () => {
+    if (transporte.nombre === 'local') {
+      location.replace('./index.html?salir=1');
+      return;
+    }
+    await cerrarSesion();
+    location.replace('./index.html?salir=1');
   });
 
   $('f-estado').addEventListener('change', actualizarBotonVendido);
@@ -618,16 +784,52 @@ function conectar() {
 async function arrancar() {
   if (await esLocal()) {
     transporte = transporteLocal;
+    try {
+      const usuario = await sesionActual();
+      if (usuario) {
+        sesion = {
+          usuario: usuario.$id || usuario.email || '',
+          nombre: usuario.name || usuario.email || 'Cuenta',
+          email: usuario.email || '',
+          rol: esAdmin(usuario) ? 'admin' : 'consulta',
+          foto: await leerFotoPerfil().catch(() => '')
+        };
+      }
+    } catch {
+      sesion = null;
+    }
     conectar();
     return;
   }
-  sesion = leerSesion();
-  if (!sesion) {
+  let usuario = null;
+  try {
+    usuario = await sesionActual({ forzar: true });
+  } catch {
+    usuario = null;
+  }
+  if (!usuario) {
     location.replace('./index.html');
     return;
   }
-  transporte = transporteGitHub();
+  if (!esAdmin(usuario)) {
+    location.replace('../cuenta.html?destino=panel');
+    return;
+  }
+  sesion = {
+    usuario: usuario.$id || usuario.email || '',
+    nombre: usuario.name || usuario.email || 'Cuenta',
+    email: usuario.email || '',
+    rol: 'admin',
+    foto: ''
+  };
+  try {
+    sesion.foto = await leerFotoPerfil();
+  } catch {
+    sesion.foto = '';
+  }
+  transporte = transporteRemoto;
   conectar();
 }
 
+conectarMenuSesion();
 arrancar();

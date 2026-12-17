@@ -5,27 +5,29 @@ import {
   caracteristicasDisponibles,
   disponibles,
   escribirFiltros,
-  leerFiltros,
-  municipiosDisponibles,
-  zonasDisponibles
+  leerFiltros
 } from './filtros.mjs';
-import { tarjetaHTML } from './tarjeta.mjs';
+import { tarjetaHTML, iniciarCarruseles } from './tarjeta.mjs';
 import { escaparAtributo, escaparHtml, textoTipo } from './html.mjs';
-import { idPublico } from './formato.mjs';
+import { esNuevo, idPublico } from './formato.mjs';
+import { MUNICIPIOS, BARRIOS, barriosDe } from './lugares.mjs';
 import {
-  CLAVE_COMPARAR,
   CLAVE_FAVORITOS,
   alternarComparado,
   alternarFavorito,
   esComparado,
   esFavorito,
-  leerLista,
-  vaciarComparar
+  leerLista
 } from './favoritos.mjs';
+import { actualizarBarraComparar } from './comparar-barra.mjs';
+import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
+import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
 
 const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
 
 const porId = (id) => document.getElementById(id);
+
+const SUFIJO_TITULO = ` | ${(document.title.split('|').pop() || '').trim()}`;
 
 function leerFormulario() {
   const marcadas = [...document.querySelectorAll('input[name="c"]:checked')].map((i) => i.value);
@@ -37,6 +39,10 @@ function leerFormulario() {
     precioMin: porId('f-min')?.value || '',
     precioMax: porId('f-max')?.value || '',
     caracteristicas: marcadas,
+    gas: porId('f-gas')?.checked === true,
+    telefono: porId('f-telefono')?.checked === true,
+    cisterna: porId('f-cisterna')?.checked === true,
+    electricidad: porId('f-electricidad')?.value || '',
     favoritos: porId('f-favoritos')?.checked === true,
     q: porId('f-q')?.value || ''
   };
@@ -55,30 +61,65 @@ function escribirFormulario(filtros) {
   asignar('f-min', f.precioMin);
   asignar('f-max', f.precioMax);
   asignar('f-q', f.q);
+  asignar('f-electricidad', f.electricidad);
+  const casillasServicio = {
+    'f-gas': 'gas',
+    'f-telefono': 'telefono',
+    'f-cisterna': 'cisterna'
+  };
+  for (const [id, clave] of Object.entries(casillasServicio)) {
+    const casilla = porId(id);
+    if (casilla) casilla.checked = f[clave] === true;
+  }
+  const casillaFavoritos = porId('f-favoritos');
+  if (casillaFavoritos) casillaFavoritos.checked = f.favoritos === true;
   const marcadas = new Set((f.caracteristicas || []).map((c) => String(c)));
   for (const casilla of document.querySelectorAll('input[name="c"]')) {
     casilla.checked = marcadas.has(casilla.value);
   }
 }
 
+function opcionesBarrios(municipio, actual = '') {
+  const lista = municipio ? barriosDe(municipio) : BARRIOS;
+  const grupos = new Map();
+  for (const barrio of lista) {
+    if (!grupos.has(barrio.municipio)) grupos.set(barrio.municipio, []);
+    grupos.get(barrio.municipio).push(barrio.nombre);
+  }
+  const html = [...grupos.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0], 'es'))
+    .map(([nombre, barrios]) => `<optgroup label="${escaparAtributo(nombre)}">${barrios
+      .sort((a, b) => a.localeCompare(b, 'es'))
+      .map((n) => `<option value="${escaparAtributo(n)}">${escaparHtml(n)}</option>`)
+      .join('')}</optgroup>`)
+    .join('');
+  const sigue = lista.some((b) => b.nombre === actual);
+  return { html, valor: sigue ? actual : '' };
+}
+
+function pintarBarrios() {
+  const selectZona = porId('f-zona');
+  if (!selectZona) return;
+  const municipio = porId('f-municipio')?.value || '';
+  const { html, valor } = opcionesBarrios(municipio, selectZona.value);
+  selectZona.innerHTML = '<option value="">Todos los barrios</option>' + html;
+  selectZona.value = valor;
+}
+
 function pintarOpciones() {
   const selectMunicipio = porId('f-municipio');
   if (selectMunicipio) {
     const actual = selectMunicipio.value;
-    selectMunicipio.innerHTML = '<option value="">Todos los municipios</option>' + municipiosDisponibles(inmuebles)
+    const municipios = MUNICIPIOS
+      .map((m) => m.nombre)
+      .sort((a, b) => a.localeCompare(b, 'es'));
+    selectMunicipio.innerHTML = '<option value="">Todos los municipios</option>' + municipios
       .map((municipio) => `<option value="${escaparAtributo(municipio)}">${escaparHtml(municipio)}</option>`)
       .join('');
     selectMunicipio.value = actual;
   }
 
-  const selectZona = porId('f-zona');
-  if (selectZona) {
-    const actual = selectZona.value;
-    selectZona.innerHTML = '<option value="">Todas las zonas</option>' + zonasDisponibles(inmuebles)
-      .map((zona) => `<option value="${escaparAtributo(zona)}">${escaparHtml(zona)}</option>`)
-      .join('');
-    selectZona.value = actual;
-  }
+  pintarBarrios();
 
   const selectTipo = porId('f-tipo');
   if (selectTipo && selectTipo.options.length <= 1) {
@@ -118,7 +159,8 @@ function pintar(filtros) {
   const contenedor = porId('resultados');
   if (!contenedor) return;
 
-  contenedor.innerHTML = lista.map((inmueble) => tarjetaHTML(inmueble, { acciones: true })).join('');
+  contenedor.innerHTML = lista.map((inmueble) => tarjetaHTML(inmueble, { acciones: true, carrusel: true, nuevo: esNuevo(inmueble) })).join('');
+  iniciarCarruseles(contenedor);
   marcarAcciones();
 
   const vacio = porId('vacio');
@@ -133,6 +175,12 @@ function pintar(filtros) {
 
   const url = consulta ? `?${consulta}` : location.pathname;
   history.replaceState(null, '', url);
+
+  const tituloResultados = porId('titulo-resultados');
+  const lugar = String(filtros.zona || '').trim() || String(filtros.municipio || '').trim();
+  const titulo = lugar ? `Inmuebles en ${lugar}` : 'Inmuebles en La Habana';
+  if (tituloResultados) tituloResultados.textContent = titulo;
+  document.title = titulo + SUFIJO_TITULO;
 }
 
 /** Pinta el estado guardado de cada botón de tarjeta y la barra de comparación. */
@@ -155,38 +203,8 @@ function marcarAcciones() {
     if (etiqueta) etiqueta.textContent = dentro ? 'En comparación' : 'Comparar';
     else boton.textContent = dentro ? 'En comparación' : 'Comparar';
   }
-  actualizarBarra();
-}
-
-function actualizarBarra() {
-  const lista = leerLista(CLAVE_COMPARAR);
-  let barra = porId('barra-comparar');
-  if (lista.length === 0) {
-    if (barra) barra.hidden = true;
-    return;
-  }
-  if (!barra) {
-    barra = document.createElement('div');
-    barra.id = 'barra-comparar';
-    barra.className = 'barra-comparar';
-    barra.innerHTML = '<span class="barra-comparar__texto"></span>'
-      + '<a class="btn" id="barra-comparar-ir" href="./comparar.html">Comparar</a>'
-      + '<button type="button" class="barra-comparar__vaciar" id="barra-comparar-vaciar">Vaciar</button>';
-    document.body.appendChild(barra);
-    barra.querySelector('#barra-comparar-ir').addEventListener('click', () => {
-      barra.querySelector('#barra-comparar-ir').href = `./comparar.html?ids=${leerLista(CLAVE_COMPARAR).join(',')}`;
-    });
-    barra.querySelector('#barra-comparar-vaciar').addEventListener('click', () => {
-      vaciarComparar();
-      marcarAcciones();
-    });
-  }
-  barra.hidden = false;
-  barra.querySelector('.barra-comparar__texto').textContent = lista.length === 1
-    ? '1 inmueble en comparación'
-    : `${lista.length} inmuebles en comparación`;
-  const enlace = barra.querySelector('#barra-comparar-ir');
-  enlace.href = `./comparar.html?ids=${lista.join(',')}`;
+  actualizarBarraComparar();
+  document.dispatchEvent(new CustomEvent('sd:comparar'));
 }
 
 function actualizar() {
@@ -204,12 +222,38 @@ function iniciar() {
       evento.preventDefault();
       actualizar();
     });
+    for (const control of formulario.querySelectorAll('.campo-numero .paso-numero')) {
+      conRepeticion(control, () => {
+        const input = control.closest('.campo-numero')?.querySelector('input');
+        if (!input) return;
+        const nuevo = valorConPaso(input.value, control.dataset.paso, {
+          paso: Number(input.step) || 50,
+          minimo: Number(input.min) || 0
+        });
+        if (nuevo === null) {
+          input.focus();
+          return;
+        }
+        input.value = String(nuevo);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      });
+    }
+  }
+
+  const municipioCampo = porId('f-municipio');
+  if (municipioCampo) {
+    municipioCampo.addEventListener('change', () => {
+      pintarBarrios();
+      actualizar();
+    });
   }
 
   const limpiar = porId('limpiar');
-  if (limpiar) {
+  if (limpiar && limpiar.addEventListener) {
     limpiar.addEventListener('click', () => {
       escribirFormulario({});
+      pintarBarrios();
       actualizar();
     });
   }
@@ -224,7 +268,11 @@ function iniciar() {
       if (favorito) {
         evento.preventDefault();
         alternarFavorito(favorito.dataset.favorito);
-        marcarAcciones();
+        sincronizarFavoritos();
+        avisarFavoritos();
+        const filtros = leerFormulario();
+        if (filtros.favoritos === true) pintar(filtros);
+        else marcarAcciones();
         return;
       }
       const comparar = evento.target.closest('[data-comparar]');
@@ -236,7 +284,18 @@ function iniciar() {
     });
   }
 
+  const refrescarFavoritos = () => {
+    const filtros = leerFormulario();
+    if (filtros.favoritos === true) pintar(filtros);
+    else marcarAcciones();
+  };
+  document.addEventListener(EVENTO_FAVORITOS, refrescarFavoritos);
+  window.addEventListener('storage', (evento) => {
+    if (!evento.key || evento.key === CLAVE_FAVORITOS) refrescarFavoritos();
+  });
+
   escribirFormulario(leerFiltros(location.search));
+  pintarBarrios();
   pintar(leerFiltros(location.search));
 }
 

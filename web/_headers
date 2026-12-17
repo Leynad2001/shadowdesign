@@ -1,0 +1,33 @@
+# Casa a la Vista — cabeceras HTTP para Cloudflare Pages.
+#
+# Este archivo SOLO lo lee Cloudflare Pages (o Wrangler con un proyecto Pages).
+# GitHub Pages lo ignora, igual que ignora `.htaccess`. Sustituye a la parte
+# `mod_headers` y `mod_expires` del `.htaccess` guardado al lado.
+#
+# Formato: una regla de URL y, debajo, las cabeceras con sangría.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# El HTML se revalida siempre: así un cambio del panel se ve al recargar.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Los datos del catálogo también cambian con el panel.
+/datos/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Las fuentes no cambian de nombre ni de contenido.
+/assets/fuentes/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Las fotos se pueden reemplazar conservando el nombre, así que se revalidan
+# a diario en vez de guardarse un año.
+/fotos/*
+  Cache-Control: public, max-age=86400
+
+/assets/img/*
+  Cache-Control: public, max-age=86400

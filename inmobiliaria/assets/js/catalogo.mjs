@@ -12,15 +12,16 @@ import { escaparAtributo, escaparHtml, textoTipo } from './html.mjs';
 import { esNuevo, idPublico } from './formato.mjs';
 import { MUNICIPIOS, BARRIOS, barriosDe } from './lugares.mjs';
 import {
-  CLAVE_COMPARAR,
   CLAVE_FAVORITOS,
   alternarComparado,
   alternarFavorito,
   esComparado,
   esFavorito,
-  leerLista,
-  vaciarComparar
+  leerLista
 } from './favoritos.mjs';
+import { actualizarBarraComparar } from './comparar-barra.mjs';
+import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
+import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
 
 const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
 
@@ -61,10 +62,17 @@ function escribirFormulario(filtros) {
   asignar('f-max', f.precioMax);
   asignar('f-q', f.q);
   asignar('f-electricidad', f.electricidad);
-  for (const id of ['f-gas', 'f-telefono', 'f-cisterna']) {
+  const casillasServicio = {
+    'f-gas': 'gas',
+    'f-telefono': 'telefono',
+    'f-cisterna': 'cisterna'
+  };
+  for (const [id, clave] of Object.entries(casillasServicio)) {
     const casilla = porId(id);
-    if (casilla) casilla.checked = f[id === 'f-gas' ? 'gas' : id === 'f-telefono' ? 'telefono' : 'cisterna'] === true;
+    if (casilla) casilla.checked = f[clave] === true;
   }
+  const casillaFavoritos = porId('f-favoritos');
+  if (casillaFavoritos) casillaFavoritos.checked = f.favoritos === true;
   const marcadas = new Set((f.caracteristicas || []).map((c) => String(c)));
   for (const casilla of document.querySelectorAll('input[name="c"]')) {
     casilla.checked = marcadas.has(casilla.value);
@@ -195,38 +203,8 @@ function marcarAcciones() {
     if (etiqueta) etiqueta.textContent = dentro ? 'En comparación' : 'Comparar';
     else boton.textContent = dentro ? 'En comparación' : 'Comparar';
   }
-  actualizarBarra();
-}
-
-function actualizarBarra() {
-  const lista = leerLista(CLAVE_COMPARAR);
-  let barra = porId('barra-comparar');
-  if (lista.length === 0) {
-    if (barra) barra.hidden = true;
-    return;
-  }
-  if (!barra) {
-    barra = document.createElement('div');
-    barra.id = 'barra-comparar';
-    barra.className = 'barra-comparar';
-    barra.innerHTML = '<span class="barra-comparar__texto"></span>'
-      + '<a class="btn" id="barra-comparar-ir" href="./comparar.html">Comparar</a>'
-      + '<button type="button" class="barra-comparar__vaciar" id="barra-comparar-vaciar">Vaciar</button>';
-    document.body.appendChild(barra);
-    barra.querySelector('#barra-comparar-ir').addEventListener('click', () => {
-      barra.querySelector('#barra-comparar-ir').href = `./comparar.html?ids=${leerLista(CLAVE_COMPARAR).join(',')}`;
-    });
-    barra.querySelector('#barra-comparar-vaciar').addEventListener('click', () => {
-      vaciarComparar();
-      marcarAcciones();
-    });
-  }
-  barra.hidden = false;
-  barra.querySelector('.barra-comparar__texto').textContent = lista.length === 1
-    ? '1 inmueble en comparación'
-    : `${lista.length} inmuebles en comparación`;
-  const enlace = barra.querySelector('#barra-comparar-ir');
-  enlace.href = `./comparar.html?ids=${lista.join(',')}`;
+  actualizarBarraComparar();
+  document.dispatchEvent(new CustomEvent('sd:comparar'));
 }
 
 function actualizar() {
@@ -244,6 +222,23 @@ function iniciar() {
       evento.preventDefault();
       actualizar();
     });
+    for (const control of formulario.querySelectorAll('.campo-numero .paso-numero')) {
+      conRepeticion(control, () => {
+        const input = control.closest('.campo-numero')?.querySelector('input');
+        if (!input) return;
+        const nuevo = valorConPaso(input.value, control.dataset.paso, {
+          paso: Number(input.step) || 50,
+          minimo: Number(input.min) || 0
+        });
+        if (nuevo === null) {
+          input.focus();
+          return;
+        }
+        input.value = String(nuevo);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      });
+    }
   }
 
   const municipioCampo = porId('f-municipio');
@@ -273,7 +268,11 @@ function iniciar() {
       if (favorito) {
         evento.preventDefault();
         alternarFavorito(favorito.dataset.favorito);
-        marcarAcciones();
+        sincronizarFavoritos();
+        avisarFavoritos();
+        const filtros = leerFormulario();
+        if (filtros.favoritos === true) pintar(filtros);
+        else marcarAcciones();
         return;
       }
       const comparar = evento.target.closest('[data-comparar]');
@@ -284,6 +283,16 @@ function iniciar() {
       }
     });
   }
+
+  const refrescarFavoritos = () => {
+    const filtros = leerFormulario();
+    if (filtros.favoritos === true) pintar(filtros);
+    else marcarAcciones();
+  };
+  document.addEventListener(EVENTO_FAVORITOS, refrescarFavoritos);
+  window.addEventListener('storage', (evento) => {
+    if (!evento.key || evento.key === CLAVE_FAVORITOS) refrescarFavoritos();
+  });
 
   escribirFormulario(leerFiltros(location.search));
   pintarBarrios();

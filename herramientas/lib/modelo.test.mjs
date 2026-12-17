@@ -34,6 +34,28 @@ test('referencias duplicadas se detectan en el catálogo', () => {
   assert.match(errores.join(' '), /duplicada/i);
 });
 
+test('la electricidad admite circuito priorizado como una de sus opciones', () => {
+  assert.deepEqual(validarInmueble({ ...base, electricidad: 'priorizado' }), []);
+  assert.match(
+    validarInmueble({ ...base, electricidad: 'a-veces' }).join(' '),
+    /electricidad debe ser uno de: estable, frecuentes, constantes, priorizado/
+  );
+});
+
 test('todo inmueble de ejemplo debe estar marcado como demo', () => {
   assert.match(validarCatalogo([{ ...base, demo: false }], { demo: true }).join(' '), /demo/);
+});
+
+test('los campos opcionales de la ficha se validan', () => {
+  assert.deepEqual(validarInmueble({ ...base,
+    anioConstruccion: 1950, documentos: 'Propiedad', formaPago: 'Efectivo',
+    negociable: true, video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    plano: 'https://ejemplo.test/plano.pdf' }), []);
+  assert.match(validarInmueble({ ...base, anioConstruccion: 1400 }).join(' '), /año de construcción/);
+  assert.match(validarInmueble({ ...base, anioConstruccion: '1950' }).join(' '), /año de construcción/);
+  assert.match(validarInmueble({ ...base, documentos: 123 }).join(' '), /documentos/);
+  assert.match(validarInmueble({ ...base, negociable: 'si' }).join(' '), /negociable/);
+  assert.match(validarInmueble({ ...base, video: 'javascript:alert(1)' }).join(' '), /video/);
+  assert.match(validarInmueble({ ...base, plano: 'ftp://ejemplo.test/plano.pdf' }).join(' '), /plano/);
+  assert.deepEqual(validarInmueble({ ...base, anioConstruccion: null, video: '', plano: null }), []);
 });

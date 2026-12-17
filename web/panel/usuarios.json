@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "iteraciones": 600000,
+  "usuarios": [
+    {
+      "usuario": "sha256:8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+      "rol": "admin",
+      "sal": "m5IABXu4OFDUYNL0g2r8vg==",
+      "hash": "lpJqe/vCGxQXp0fJOi/OrhckAtXeod1suMfyK/BTdHQ="
+    },
+    {
+      "usuario": "sha256:04f8996da763b7a969b1028ee3007569eaf3a635486ddab211d512c85b9df8fb",
+      "rol": "consulta",
+      "sal": "tF2YXUmPuitmYdi/FDYxdw==",
+      "hash": "ksI+02R1Zi5ugU7i6taO/XXVz3oLpZUkmYSZSdl5P+w="
+    }
+  ]
+}

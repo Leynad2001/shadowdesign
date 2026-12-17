@@ -5,15 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acceso al panel</title>
   <meta name="robots" content="noindex,nofollow">
-  <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="./panel.css">
 </head>
 <body>
   <main class="acceso">
     <h1>Panel de la inmobiliaria</h1>
-    <p class="entrada">Este panel es privado. Entra con tu usuario y tu contraseña para consultar el catálogo.</p>
+    <p class="entrada" id="entrada">Este panel es privado. Entra con tu cuenta de administración para consultar y editar el catálogo.</p>
 
-    <form id="form-acceso" class="tarjeta" novalidate>
+    <div id="acceso-remoto" class="tarjeta" hidden>
+      <p>Para entrar al panel usa el mismo correo con el que accedes a tu cuenta de la inmobiliaria. Recibirás un enlace de acceso en ese correo.</p>
+      <p><a class="boton" id="enlace-entrar" href="../cuenta.html?entrar=1&amp;destino=panel">Entrar con correo</a></p>
+      <p id="estado-remoto" class="estado" role="status" aria-live="polite"></p>
+    </div>
+
+    <form id="form-acceso" class="tarjeta" novalidate hidden>
       <div class="campo">
         <label for="usuario">Usuario</label>
         <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
@@ -43,43 +49,20 @@
   <script type="module">
     import { huellaUsuario, verificarContrasena } from './boveda.mjs?v=5';
     import { esLocal } from './api-local.mjs?v=3';
-    import { entrar } from './api-worker.mjs?v=1';
-
-    // Con el servidor de desarrollo se entra directo, sin contraseña.
-    // Si se acaba de pulsar «Salir» se muestra el cierre de sesión en lugar
-    // de devolver al panel automáticamente.
-    const sesionCerrada = new URLSearchParams(location.search).get('salir') === '1';
-    let servidorLocal = false;
-    esLocal().then((local) => {
-      servidorLocal = local;
-      if (!local) return;
-      if (sesionCerrada) {
-        form.hidden = true;
-        cerradaCaja.hidden = false;
-      } else {
-        location.replace('./panel.html');
-      }
-    });
 
     const SESION = 'inmob_sesion';
     const USUARIOS = new URL('./usuarios.json', location.href).href;
+    const params = new URLSearchParams(location.search);
+    const sesionCerrada = params.get('salir') === '1';
 
     const form = document.getElementById('form-acceso');
+    const remoto = document.getElementById('acceso-remoto');
     const estado = document.getElementById('estado');
+    const estadoRemoto = document.getElementById('estado-remoto');
     const boton = document.getElementById('entrar');
     const olvidarZona = document.getElementById('olvidar-zona');
     const cerradaCaja = document.getElementById('sesion-cerrada');
     const volverPanel = document.getElementById('volver-panel');
-
-    // Al abrir el panel se pide siempre la contraseña: la sesión anterior se
-    // descarta para que nadie entre solo por dejar la pestaña abierta.
-    sessionStorage.removeItem(SESION);
-    olvidarZona.hidden = true;
-
-    if (sesionCerrada) {
-      estado.textContent = 'Sesión cerrada. Entre de nuevo para continuar.';
-      estado.dataset.tipo = 'info';
-    }
 
     volverPanel.addEventListener('click', () => {
       location.replace('./panel.html');
@@ -88,6 +71,48 @@
     function avisar(texto, tipo = 'info') {
       estado.textContent = texto;
       estado.dataset.tipo = tipo;
+    }
+
+    async function iniciarAcceso() {
+      const local = await esLocal();
+      if (local) {
+        remoto.hidden = true;
+        if (sesionCerrada) {
+          form.hidden = true;
+          cerradaCaja.hidden = false;
+        } else {
+          // Con el servidor de desarrollo se entra directo, sin contraseña.
+          location.replace('./panel.html');
+          return;
+        }
+      } else {
+        form.hidden = true;
+        remoto.hidden = false;
+        olvidarZona.hidden = true;
+        if (sesionCerrada) {
+          estadoRemoto.textContent = 'Sesión cerrada. Puedes volver a entrar con tu correo cuando quieras.';
+          estadoRemoto.dataset.tipo = 'info';
+        }
+        try {
+          const { sesionActual, esAdmin } = await import('../assets/js/cuenta.mjs');
+          const usuario = await sesionActual({ forzar: false });
+          if (usuario) {
+            if (esAdmin(usuario)) {
+              location.replace('./panel.html');
+              return;
+            }
+            estadoRemoto.textContent = 'Esta cuenta no tiene acceso al panel de propiedades. Entra con la cuenta de administración.';
+            estadoRemoto.dataset.tipo = 'error';
+          }
+        } catch {
+          estadoRemoto.textContent = 'No se pudo comprobar la sesión. Vuelve a intentarlo.';
+          estadoRemoto.dataset.tipo = 'error';
+        }
+      }
+
+      form.reset();
+      sessionStorage.removeItem(SESION);
+      olvidarZona.hidden = true;
     }
 
     let listaUsuarios = null;
@@ -113,23 +138,16 @@
           return;
         }
 
-        avisar('Comprobando…', 'info');
-
-        // Panel publicado: las credenciales las comprueba el Worker de Cloudflare.
+        // El acceso por contraseña solo se usa en el modo local de desarrollo.
         if (!(await esLocal())) {
-          await entrar(usuario, contrasena);
-          form.reset();
-          avisar('Acceso correcto. Abriendo el panel…', 'ok');
-          location.replace('./panel.html');
+          avisar('Este panel se abre con un enlace enviado a tu correo.', 'error');
           return;
         }
 
+        avisar('Comprobando…', 'info');
         const datos = await leerUsuarios();
-        // El nombre de usuario tampoco se guarda en claro: se busca su huella.
         const huella = await huellaUsuario(usuario);
         const fila = datos.usuarios.find((u) => u.usuario === huella);
-
-        // Se comprueba siempre, exista o no el usuario, para no delatar cuáles hay.
         const correcta = fila
           ? await verificarContrasena(contrasena, fila.sal, fila.hash, datos.iteraciones || 150000)
           : await verificarContrasena(contrasena, 'AAAAAAAAAAAAAAAAAAAAAA==', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', datos.iteraciones || 150000);
@@ -154,6 +172,8 @@
       sessionStorage.removeItem(SESION);
       location.reload();
     });
+
+    iniciarAcceso();
   </script>
 </body>
 </html>
