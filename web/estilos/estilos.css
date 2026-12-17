@@ -7741,3 +7741,13 @@ body:has(.barra-comparar:not([hidden])) .chat {
     flex-wrap: wrap;
   }
 }
+
+/* Pie: credito y enlaces legales centrados y por encima de los botones flotantes. */
+.pie-legal {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  padding-bottom: 5.5rem;
+}
