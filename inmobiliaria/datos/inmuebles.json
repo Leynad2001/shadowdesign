@@ -588,6 +588,40 @@
       "asesor": "Katia",
       "demo": true,
       "negociable": true
+    },
+    {
+      "ref": "REF-025",
+      "titulo": "Prueba 2 rapidez sitio",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 30000,
+      "zona": "Eduardo Chibás",
+      "municipio": "Guanabacoa",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": true,
+      "telefonoFijo": true,
+      "cisterna": true,
+      "electricidad": "constantes",
+      "caracteristicas": [
+        "terraza",
+        "balcón",
+        "parqueo",
+        "piscina",
+        "cocina equipada",
+        "dos plantas",
+        "agua las 24 h"
+      ],
+      "descripcion": "Ok",
+      "fotos": [],
+      "destacado": true,
+      "masBuscada": true,
+      "alta": "2026-12-18",
+      "estado": "reservado",
+      "asesor": "Daniel",
+      "demo": true
     }
   ]
 }
