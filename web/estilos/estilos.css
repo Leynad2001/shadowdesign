@@ -8290,3 +8290,325 @@ body:has(.barra-comparar:not([hidden])) .chat {
     margin-bottom: 0;
   }
 }
+
+
+/* ---------- Contacto: página rediseñada ---------- */
+.contacto-pagina {
+  padding-block: 1.8rem 0;
+}
+.contacto-pagina h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  line-height: 1.2;
+}
+.contacto-pagina .contacto-heroe {
+  min-height: clamp(240px, 30vw, 330px);
+  margin-bottom: 0;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  border-radius: 14px;
+  background: #0b3346;
+}
+.contacto-pagina .contacto-heroe::after {
+  background: linear-gradient(90deg, rgba(4, 26, 34, 0.86) 0%, rgba(4, 26, 34, 0.62) 48%, rgba(4, 26, 34, 0.28) 100%);
+}
+.contacto-pagina .contacto-heroe h1 {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 1.8rem + 2.4vw, 3.4rem);
+  line-height: 1.05;
+}
+.contacto-pagina .contacto-heroe p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.contacto-banda {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding-block: clamp(1.6rem, 3vw, 2.4rem) clamp(2rem, 4vw, 3rem);
+}
+.contacto-info > p:not(.antetitulo) {
+  margin: 0 0 1.1rem;
+  color: var(--tenue);
+  line-height: 1.6;
+}
+.contacto-horario {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--banda);
+}
+.contacto-horario h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+}
+.contacto-horario__lista {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.contacto-horario__lista div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--borde-fuerte);
+  font-size: 0.92rem;
+}
+.contacto-horario__lista div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.contacto-horario__lista dt {
+  color: var(--tenue);
+}
+.contacto-horario__lista dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.contacto-horario__nota {
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
+  color: var(--tenue);
+  line-height: 1.5;
+}
+.contacto-aviso {
+  margin: 1rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--acento);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--texto);
+}
+.contacto-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.contacto-dato {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.contacto-dato:hover,
+.contacto-dato:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--acento);
+  box-shadow: 0 10px 24px rgba(11, 78, 107, 0.12);
+  text-decoration: none;
+  color: inherit;
+}
+.contacto-dato:hover *,
+.contacto-dato:focus-visible * {
+  text-decoration: none;
+}
+.contacto-dato--destacada {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--acento-suave), #f7fcfe);
+  border-color: rgba(6, 174, 217, 0.45);
+}
+.contacto-dato--correo,
+.contacto-dato--oficina,
+.contacto-dato--instagram,
+.contacto-dato--facebook {
+  grid-column: 1 / -1;
+}
+.contacto-dato__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--banda);
+  color: var(--marca);
+}
+.contacto-dato--destacada .contacto-dato__icono {
+  background: #fff;
+  color: var(--marca);
+}
+.contacto-dato__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+.contacto-dato__rotulo {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+.contacto-dato__valor {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.contacto-dato__nota {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--tenue);
+}
+.contacto-dato__flecha {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  color: var(--marca);
+}
+.contacto-formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: start;
+  margin-bottom: 2.4rem;
+  padding: clamp(1.3rem, 3vw, 2.3rem);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--banda), #eef9fd);
+}
+.contacto-formulario__texto > p:not(.antetitulo) {
+  margin: 0 0 0.9rem;
+  color: var(--tenue);
+  line-height: 1.6;
+}
+.contacto-formulario__lista {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto);
+}
+.contacto-form {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: #fff;
+}
+.contacto-form__fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.contacto-campo {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.contacto-campo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.contacto-campo__opcional {
+  font-weight: 500;
+  color: var(--tenue);
+}
+.contacto-form input,
+.contacto-form select,
+.contacto-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.92rem;
+}
+.contacto-form textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.contacto-form input:focus-visible,
+.contacto-form select:focus-visible,
+.contacto-form textarea:focus-visible {
+  outline: 3px solid rgba(6, 174, 217, 0.38);
+  outline-offset: 1px;
+  border-color: var(--marca);
+}
+.contacto-form__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  margin-top: 0.2rem;
+}
+.contacto-form__boton {
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+.contacto-form__ayuda {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--tenue);
+}
+.contacto-form__estado {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--marca-oscuro);
+}
+.contacto-form__estado:empty {
+  display: none;
+}
+.contacto-form__estado a {
+  color: var(--marca);
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  .contacto-banda,
+  .contacto-formulario {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .contacto-pagina .contacto-heroe {
+    min-height: 220px;
+    padding: 1.1rem;
+  }
+  .contacto-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contacto-dato--destacada,
+  .contacto-dato--correo,
+  .contacto-dato--oficina {
+    grid-column: auto;
+  }
+  .contacto-form__fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contacto-form__boton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contacto-dato {
+    transition: none;
+  }
+}
