@@ -46,7 +46,7 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="titulo-hero">
+    <section class="hero hero--pildora" aria-labelledby="titulo-hero">
       <picture>
         <source media="(max-width: 620px)" srcset="./assets/img/portada-960.jpg">
         <img class="hero__foto" src="./assets/img/portada-1200.jpg" alt=""
@@ -57,17 +57,18 @@
       <span class="hero__velo"></span>
       <div class="contenedor">
         <div class="hero__texto">
+          <p class="hero__script">Casa a la Vista</p>
           <h1 id="titulo-hero">Encuentre su hogar en La Habana, su felicidad a la vista</h1>
           <p class="hero__entrada">Venta y alquiler · Precios en USD · Sin dirección exacta publicada</p>
         </div>
 
         <button type="button" class="buscador-boton" aria-expanded="false" aria-controls="buscador-principal">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5h18M6 12h12M10 19h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Filtros
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m16.5 16.5 4.3 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Buscar propiedades
         </button>
 
 
-        <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar propiedades">
+        <form class="buscador buscador--pildora" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar propiedades">
           <label for="b-municipio">Municipios
             <select id="b-municipio" name="municipio">
               <option value="">Todos los municipios</option>
@@ -103,8 +104,18 @@
               </span>
             </div>
           </div>
-          <button class="btn" type="submit">Buscar</button>
+          <button class="btn buscador__enviar" type="submit" aria-label="Buscar propiedades">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16.5 16.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="buscador__enviar-texto">Buscar propiedades</span>
+          </button>
         </form>
+
+        <ul class="hero__accesos" aria-label="Accesos rápidos">
+          <li><a href="./catalogo.html?operacion=venta"><span class="hero__acceso-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Comprar</a></li>
+          <li><a href="./catalogo.html?operacion=alquiler"><span class="hero__acceso-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m16 7 2 2"/><path d="m18.5 4.5 1.5 1.5"/></svg></span>Alquilar</a></li>
+          <li><a href="https://wa.me/5350524448?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20vender%20o%20alquilar%20mi%20propiedad" rel="noopener noreferrer" target="_blank"><span class="hero__acceso-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>Vender o alquilar mi propiedad</a></li>
+          <li><a href="./contacto.html"><span class="hero__acceso-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>Hablar con Laura</a></li>
+        </ul>
 
         <ul class="hero__cifras">
           <li><strong id="cifra-inmuebles">0</strong><span>Propiedades</span></li>
@@ -112,6 +123,123 @@
           <li><strong id="cifra-venta">0</strong><span>En venta</span></li>
           <li><strong id="cifra-alquiler">0</strong><span>En alquiler</span></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="sugeridas" id="sugeridas" aria-labelledby="titulo-sugeridas">
+      <div class="contenedor">
+        <div class="sugeridas__cabecera" data-reveal>
+          <div>
+            <p class="antetitulo">Búsquedas sugeridas</p>
+            <h2 id="titulo-sugeridas">Empiece su búsqueda por zona y tipo</h2>
+          </div>
+          <a class="sugeridas__todo" href="./catalogo.html">Ver el catálogo completo <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="sugeridas__rejilla" aria-label="Búsquedas sugeridas">
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?zona=Vedado&amp;tipo=casa&amp;operacion=venta">
+            <img src="./fotos/REF-001/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--venta">Venta</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Casas en venta en Vedado</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Vedado · Plaza de la Revolución</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?zona=Miramar&amp;tipo=apartamento&amp;operacion=venta">
+            <img src="./fotos/REF-002/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--venta">Venta</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Apartamentos en venta en Miramar</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Miramar · Playa</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?municipio=Centro%20Habana&amp;operacion=alquiler">
+            <img src="./fotos/REF-003/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--alquiler">Alquiler</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">En alquiler en Centro Habana</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Cayo Hueso · Centro Habana</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?municipio=Cerro&amp;tipo=casa&amp;operacion=venta&amp;c=patio">
+            <img src="./fotos/REF-004/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--venta">Venta</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Casas con patio en Cerro</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Palatino · Cerro</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?municipio=Playa&amp;tipo=apartamento&amp;operacion=venta">
+            <img src="./fotos/REF-005/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--venta">Venta</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Apartamentos en venta en Playa</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Buenavista · Playa</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?municipio=Habana%20del%20Este&amp;tipo=casa&amp;operacion=alquiler">
+            <img src="./fotos/REF-010/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--alquiler">Alquiler</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Casas en alquiler en Habana del Este</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Cojímar · Habana del Este</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?tipo=local&amp;operacion=alquiler">
+            <img src="./fotos/REF-006/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--alquiler">Alquiler</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Locales comerciales en alquiler</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Alamar · Habana del Este</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="frecuente" href="./catalogo.html?tipo=apartamento&amp;operacion=venta&amp;max=35000">
+            <img src="./fotos/REF-009/1-640.jpg" alt="" loading="lazy" width="640" height="480">
+            <span class="frecuente__velo" aria-hidden="true"></span>
+            <span class="frecuente__etiqueta frecuente__etiqueta--venta">Venta</span>
+            <span class="frecuente__cuerpo">
+              <span class="frecuente__titulo">Apartamentos hasta USD 35 000</span>
+              <span class="frecuente__pie"><span class="frecuente__lugar">Casino Deportivo · Cerro</span><span class="frecuente__flecha" aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+        </ul>
+        <div class="sugeridas__chips" data-reveal>
+          <span class="sugeridas__rotulo">Explora por tipo y zona</span>
+          <ul aria-label="Filtros rápidos">
+            <li><a href="./catalogo.html?tipo=casa">Casas</a></li>
+            <li><a href="./catalogo.html?tipo=apartamento">Apartamentos</a></li>
+            <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
+            <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
+            <li><a href="./catalogo.html?tipo=local">Locales</a></li>
+            <li><a href="./catalogo.html?tipo=oficina">Oficinas</a></li>
+            <li><a href="./catalogo.html?zona=Vedado">Vedado</a></li>
+            <li><a href="./catalogo.html?zona=Miramar">Miramar</a></li>
+            <li><a href="./catalogo.html?municipio=Playa">Playa</a></li>
+            <li><a href="./catalogo.html?municipio=La%20Habana%20Vieja">La Habana Vieja</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -454,13 +582,20 @@
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contacto</h2>
         <ul class="pie-lista">
           <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><a href="https://wa.me/{{whatsapp}}">WhatsApp {{telefono}}</a></li><li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="https://wa.me/{{telefono2Digitos}}">Tel. {{telefono2}}</a></li>
-          <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:{{correo}}">{{correo}}</a></li>
-          <li class="pie-red pie-red--instagram"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 1 1-7.75 1.26 4 4 0 0 1 7.75-1.26z"/><path d="M17.5 6.5h.01"/></svg><a href="https://www.instagram.com/casa_a_la_vista_inmobiliaria/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
-          <li class="pie-red pie-red--facebook"><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><a href="https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
           <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>{{direccion}}</span></li>
           <li><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>{{horario}}</span></li>
         </ul>
       </div>
+    </div>
+    <div class="pie-siguenos">
+      <h2 class="pie-siguenos__titulo">Síguenos</h2>
+      <ul class="pie-siguenos__lista">
+        <li><a class="pie-social" href="./index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a></li>
+        <li><a class="pie-social" href="./catalogo.html" aria-label="Buscar propiedades" title="Buscar propiedades"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.3 4.3"/></svg></a></li>
+        <li><a class="pie-social" href="mailto:{{correo}}" aria-label="Correo" title="Correo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+        <li><a class="pie-social" href="https://www.instagram.com/casa_a_la_vista_inmobiliaria/" rel="noopener noreferrer" target="_blank" aria-label="Instagram de Casa a la Vista" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.6h.01"/></svg></a></li>
+        <li><a class="pie-social" href="https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/" rel="noopener noreferrer" target="_blank" aria-label="Facebook de Casa a la Vista" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+      </ul>
     </div>
     <div class="pie-legal">
       <p class="pie-legal__credito"><img class="pie-legal__logo" src="./assets/img/favicon.svg" alt="" width="22" height="22">&copy; {{anio}} {{marca.nombre}}</p>
