@@ -94,7 +94,7 @@ test('sin web/index.html genera una portada con marcador cuando no hay fotos', a
     const sitio = join(raiz, 'sitio');
     await generar({ raiz, destino: sitio });
     const index = await readFile(join(sitio, 'index.html'), 'utf8');
-    assert.match(index, /Foto de demostración/);
+    assert.match(index, /Sin foto/);
     assert.match(index, /class="foto-vacia"/);
     assert.doesNotMatch(index, /<img[^>]+src="[^"]*fotos\//i);
     const ficha = await readFile(join(sitio, 'inmueble', 'casa-uno-ref-001.html'), 'utf8');

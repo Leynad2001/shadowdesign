@@ -6,7 +6,7 @@ const BASE_COMPARAR = '../../comparar.html';
 
 export function textoComparacion(cantidad) {
   const numero = Math.max(0, Number(cantidad) || 0);
-  return numero === 1 ? '1 inmueble en comparación' : `${numero} inmuebles en comparación`;
+  return numero === 1 ? '1 propiedad en comparación' : `${numero} propiedades en comparación`;
 }
 
 /** URL absoluta del comparador; funciona en la raíz y en /inmueble o /barrio. */
@@ -25,7 +25,7 @@ function crearBarra() {
   barra.id = 'barra-comparar';
   barra.className = 'barra-comparar';
   barra.setAttribute('role', 'region');
-  barra.setAttribute('aria-label', 'Inmuebles en comparación');
+  barra.setAttribute('aria-label', 'Propiedades en comparación');
   barra.hidden = true;
   barra.innerHTML = '<span class="barra-comparar__texto" role="status" aria-live="polite"></span>'
     + `<a class="btn" id="barra-comparar-ir" href="${urlComparacion([])}">Ver comparación</a>`
@@ -55,7 +55,7 @@ export function actualizarBarraComparar(almacen = globalThis.localStorage) {
   const enlace = barra.querySelector('#barra-comparar-ir');
   if (enlace) {
     enlace.href = urlComparacion(lista);
-    enlace.setAttribute('aria-label', `Ver comparación de ${lista.length} inmueble${lista.length === 1 ? '' : 's'}`);
+    enlace.setAttribute('aria-label', `Ver comparación de ${lista.length === 1 ? '1 propiedad' : `${lista.length} propiedades`}`);
   }
 
   return lista;

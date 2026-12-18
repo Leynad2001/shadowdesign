@@ -16,13 +16,6 @@ const DIAS_NUEVO = 30;
 
 const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
 
-function mostrarAvisoDemo() {
-  const aviso = document.getElementById('aviso-demo');
-  if (aviso && inmuebles.some((inmueble) => inmueble.demo === true)) {
-    aviso.hidden = false;
-  }
-}
-
 function rellenarMunicipios() {
   const select = document.getElementById('b-municipio');
   if (!select) return;
@@ -92,7 +85,7 @@ function pintarNuevos(evitar = []) {
 }
 
 function textoCuenta(cuantos) {
-  return cuantos === 1 ? '1 inmueble' : `${cuantos} inmuebles`;
+  return cuantos === 1 ? '1 propiedad' : `${cuantos} propiedades`;
 }
 
 function visiblesAlInicio() {
@@ -243,13 +236,12 @@ function pintarMunicipios() {
   const conteo = document.getElementById('conteo-zonas');
   if (conteo) {
     conteo.textContent = conStock.length === 1
-      ? '1 municipio con inmuebles disponibles'
-      : `${conStock.length} municipios con inmuebles disponibles`;
+      ? '1 municipio con propiedades disponibles'
+      : `${conStock.length} municipios con propiedades disponibles`;
   }
 }
 
 function iniciar() {
-  mostrarAvisoDemo();
   rellenarMunicipios();
   cifras();
   montarReel({ datos: inmuebles });
@@ -350,7 +342,7 @@ function pintarListados() {
   contenedor.innerHTML = grupos.map((grupo) => {
     const total = vivas.filter((i) => grupo.tipos.includes(String(i.tipo || '').toLowerCase())).length;
     if (total === 0) return '';
-    const nota = total === 1 ? '1 inmueble publicado' : `${total} inmuebles publicados`;
+    const nota = total === 1 ? '1 propiedad publicada' : `${total} propiedades publicadas`;
     return `<a class="listado" href="./catalogo.html?tipo=${escaparAtributo(grupo.enlace)}">
       <span class="listado__num">${total}</span>
       <span class="listado__tipo">${escaparHtml(grupo.nombre)}</span>
@@ -393,7 +385,7 @@ function pintarBarrios() {
       : `./catalogo.html?municipio=${escaparAtributo(encodeURIComponent(barrio.municipio))}&zona=${escaparAtributo(encodeURIComponent(barrio.nombre))}`;
     const foto = `./assets/img/municipios/${escaparAtributo(fotoMunicipio(barrio.municipio))}`;
     const cuenta = cuantos > 0
-      ? `<span class="barrio-tarjeta__cuenta">${cuantos === 1 ? '1 inmueble' : `${cuantos} inmuebles`}</span>`
+      ? `<span class="barrio-tarjeta__cuenta">${cuantos === 1 ? '1 propiedad' : `${cuantos} propiedades`}</span>`
       : '<span class="barrio-tarjeta__cuenta barrio-tarjeta__cuenta--vacia">Ver en el catálogo</span>';
     return `<a class="barrio-tarjeta" href="${href}">
       <span class="barrio-tarjeta__foto"><img src="${foto}" alt="Vista de ${escaparAtributo(barrio.municipio)}, La Habana" loading="lazy" width="800" height="600"></span>

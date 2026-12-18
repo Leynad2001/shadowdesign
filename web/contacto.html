@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto | {{marca.nombre}}</title>
-  <meta name="description" content="WhatsApp, correo, redes y un formulario que abre WhatsApp en Casa a la Vista. Consultas sobre inmuebles en venta y alquiler en La Habana.">
+  <meta name="description" content="WhatsApp, correo, redes y un formulario que abre WhatsApp en Casa a la Vista. Consultas sobre propiedades en venta y alquiler en La Habana.">
   <meta name="robots" content="index,follow">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,7 +52,7 @@
         <div class="hero__texto">
           <p class="antetitulo antetitulo--claro">Hablemos</p>
           <h1 id="titulo-contacto">Contacto</h1>
-          <p class="hero__entrada">Le atiende Laura Patiño, gestora de Casa a la Vista. Cuéntenos qué inmueble le interesa o qué duda tiene: del otro lado hay una persona.</p>
+          <p class="hero__entrada">Le atiende Laura Patiño, gestora de Casa a la Vista. Cuéntenos qué propiedad le interesa o qué duda tiene: le responderemos personalmente.</p>
         </div>
       </div>
     </section>
@@ -63,12 +63,12 @@
           <p class="antetitulo">Atención personal</p>
           <h2 id="h-contacto-directo">Escríbanos por la vía que prefiera</h2>
           <p>Para una consulta rápida, WhatsApp. Para documentos, propuestas o consultas largas, correo. También puede llamarnos o visitarnos con cita previa.</p>
-          <a class="contacto-wa" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20inmueble" rel="noopener noreferrer" target="_blank">
+          <a class="contacto-wa" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20propiedad" rel="noopener noreferrer" target="_blank">
             <span class="contacto-wa__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>
             <span class="contacto-wa__texto">
               <span class="contacto-wa__rotulo">WhatsApp · la vía más rápida</span>
               <strong class="contacto-wa__valor">{{telefono}}</strong>
-              <span class="contacto-wa__nota">Consultas, visitas y seguimiento. Si escribe por un inmueble, indique la referencia (por ejemplo, 005).</span>
+              <span class="contacto-wa__nota">Consultas, visitas y seguimiento. Si escribe por una propiedad, indique la referencia (por ejemplo, 005).</span>
             </span>
             <span class="contacto-wa__flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
@@ -84,7 +84,7 @@
 
         <ul class="contacto-iconos" aria-label="Otras vías de contacto">
           <li>
-            <a class="contacto-icono" href="https://wa.me/{{whatsapp}}?text=Hola%20Laura%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20inmueble" rel="noopener noreferrer" target="_blank" aria-label="Escribir a Laura Patiño, gestora, por WhatsApp al {{telefono}}">
+            <a class="contacto-icono" href="https://wa.me/{{whatsapp}}?text=Hola%20Laura%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20propiedad" rel="noopener noreferrer" target="_blank" aria-label="Escribir a Laura Patiño, gestora, por WhatsApp al {{telefono}}">
               <span class="contacto-icono__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
               <span class="contacto-icono__texto"><span class="contacto-icono__rotulo">Laura Patiño</span><span class="contacto-icono__valor">Gestora · WhatsApp</span></span>
             </a>
@@ -128,7 +128,7 @@
           <h2 id="h-escribanos">Cuéntenos qué necesita</h2>
           <p>Complete los campos y se abrirá WhatsApp con el mensaje ya escrito; usted decide si lo envía. No se guarda nada en el sitio.</p>
           <ul class="contacto-formulario__lista">
-            <li>Si pregunta por un inmueble, indique la referencia o la zona.</li>
+            <li>Si pregunta por una propiedad, indique la referencia o la zona.</li>
             <li>¿Prefiere correo? Escriba a <a href="mailto:{{correo}}">{{correo}}</a> o llame al <a href="https://wa.me/{{telefono2Digitos}}">{{telefono2}}</a>.</li>
           </ul>
         </div>
@@ -145,7 +145,7 @@
                 <option value="Quiero comprar">Quiero comprar</option>
                 <option value="Quiero vender">Quiero vender</option>
                 <option value="Quiero alquilar">Quiero alquilar</option>
-                <option value="Visitar un inmueble">Visitar un inmueble</option>
+                <option value="Visitar una propiedad">Visitar una propiedad</option>
               </select>
             </div>
           </div>
@@ -161,7 +161,7 @@
           </div>
           <div class="contacto-campo">
             <label for="contacto-mensaje">Mensaje</label>
-            <textarea id="contacto-mensaje" name="mensaje" rows="5" maxlength="800" required placeholder="Cuéntenos qué inmueble le interesa o qué necesita."></textarea>
+            <textarea id="contacto-mensaje" name="mensaje" rows="5" maxlength="800" required placeholder="Cuéntenos qué propiedad le interesa o qué necesita."></textarea>
           </div>
           <div class="contacto-form__pie">
             <button class="btn btn-whatsapp contacto-form__boton" type="submit">
@@ -183,7 +183,7 @@
         <div class="contacto-faq__lista">
           <details class="contacto-faq__item">
             <summary>¿Cómo agendo una visita?</summary>
-            <p>Escríbanos por WhatsApp con la referencia o la zona del inmueble. Coordinamos día y hora con el propietario y le confirmamos la cita. La dirección exacta se comparte cuando la visita queda confirmada.</p>
+            <p>Escríbanos por WhatsApp con la referencia o la zona de la propiedad. Coordinamos día y hora con el propietario y le confirmamos la cita. La dirección exacta se comparte cuando la visita queda confirmada.</p>
           </details>
           <details class="contacto-faq__item">
             <summary>¿Por qué no aparece la dirección exacta?</summary>
@@ -191,7 +191,7 @@
           </details>
           <details class="contacto-faq__item">
             <summary>¿Los precios están en dólares?</summary>
-            <p>Sí. Los precios publicados están en USD. Si necesita aclarar qué incluye el precio de un inmueble, pregúntenos por WhatsApp.</p>
+            <p>Sí. Los precios publicados están en USD. Si necesita aclarar qué incluye el precio de una propiedad, pregúntenos por WhatsApp.</p>
           </details>
           <details class="contacto-faq__item">
             <summary>¿Atienden fuera del horario?</summary>
@@ -215,7 +215,7 @@
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -228,7 +228,7 @@
         </picture>
         <p>{{eslogan}}</p>
         <p>{{bio}}</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -262,7 +262,7 @@
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+          <li><a href="./comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>

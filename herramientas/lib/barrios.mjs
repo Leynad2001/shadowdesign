@@ -86,7 +86,7 @@ function enlacesMunicipios(inmuebles = []) {
 export function paginaBarrio({ barrio, barrios = [], config = {}, inmuebles = [] }) {
   const base = String(config.sitio || '').replace(/\/+$/, '');
   const url = `${base}/barrio/${barrio.slug}.html`;
-  const descripcion = `${barrio.total} ${barrio.total === 1 ? 'inmueble' : 'inmuebles'} en ${barrio.nombre}, La Habana. Casas y apartamentos en venta y alquiler, precios en USD.`;
+  const descripcion = `${barrio.total} ${barrio.total === 1 ? 'propiedad' : 'propiedades'} en ${barrio.nombre}, La Habana. Casas y apartamentos en venta y alquiler, precios en USD.`;
   const intro = introDe(barrio.nombre);
   const whatsapp = String(config.whatsapp || '');
   const anio = new Date().getFullYear();
@@ -105,11 +105,11 @@ export function paginaBarrio({ barrio, barrios = [], config = {}, inmuebles = []
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inmuebles en ${escaparHtml(barrio.nombre)} — venta y alquiler | ${escaparHtml(marca)}</title>
+  <title>Propiedades en ${escaparHtml(barrio.nombre)} — venta y alquiler | ${escaparHtml(marca)}</title>
   <meta name="description" content="${escaparAtributo(descripcion)}">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Inmuebles en ${escaparAtributo(barrio.nombre)} | ${escaparAtributo(marca)}">
+  <meta property="og:title" content="Propiedades en ${escaparAtributo(barrio.nombre)} | ${escaparAtributo(marca)}">
   <meta property="og:description" content="${escaparAtributo(descripcion)}">
   <meta property="og:url" content="${escaparAtributo(url)}">
   <link rel="canonical" href="${escaparAtributo(url)}">
@@ -157,11 +157,11 @@ export function paginaBarrio({ barrio, barrios = [], config = {}, inmuebles = []
 
     <section class="barrio-hero">
       <div class="contenedor">
-        <p class="antetitulo">Inmuebles por barrio</p>
+        <p class="antetitulo">Propiedades por barrio</p>
         <h1>${escaparHtml(barrio.nombre)}</h1>
         ${lemaDe(barrio.nombre) ? `<p class="barrio-hero__lema">${escaparHtml(lemaDe(barrio.nombre))}</p>` : ''}
         ${intro ? `<p class="barrio-hero__intro">${escaparHtml(intro)}</p>` : ''}
-        <p class="barrio-hero__cuenta">${barrio.total} ${barrio.total === 1 ? 'inmueble publicado' : 'inmuebles publicados'}${municipio ? ` · Municipio ${escaparHtml(municipio)}` : ''} · <a href="../catalogo.html?zona=${encodeURIComponent(barrio.nombre)}">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta">${barrio.total} ${barrio.total === 1 ? 'propiedad publicada' : 'propiedades publicadas'}${municipio ? ` · Municipio ${escaparHtml(municipio)}` : ''} · <a href="../catalogo.html?zona=${encodeURIComponent(barrio.nombre)}">ver en el catálogo</a></p>
       </div>
     </section>
 
@@ -200,7 +200,7 @@ ${tarjetas}
         </div>
         <div class="pie-cta__botones">
           <a class="btn btn-claro" href="https://wa.me/${escaparAtributo(whatsapp)}">Escribir por WhatsApp</a>
-          <a class="btn btn-linea" href="../catalogo.html">Ver inmuebles</a>
+          <a class="btn btn-linea" href="../catalogo.html">Ver propiedades</a>
         </div>
       </div>
     </div>
@@ -213,7 +213,7 @@ ${tarjetas}
           </picture>
           <p>${escaparHtml(String(config.eslogan || 'Tu hogar en manos seguras. Confianza que abre puertas'))}</p>
           <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
-          <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+          <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
         </div>
         <div>
           <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -236,7 +236,7 @@ ${tarjetas}
             <li><a href="../catalogo.html?operacion=venta">En venta</a></li>
             <li><a href="../catalogo.html?operacion=alquiler">En alquiler</a></li>
             <li><a href="../catalogo.html?tipo=local">Locales y oficinas</a></li>
-            <li><a href="../comparar.html">Comparar inmuebles</a></li>
+            <li><a href="../comparar.html">Comparar propiedades</a></li>
           </ul>
         </div>
         <div>

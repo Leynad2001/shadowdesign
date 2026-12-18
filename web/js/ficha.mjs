@@ -154,7 +154,7 @@ export function iniciarFicha() {
       const cuando = [dia, hora].filter(Boolean).join(' a las ');
       const mensaje = [
         `Hola, soy ${nombre || 'un interesado'}.`,
-        `Quisiera visitar el inmueble con ID ${id} (${titulo}).`,
+        `Quisiera visitar la propiedad con ID ${id} (${titulo}).`,
         cuando ? `Me viene bien el ${cuando}.` : '¿Qué día y hora le vienen bien?',
         'Entiendo que la visita se acuerda con el propietario.'
       ].join(' ');

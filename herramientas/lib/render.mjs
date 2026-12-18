@@ -87,7 +87,7 @@ function bloqueFotos(inmueble, config) {
       <img src="${ruta(variante640(f))}" alt="" loading="lazy" width="640" height="480">
     </button>`).join('');
   const galeria = `
-    <div class="galeria-principal" data-galeria data-total="${fotos.length}" data-fotos='${escaparAtributo(lista)}' data-fotos-640='${escaparAtributo(lista640)}' role="group" aria-label="Fotos del inmueble" tabindex="0">
+    <div class="galeria-principal" data-galeria data-total="${fotos.length}" data-fotos='${escaparAtributo(lista)}' data-fotos-640='${escaparAtributo(lista640)}' role="group" aria-label="Fotos de la propiedad" tabindex="0">
       <picture>
         <source media="(max-width: 620px)" srcset="${ruta(principal640)}">
         <img src="${ruta(fotos[0])}" srcset="${ruta(principal640)} 640w, ${ruta(fotos[0])} 1200w" sizes="(max-width: 620px) 92vw, 960px" alt="${escaparAtributo(inmueble.titulo)} - foto 1" data-galeria-img decoding="async">
@@ -150,9 +150,9 @@ function bloqueMultimedia(inmueble) {
     const youtube = idYouTube(video);
     const vimeo = youtube ? '' : idVimeo(video);
     if (youtube) {
-      piezas.push(`<figure class="ficha-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube)}?rel=0" title="Video del inmueble" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`);
+      piezas.push(`<figure class="ficha-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube)}?rel=0" title="Video de la propiedad" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`);
     } else if (vimeo) {
-      piezas.push(`<figure class="ficha-video"><iframe src="https://player.vimeo.com/video/${encodeURIComponent(vimeo)}" title="Video del inmueble" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`);
+      piezas.push(`<figure class="ficha-video"><iframe src="https://player.vimeo.com/video/${encodeURIComponent(vimeo)}" title="Video de la propiedad" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`);
     } else if (/\.(mp4|webm|ogv)$/i.test(video.pathname)) {
       piezas.push(`<figure class="ficha-video"><video controls preload="metadata" playsinline src="${escaparAtributo(video.href)}"></video></figure>`);
     } else {
@@ -161,7 +161,7 @@ function bloqueMultimedia(inmueble) {
   }
   if (plano) {
     if (/\.(jpe?g|png|webp|gif|avif)$/i.test(plano.pathname)) {
-      piezas.push(`<figure class="ficha-plano"><a href="${escaparAtributo(plano.href)}" target="_blank" rel="noopener noreferrer"><img src="${escaparAtributo(plano.href)}" alt="Plano de ${escaparAtributo(inmueble.titulo || 'el inmueble')}" loading="lazy" decoding="async"></a><figcaption>Ver plano en tamaño completo</figcaption></figure>`);
+      piezas.push(`<figure class="ficha-plano"><a href="${escaparAtributo(plano.href)}" target="_blank" rel="noopener noreferrer"><img src="${escaparAtributo(plano.href)}" alt="Plano de ${escaparAtributo(inmueble.titulo || 'la propiedad')}" loading="lazy" decoding="async"></a><figcaption>Ver plano en tamaño completo</figcaption></figure>`);
     } else {
       piezas.push(`<a class="ficha-recurso" href="${escaparAtributo(plano.href)}" target="_blank" rel="noopener noreferrer">Ver plano <span aria-hidden="true">↗</span></a>`);
     }
@@ -277,7 +277,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
   const urlPagina = urlAbsoluta(sitio, paginaRuta);
   const fotosInfo = bloqueFotos(inmueble, config);
   const precio = formatearPrecio(inmueble.precio);
-  const mensaje = `Hola, me interesa el inmueble con ID ${idPublico(inmueble.ref)} (${inmueble.titulo || ''}, ${inmueble.zona || ''}). ¿Sigue disponible?`;
+  const mensaje = `Hola, me interesa la propiedad con ID ${idPublico(inmueble.ref)} (${inmueble.titulo || ''}, ${inmueble.zona || ''}). ¿Sigue disponible?`;
   const waUrl = `https://wa.me/${encodeURIComponent(String(config.whatsapp || ''))}?text=${encodeURIComponent(mensaje)}`;
   const domain = extraerDominio(sitio);
   const jsonLdPagina = jsonLdFicha(inmueble, config, urlPagina, fotosInfo.ogImage);
@@ -358,10 +358,6 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
           <p class="nota-servicios">En La Habana los apagones son parte del día a día: el dato de electricidad dice cómo se comporta la zona, no una garantía.</p>
         </section>`;
 
-  const demoBanner = inmueble.demo === true
-    ? `<div class="aviso-demo" role="note">Contenido de demostración. Este inmueble es ficticio.</div>`
-    : '';
-
   const ogImageTag = fotosInfo.ogImage
     ? `<meta property="og:image" content="${escaparAtributo(fotosInfo.ogImage)}">`
     : '';
@@ -371,12 +367,12 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escaparHtml(inmueble.titulo || 'Inmueble')} — ${escaparHtml(inmueble.zona || '')} | ${escaparHtml(config.marca?.nombre || 'Inmobiliaria')}</title>
+  <title>${escaparHtml(inmueble.titulo || 'Propiedad')} — ${escaparHtml(inmueble.zona || '')} | ${escaparHtml(config.marca?.nombre || 'Inmobiliaria')}</title>
   <meta name="description" content="${escaparAtributo((inmueble.descripcion || '').slice(0, 160))}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${escaparAtributo(urlPagina)}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${escaparAtributo(inmueble.titulo || 'Inmueble')}">
+  <meta property="og:title" content="${escaparAtributo(inmueble.titulo || 'Propiedad')}">
   <meta property="og:description" content="${escaparAtributo((inmueble.descripcion || '').slice(0, 200))}">
   <meta property="og:url" content="${escaparAtributo(urlPagina)}">
   ${ogImageTag}
@@ -395,7 +391,6 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
   ${jsonLdPagina}
 </head>
 <body>
-  ${demoBanner}
   ${cintaNuevos(otros, '../')}
   <header class="sitio-cabecera">
     <a class="marca" href="../index.html">
@@ -439,7 +434,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
     </div>
     <div class="ficha-rejilla">
       <div>
-        <section class="ficha-galeria" data-reveal aria-label="Fotos del inmueble">
+        <section class="ficha-galeria" data-reveal aria-label="Fotos de la propiedad">
           ${fotosInfo.galeria}
         </section>
         <section class="ficha-descripcion" data-reveal aria-label="Descripción">
@@ -449,7 +444,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
         ${multimedia}
       </div>
       <aside class="ficha-lateral">
-        <section class="ficha-datos" data-reveal aria-label="Datos del inmueble">
+        <section class="ficha-datos" data-reveal aria-label="Datos de la propiedad">
           <h2>Datos</h2>
           <table class="tabla-datos">
             <tbody>
@@ -506,7 +501,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/${escaparAtributo(String(config.whatsapp || ''))}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="../catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="../catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -519,7 +514,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
         </picture>
         <p>${escaparHtml(String(config.eslogan || 'Tu hogar en manos seguras. Confianza que abre puertas'))}</p>
         <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -553,7 +548,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
           <li><a href="../catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="../catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="../catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="../comparar.html">Comparar inmuebles</a></li>
+          <li><a href="../comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>
@@ -636,9 +631,9 @@ export function cintaNuevos(inmuebles = [], prefijo = '') {
 
   let texto;
   if (municipios.length === 2) {
-    texto = `Nuevos inmuebles en ${nombreMunicipio(municipios[0])} y ${nombreMunicipio(municipios[1])}`;
+    texto = `Nuevas propiedades en ${nombreMunicipio(municipios[0])} y ${nombreMunicipio(municipios[1])}`;
   } else if (municipios.length === 1) {
-    texto = `Nuevo inmueble en ${nombreMunicipio(municipios[0])}`;
+    texto = `Nueva propiedad en ${nombreMunicipio(municipios[0])}`;
   } else {
     texto = 'Venta y alquiler en La Habana · Precios en USD';
   }

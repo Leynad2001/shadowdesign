@@ -14,15 +14,15 @@ test('digitosWhatsApp deja solo números', () => {
 test('mensajeContacto arma el texto completo con todos los campos', () => {
   const texto = mensajeContacto({
     nombre: '  Ana   María ',
-    motivo: 'Visitar un inmueble',
+    motivo: 'Visitar una propiedad',
     contacto: 'ana@example.cu',
     inmueble: 'REF-005',
     mensaje: 'Me interesa la casa de la foto. ¿Se puede ver el sábado?'
   });
   assert.equal(texto, [
     'Hola, soy Ana María.',
-    'Motivo: Visitar un inmueble.',
-    'Inmueble: REF-005.',
+    'Motivo: Visitar una propiedad.',
+    'Propiedad: REF-005.',
     'Puede responderme en: ana@example.cu.',
     '',
     'Me interesa la casa de la foto. ¿Se puede ver el sábado?'

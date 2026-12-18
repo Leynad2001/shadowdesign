@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{marca.nombre}} — Casas y apartamentos en venta y alquiler en La Habana</title>
-  <meta name="description" content="Inmuebles en venta y alquiler en La Habana. Busca por zona, tipo y precio, mira las fotos y escribe por WhatsApp. Precios en USD.">
+  <meta name="description" content="Propiedades en venta y alquiler en La Habana. Busca por zona, tipo y precio, mira las fotos y escribe por WhatsApp. Precios en USD.">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{marca.nombre}} — Inmuebles en La Habana">
+  <meta property="og:title" content="{{marca.nombre}} — Propiedades en La Habana">
   <meta property="og:description" content="Casas y apartamentos en venta y alquiler. Filtra por zona, tipo y precio.">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,7 +67,7 @@
         </button>
 
 
-        <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar inmuebles">
+        <form class="buscador" id="buscador-principal" action="./catalogo.html" method="get" role="search" aria-label="Buscar propiedades">
           <label for="b-municipio">Municipios
             <select id="b-municipio" name="municipio">
               <option value="">Todos los municipios</option>
@@ -107,7 +107,7 @@
         </form>
 
         <ul class="hero__cifras">
-          <li><strong id="cifra-inmuebles">0</strong><span>Inmuebles</span></li>
+          <li><strong id="cifra-inmuebles">0</strong><span>Propiedades</span></li>
           <li><strong id="cifra-zonas">0</strong><span>Zonas</span></li>
           <li><strong id="cifra-venta">0</strong><span>En venta</span></li>
           <li><strong id="cifra-alquiler">0</strong><span>En alquiler</span></li>
@@ -153,7 +153,7 @@
         <div class="titulo-seccion" data-reveal>
           <div>
             <p class="antetitulo">Una muestra de lo que hay</p>
-            <h2 id="titulo-nuevos">Inmuebles disponibles</h2>
+            <h2 id="titulo-nuevos">Propiedades disponibles</h2>
           </div>
           <a href="./catalogo.html">Ver todos</a>
         </div>
@@ -177,16 +177,16 @@
               <svg class="mapa__lienzo" id="mapa-habana" role="img" aria-label="Mapa de los municipios de La Habana"></svg>
               <div class="mapa__leyenda" aria-label="Leyenda del mapa">
                 <span class="mapa__leyenda-titulo">Leyenda</span>
-                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--con" aria-hidden="true"></span>Con inmuebles</span>
-                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--off" aria-hidden="true"></span>Sin inmuebles</span>
-                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--num" aria-hidden="true">3</span>Número de inmuebles</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--con" aria-hidden="true"></span>Con propiedades</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--off" aria-hidden="true"></span>Sin propiedades</span>
+                <span class="mapa__leyenda-item"><span class="mapa__muestra mapa__muestra--num" aria-hidden="true">3</span>Número de propiedades</span>
               </div>
               <button type="button" class="mapa__maximizar" id="mapa-maximizar" aria-pressed="false" aria-label="Maximizar el mapa">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span class="mapa__maximizar-texto">Maximizar</span>
               </button>
             </div>
-            <p class="mapa__nota">Pulse un municipio con inmuebles para ver sus propiedades. El número indica cuántos inmuebles tiene cada uno; los municipios en gris no tienen propiedades publicadas por ahora. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
+            <p class="mapa__nota">Pulse un municipio con propiedades para ver sus fichas. El número indica cuántas propiedades tiene cada uno; los municipios en gris no tienen propiedades publicadas por ahora. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
           </div>
           <div class="municipios-reel" id="zonas-lista" role="region" aria-label="Municipios con propiedades publicadas" tabindex="0"></div>
         </div>
@@ -200,10 +200,10 @@
             <p class="antetitulo">Zona por zona</p>
             <h2 id="titulo-barrios">Barrios de La Habana</h2>
           </div>
-          <a href="./catalogo.html">Ver todos los inmuebles</a>
+          <a href="./catalogo.html">Ver todas las propiedades</a>
         </div>
         <div class="barrios-chips" id="barrios-chips" data-reveal></div>
-        <p class="barrios-nota">Un barrio representativo de cada municipio con inmuebles disponibles. Para ver todos, filtre por barrio en el <a href="./catalogo.html">catálogo</a>.</p>
+        <p class="barrios-nota">Un barrio representativo de cada municipio con propiedades disponibles. Para ver todos, filtre por barrio en el <a href="./catalogo.html">catálogo</a>.</p>
         <button class="ver-mas" type="button" id="barrios-ver-mas" aria-controls="barrios-chips" aria-expanded="false" hidden>Ver los barrios restantes</button>
       </div>
     </section>
@@ -215,7 +215,7 @@
             <p class="antetitulo">Casa a la Vista</p>
             <h2 id="titulo-servicios">Nuestros servicios</h2>
             <p>No le entregamos una lista de casas y desaparecemos: le acompañamos en todo el proceso, desde la primera búsqueda hasta la decisión.</p>
-            <p>Qué incluye: catálogo con precio, metros y zona; consulta directa por WhatsApp con la referencia del inmueble; visita coordinada con el propietario; y la dirección exacta solo cuando la visita está confirmada. Sin comisiones escondidas ni letra pequeña.</p>
+            <p>Qué incluye: catálogo con precio, metros y zona; consulta directa por WhatsApp con la referencia de la propiedad; visita coordinada con el propietario; y la dirección exacta solo cuando la visita está confirmada. Sin comisiones escondidas ni letra pequeña.</p>
             <p class="servicios-enlace"><a class="btn btn-secundario" href="./quienes-somos.html">Conozca más sobre nosotros</a></p>
           </div>
           <figure class="quienes-logo">
@@ -250,7 +250,7 @@
               <div class="paso__caja" id="paso-busque">
                 <h3>Busque</h3>
                 <p>Filtre por municipio, zona, tipo y precio hasta dar con lo que busca.</p>
-                <a class="paso__mas" href="./catalogo.html">Ver inmuebles <span aria-hidden="true">→</span></a>
+                <a class="paso__mas" href="./catalogo.html">Ver propiedades <span aria-hidden="true">→</span></a>
               </div>
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-busque" aria-label="Mostrar el paso Busque"></button>
             </li>
@@ -261,7 +261,7 @@
               <span class="paso__vertical">Pregunte</span>
               <div class="paso__caja" id="paso-pregunte">
                 <h3>Pregunte</h3>
-                <p>Escriba por WhatsApp con el ID del inmueble. Le responde la misma persona que conoce la casa.</p>
+                <p>Escriba por WhatsApp con el ID de la propiedad. Le responde la misma persona que conoce la casa.</p>
                 <a class="paso__mas" href="https://wa.me/{{whatsapp}}">Escribir <span aria-hidden="true">→</span></a>
               </div>
               <button class="paso__boton" type="button" aria-expanded="false" aria-controls="paso-pregunte" aria-label="Mostrar el paso Pregunte"></button>
@@ -301,7 +301,7 @@
           <div class="propietarios-texto">
             <p class="antetitulo">¿Quiere vender o alquilar?</p>
             <h2 id="titulo-propietarios">Su casa, en buenas manos</h2>
-            <p class="propietarios-entrada">Si está pensando en vender o alquilar su inmueble, le acompañamos con el mismo cuidado que ponemos en cada visita. Primero conversamos, después visitamos y valoramos, y solo publicamos cuando usted lo decida.</p>
+            <p class="propietarios-entrada">Si está pensando en vender o alquilar su propiedad, le acompañamos con el mismo cuidado que ponemos en cada visita. Primero conversamos, después visitamos y valoramos, y solo publicamos cuando usted lo decida.</p>
             <ol class="propietarios-pasos">
               <li>
                 <span class="propietarios-num" aria-hidden="true">01</span>
@@ -314,7 +314,7 @@
                 <span class="propietarios-num" aria-hidden="true">02</span>
                 <div>
                   <h3>Visitamos y valoramos</h3>
-                  <p>Acordamos una visita al inmueble para conocerlo, revisar su estado y proponerle un precio realista según la zona y el mercado.</p>
+                  <p>Acordamos una visita a la propiedad para conocerla, revisar su estado y proponerle un precio realista según la zona y el mercado.</p>
                 </div>
               </li>
               <li>
@@ -329,7 +329,7 @@
               <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}?text=Hola%2C%20quiero%20vender%20o%20alquilar%20mi%20casa.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">Contar mi caso por WhatsApp</a>
               <a class="btn btn-linea" href="./contacto.html">Ver formas de contacto</a>
             </div>
-            <p class="propietarios-nota">Sin compromiso. No publicamos la dirección exacta de su inmueble.</p>
+            <p class="propietarios-nota">Sin compromiso. No publicamos la dirección exacta de su propiedad.</p>
           </div>
           <figure class="propietarios-foto">
             <img src="./assets/img/proceso/decidir-opt.jpg" alt="Dos personas cerrando un acuerdo en una mesa" width="1200" height="800" loading="lazy" decoding="async">
@@ -349,28 +349,24 @@
       <div class="faq-bloque" data-reveal>
         <div class="faq">
         <details>
-          <summary>¿Los precios son en dólares?</summary>
-          <p>Sí. Todos los precios se publican en USD, tanto en la venta como en el alquiler. En los alquileres el importe es mensual.</p>
+          <summary>¿Cómo agendo una visita?</summary>
+          <p>Escríbanos por WhatsApp con la referencia o la zona de la propiedad. Coordinamos día y hora con el propietario y le confirmamos la cita. La dirección exacta se comparte cuando la visita queda confirmada.</p>
         </details>
         <details>
-          <summary>¿Cómo pido una visita?</summary>
-          <p>Escriba por WhatsApp con el ID del inmueble (por ejemplo ID 001). La visita se acuerda con el propietario: entre los tres se fija el día y la hora, y se confirma antes de salir.</p>
+          <summary>¿Por qué no aparece la dirección exacta?</summary>
+          <p>Para proteger la privacidad de quien vende. En el catálogo indicamos municipio y barrio; la dirección exacta se entrega al confirmar la visita.</p>
         </details>
         <details>
-          <summary>¿Se publica la dirección exacta?</summary>
-          <p>No. En la web aparece la zona y el municipio; la dirección se da cuando la visita está confirmada, para proteger a quien vive en la casa.</p>
+          <summary>¿Los precios están en dólares?</summary>
+          <p>Sí. Los precios publicados están en USD. Si necesita aclarar qué incluye el precio de una propiedad, pregúntenos por WhatsApp.</p>
         </details>
         <details>
-          <summary>¿Qué significa que un inmueble esté reservado?</summary>
-          <p>Que hay una operación en marcha y no se están tomando nuevas visitas. Sigue visible para que sepa qué hay en el mercado, pero ya no se ofrece.</p>
+          <summary>¿Atienden fuera del horario?</summary>
+          <p>El horario es de lunes a sábado, de 9:00 a 18:00. Si escribe fuera de ese horario, le responderemos al abrir.</p>
         </details>
         <details>
-          <summary>¿Puedo preguntar desde fuera de Cuba?</summary>
-          <p>Sí. Se atiende por WhatsApp y se coordina con la persona que esté en La Habana para enseñar el inmueble.</p>
-        </details>
-        <details>
-          <summary>¿Cómo publico mi casa?</summary>
-          <p>Escríbanos por WhatsApp. Se revisan los datos, se toman las fotos y el inmueble se publica con su ID.</p>
+          <summary>¿Dónde está la información legal?</summary>
+          <p>El aviso legal, la privacidad y los créditos de fotos están en <a href="./legal.html#informacion-legal">Información legal</a>.</p>
         </details>
         </div>
         <figure class="faq-foto">
@@ -387,7 +383,7 @@
             <p class="antetitulo">Qué se puede encontrar</p>
             <h2 id="titulo-listados">Listados residenciales</h2>
           </div>
-          <a href="./catalogo.html">Ver todos los inmuebles</a>
+          <a href="./catalogo.html">Ver todas las propiedades</a>
         </div>
         <div class="listados" id="listados-lista" data-reveal></div>
       </div>
@@ -404,7 +400,7 @@
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -417,7 +413,7 @@
         </picture>
         <p>{{eslogan}}</p>
         <p>{{bio}}</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -451,7 +447,7 @@
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+          <li><a href="./comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>

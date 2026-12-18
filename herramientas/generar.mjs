@@ -87,7 +87,7 @@ function publicadosDe(inmuebles) {
 function fotoTarjeta(inmueble) {
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
   if (fotos.length === 0) {
-    return `<div class="foto-vacia">Foto de demostración<br><span class="foto-vacia-tipo">${escaparHtml(textoTipo(inmueble.tipo))}</span></div>`;
+    return `<div class="foto-vacia" aria-label="Sin foto">Sin foto<br><span class="foto-vacia-tipo">${escaparHtml(textoTipo(inmueble.tipo))}</span></div>`;
   }
   return `<img src="./fotos/${escaparHtml(inmueble.ref)}/${escaparHtml(variante640(fotos[0]))}" alt="${escaparHtml(inmueble.titulo)}">`;
 }
@@ -97,9 +97,6 @@ function fallbackHTML({ config, inmuebles, titulo, encabezado, introduccion }) {
     ? titulo
     : `${titulo} | ${config.marca?.nombre || 'Inmobiliaria'}`;
   const marca = escaparHtml(config.marca?.nombre || 'Inmobiliaria');
-  const demo = config.demo === true
-    ? '<p class="aviso-demo">Contenido de demostración. Los inmuebles son ficticios.</p>'
-    : '';
   const tarjetas = inmuebles.map((inmueble) => `
       <li class="tarjeta">
         ${fotoTarjeta(inmueble)}
@@ -120,7 +117,6 @@ function fallbackHTML({ config, inmuebles, titulo, encabezado, introduccion }) {
     header,main,footer{max-width:960px;margin:auto;padding:1rem}
     header{background:var(--marca,#1F3A5F);color:#fff}
     header a{color:inherit}
-    .aviso-demo{background:#fff3cd;color:#5c4500;padding:.75rem 1rem;margin:0}
     ul{list-style:none;padding:0;display:grid;gap:.75rem}
     .tarjeta{display:grid;gap:.25rem;background:#fff;padding:1rem;border:1px solid #d8dbe0}
     .tarjeta a{font-weight:700;color:var(--marca,#1F3A5F)}
@@ -130,7 +126,6 @@ function fallbackHTML({ config, inmuebles, titulo, encabezado, introduccion }) {
   </style>
 </head>
 <body>
-  ${demo}
   <header><a href="./index.html">${marca}</a></header>
   <main>
     <h1>${escaparHtml(encabezado)}</h1>
@@ -203,8 +198,8 @@ export async function generar({ raiz, destino }) {
       config,
       inmuebles: publicados,
       titulo: config.marca?.nombre || 'Inmobiliaria',
-      encabezado: 'Inmuebles en venta y alquiler',
-      introduccion: 'Catálogo de inmuebles en La Habana.'
+      encabezado: 'Propiedades en venta y alquiler',
+      introduccion: 'Catálogo de propiedades en La Habana.'
     })
   );
   await writeFile(join(destino, 'index.html'),
@@ -217,8 +212,8 @@ export async function generar({ raiz, destino }) {
       config,
       inmuebles: publicados,
       titulo: `Catálogo | ${config.marca?.nombre || 'Inmobiliaria'}`,
-      encabezado: 'Catálogo de inmuebles',
-      introduccion: 'Todos los inmuebles disponibles y reservados.'
+      encabezado: 'Catálogo de propiedades',
+      introduccion: 'Todas las propiedades disponibles y reservadas.'
     })
   );
   await writeFile(join(destino, 'catalogo.html'),
@@ -244,8 +239,8 @@ export async function generar({ raiz, destino }) {
     () => fallbackHTML({
       config,
       inmuebles: publicados,
-      titulo: `Comparar inmuebles | ${config.marca?.nombre || 'Inmobiliaria'}`,
-      encabezado: 'Comparar inmuebles',
+      titulo: `Comparar propiedades | ${config.marca?.nombre || 'Inmobiliaria'}`,
+      encabezado: 'Comparar propiedades',
       introduccion: 'Hasta tres viviendas lado a lado.'
     })
   );

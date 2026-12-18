@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comparar inmuebles | {{marca.nombre}}</title>
-  <meta name="description" content="Compara hasta tres inmuebles de {{marca.nombre}} lado a lado: precio, zona, metros, cuartos y características.">
+  <title>Comparar propiedades | {{marca.nombre}}</title>
+  <meta name="description" content="Compara hasta tres propiedades de {{marca.nombre}} lado a lado: precio, zona, metros, cuartos y características.">
   <meta name="robots" content="index,follow">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,18 +43,18 @@
   <main>
     <div class="contenedor">
       <nav class="migas" aria-label="Ruta de navegación">
-        <a href="./index.html">Inicio</a> / <a href="./catalogo.html">Inmuebles</a> / <span>Comparar</span>
+        <a href="./index.html">Inicio</a> / <a href="./catalogo.html">Propiedades</a> / <span>Comparar</span>
       </nav>
 
       <div class="resultados__cabeza" data-reveal>
         <div>
-          <h1>Comparar inmuebles</h1>
+          <h1>Comparar propiedades</h1>
           <p>Hasta tres viviendas, lado a lado, con sus datos y su precio por metro cuadrado.</p>
         </div>
         <button class="btn btn-secundario" type="button" id="comparar-limpiar" hidden>Quitar selección</button>
       </div>
 
-      <p id="comparar-vacio" hidden>No hay inmuebles seleccionados. En el <a href="./catalogo.html">catálogo</a>, pulsa «Comparar» en las tarjetas que quieras enfrentar.</p>
+      <p id="comparar-vacio" hidden>No hay propiedades seleccionadas. En el <a href="./catalogo.html">catálogo</a>, pulsa «Comparar» en las tarjetas que quieras enfrentar.</p>
 
       <div class="comparar-envoltura" data-reveal>
         <table class="comparar-tabla" id="comparar-tabla"></table>
@@ -62,7 +62,7 @@
 
       <p class="comparar__nota" id="comparar-nota" data-reveal hidden><strong>Cómo se calcula el nivel.</strong> Es orientativo: suma hasta 35 puntos por los metros (200 m² o más), 20 por los cuartos (4 o más), 15 por los baños (3 o más) y hasta 30 por los extras (piscina, terraza, patio, jardín, parqueo, amueblado, cerca del mar…). Alto desde 70 puntos; medio, de 45 a 69; básico, por debajo de 45. No es una tasación ni un precio.</p>
 
-      <p class="nota-privacidad" data-reveal>La comparación se guarda solo en este navegador. Los datos vienen de la ficha de cada inmueble; si algo no cuadra, escríbenos por WhatsApp.</p>
+      <p class="nota-privacidad" data-reveal>La comparación se guarda solo en este navegador. Los datos vienen de la ficha de cada propiedad; si algo no cuadra, escríbenos por WhatsApp.</p>
     </div>
   </main>
 
@@ -75,7 +75,7 @@
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -88,7 +88,7 @@
         </picture>
         <p>{{eslogan}}</p>
         <p>{{bio}}</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -122,7 +122,7 @@
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+          <li><a href="./comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>

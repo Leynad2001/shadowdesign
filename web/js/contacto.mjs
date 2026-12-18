@@ -27,7 +27,7 @@ export function mensajeContacto(datos = {}) {
 
   const lineas = [`Hola, soy ${nombre || 'un visitante de la web'}.`];
   lineas.push(`Motivo: ${motivo}.`);
-  if (inmueble) lineas.push(`Inmueble: ${inmueble}.`);
+  if (inmueble) lineas.push(`Propiedad: ${inmueble}.`);
   if (contacto) lineas.push(`Puede responderme en: ${contacto}.`);
   if (mensaje) {
     lineas.push('');

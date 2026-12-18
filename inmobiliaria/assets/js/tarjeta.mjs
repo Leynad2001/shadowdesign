@@ -25,7 +25,7 @@ function resolverWhatsapp(valor) {
 }
 
 function urlWhatsapp(numero, inmueble = {}) {
-  const mensaje = `Hola, me interesa el inmueble con ID ${idPublico(inmueble.ref)} (${inmueble.titulo || ''}, ${inmueble.zona || ''}). ¿Sigue disponible?`;
+  const mensaje = `Hola, me interesa la propiedad con ID ${idPublico(inmueble.ref)} (${inmueble.titulo || ''}, ${inmueble.zona || ''}). ¿Sigue disponible?`;
   return `https://wa.me/${encodeURIComponent(String(numero))}?text=${encodeURIComponent(mensaje)}`;
 }
 
@@ -57,7 +57,7 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const numeroWhatsapp = resolverWhatsapp(opciones.whatsapp);
   const botonWhatsapp = numeroWhatsapp
     ? `
-  <a class="tarjeta__whatsapp" href="${escaparAtributo(urlWhatsapp(numeroWhatsapp, inmueble))}" target="_blank" rel="noopener noreferrer" aria-label="${escaparAtributo(`Preguntar por WhatsApp por ${inmueble.titulo || 'este inmueble'} (ID ${idPublico(ref)})`)}" title="Preguntar por WhatsApp">${SVG_WHATSAPP}</a>`
+  <a class="tarjeta__whatsapp" href="${escaparAtributo(urlWhatsapp(numeroWhatsapp, inmueble))}" target="_blank" rel="noopener noreferrer" aria-label="${escaparAtributo(`Preguntar por WhatsApp por ${inmueble.titulo || 'esta propiedad'} (ID ${idPublico(ref)})`)}" title="Preguntar por WhatsApp">${SVG_WHATSAPP}</a>`
     : '';
 
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';

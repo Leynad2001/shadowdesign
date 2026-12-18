@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa del sitio | {{marca.nombre}}</title>
-  <meta name="description" content="Todas las páginas y secciones de {{marca.nombre}}: catálogo, municipios, tipos de inmueble, información legal y contacto.">
+  <meta name="description" content="Todas las páginas y secciones de {{marca.nombre}}: catálogo, municipios, tipos de propiedad, información legal y contacto.">
   <meta name="robots" content="index,follow">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,7 @@
       <header class="legal__cabeza" data-reveal>
         <p class="antetitulo">Mapa del sitio</p>
         <h1>Todo el contenido, en un solo árbol</h1>
-        <p>La estructura completa de {{marca.nombre}}: de la portada a cada inmueble y a la letra pequeña.</p>
+        <p>La estructura completa de {{marca.nombre}}: de la portada a cada propiedad y a la letra pequeña.</p>
       </header>
 
       <nav class="arbol-sitio" data-reveal aria-label="Mapa del contenido">
@@ -53,7 +53,7 @@
           <li>
             <a href="./index.html">Inicio</a>
             <ul>
-              <li><a href="./index.html#titulo-hero">Buscador de inmuebles</a></li>
+              <li><a href="./index.html#titulo-hero">Buscador de propiedades</a></li>
               <li><a href="./index.html#seccion-visitadas">Las más buscadas</a></li>
               <li><a href="./index.html#seccion-nuevos">Recién añadidos</a></li>
               <li><a href="./index.html#municipios">La Habana, municipio por municipio</a></li>
@@ -63,7 +63,7 @@
             </ul>
           </li>
           <li>
-            <a href="./catalogo.html">Inmuebles</a>
+            <a href="./catalogo.html">Propiedades</a>
             <ul>
               <li><a href="./catalogo.html">Catálogo completo</a></li>
               <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
@@ -99,9 +99,9 @@
                 </ul>
               </li>
               <li>
-                <span>Fichas de inmuebles</span>
+                <span>Fichas de propiedades</span>
                 <ul id="lista-inmuebles">
-                  <li class="arbol-sitio__cargando">Cargando inmuebles…</li>
+                  <li class="arbol-sitio__cargando">Cargando propiedades…</li>
                 </ul>
               </li>
             </ul>
@@ -126,7 +126,7 @@
         </ul>
       </nav>
 
-      <p class="nota-ejemplo">Este mapa se actualiza solo: los inmuebles salen de la base de datos y los enlaces llevan al filtro ya puesto.</p>
+      <p class="nota-ejemplo">Este mapa se actualiza solo: las propiedades salen de la base de datos y los enlaces llevan al filtro ya puesto.</p>
     </article>
   </main>
 
@@ -139,7 +139,7 @@
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -152,7 +152,7 @@
         </picture>
         <p>{{eslogan}}</p>
         <p>{{bio}}</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -191,7 +191,7 @@
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+          <li><a href="./comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>

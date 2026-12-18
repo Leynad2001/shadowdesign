@@ -29,8 +29,8 @@ test('Open Graph lleva URL absoluta y foto', () => {
   assert.match(html, /property="og:image" content="https:\/\/ejemplo\.test\/inmobiliaria\/fotos\/REF-004\/01-640\.jpg"/);
 });
 
-test('un inmueble de demostración se anuncia como demostración', () => {
-  assert.match(fichaHTML(casa, config), /demostraci/i);
+test('una ficha de ejemplo no muestra avisos de demostración', () => {
+  assert.doesNotMatch(fichaHTML(casa, config), /demostraci|ficticio/i);
 });
 
 test('el sitemap excluye vendidos e incluye reservados', () => {
@@ -46,7 +46,7 @@ test('sin fotos no hay og:image ni img, pero sí un marcador accesible', () => {
   assert.doesNotMatch(html, /og:image/);
   assert.doesNotMatch(html, /<img[^>]+src="[^"]*fotos\//i);
   assert.match(html, /class="foto-vacia"/);
-  assert.match(html, /Foto de demostración/);
+  assert.match(html, /Sin foto/);
   assert.match(html, /Casa/);
 });
 
@@ -135,7 +135,7 @@ test('la cinta repite el mensaje en seis grupos iguales y oculta los enlaces rep
   assert.equal((html.match(/aria-hidden="true"><span class="barra-superior__texto">/g) || []).length, 5);
   // Cada grupo oculto repite los tres enlaces (dos municipios y el catálogo) fuera del tabulador.
   assert.equal((html.match(/tabindex="-1"/g) || []).length, 15);
-  assert.match(html, /Nuevos inmuebles en <a href="catalogo\.html\?municipio=Vedado">Vedado<\/a> y <a href="catalogo\.html\?municipio=Miramar">Miramar<\/a>/);
+  assert.match(html, /Nuevas propiedades en <a href="catalogo\.html\?municipio=Vedado">Vedado<\/a> y <a href="catalogo\.html\?municipio=Miramar">Miramar<\/a>/);
 });
 
 test('la ficha precarga las fuentes en el head y trae el enlace de sesión en la cabecera', () => {

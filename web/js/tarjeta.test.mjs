@@ -16,10 +16,10 @@ test('la tarjeta muestra precio en USD y enlaza a su ficha', () => {
   assert.match(html, /120 m²/);
 });
 
-test('sin fotos pinta el marcador de demostración', () => {
+test('sin fotos pinta un marcador neutro', () => {
   const html = tarjetaHTML(casa);
   assert.match(html, /foto-vacia/);
-  assert.match(html, /Foto de demostración/);
+  assert.match(html, /Sin foto/);
   assert.doesNotMatch(html, /<img/);
 });
 

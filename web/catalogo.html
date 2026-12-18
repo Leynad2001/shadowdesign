@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo de inmuebles | {{marca.nombre}}</title>
-  <meta name="description" content="Todos los inmuebles disponibles y reservados en La Habana. Filtra por zona, tipo, operación, precio y características.">
+  <title>Catálogo de propiedades | {{marca.nombre}}</title>
+  <meta name="description" content="Todas las propiedades disponibles y reservadas en La Habana. Filtra por zona, tipo, operación, precio y características.">
   <meta name="robots" content="index,follow">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,6 @@
   <meta name="theme-color" content="#106a91">
 </head>
 <body data-whatsapp="{{whatsapp}}">
-  <div id="aviso-demo" class="aviso-demo" role="note" hidden>Contenido de demostración. Los inmuebles que aparecen aquí son ficticios.</div>
 
   {{cinta}}
 
@@ -145,7 +144,7 @@
         <section aria-labelledby="titulo-resultados">
           <div class="resultados__cabeza" data-reveal>
             <div>
-              <h1 id="titulo-resultados">Inmuebles en La Habana</h1>
+              <h1 id="titulo-resultados">Propiedades en La Habana</h1>
               <p id="cuenta" aria-live="polite"></p>
             </div>
             <label class="resultados__orden" for="orden">Ordenar por
@@ -158,7 +157,7 @@
             </label>
           </div>
           <div id="resultados" class="rejilla"></div>
-          <p id="vacio" hidden>No hay inmuebles con esos filtros. Prueba con otra zona, otro precio o quita alguna característica.</p>
+          <p id="vacio" hidden>No hay propiedades con esos filtros. Prueba con otra zona, otro precio o quita alguna característica.</p>
         </section>
       </div>
     </div>
@@ -173,7 +172,7 @@
       </div>
       <div class="pie-cta__botones">
         <a class="btn btn-claro" href="https://wa.me/{{whatsapp}}">Escribir por WhatsApp</a>
-        <a class="btn btn-linea" href="./catalogo.html">Ver inmuebles</a>
+        <a class="btn btn-linea" href="./catalogo.html">Ver propiedades</a>
       </div>
     </div>
   </div>
@@ -186,7 +185,7 @@
         </picture>
         <p>{{eslogan}}</p>
         <p>{{bio}}</p>
-        <p>Precios en USD. No publicamos la dirección exacta de los inmuebles.</p>
+        <p>Precios en USD. No publicamos la dirección exacta de las propiedades.</p>
       </div>
       <div>
         <h2><svg class="pie-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Explorar</h2>
@@ -220,7 +219,7 @@
           <li><a href="./catalogo.html?operacion=venta">En venta</a></li>
           <li><a href="./catalogo.html?operacion=alquiler">En alquiler</a></li>
           <li><a href="./catalogo.html?tipo=local">Locales y oficinas</a></li>
-          <li><a href="./comparar.html">Comparar inmuebles</a></li>
+          <li><a href="./comparar.html">Comparar propiedades</a></li>
         </ul>
       </div>
       <div>

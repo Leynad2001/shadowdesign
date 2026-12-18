@@ -9,7 +9,7 @@ function iniciar() {
   if (marca && !marca.querySelector('.marca__lugar')) {
     const lugar = document.createElement('span');
     lugar.className = 'marca__lugar';
-    lugar.textContent = 'Inmuebles en La Habana';
+    lugar.textContent = 'Propiedades en La Habana';
     marca.append(lugar);
   }
 
@@ -179,7 +179,7 @@ const SVG_ARRIBA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false
 // Mensaje que llega ya escrito al abrir WhatsApp, para que la consulta no
 // empiece en blanco. Los enlaces que traen su propio mensaje (la ficha de un
 // inmueble, con su referencia) se dejan como están.
-const MENSAJE_WHATSAPP = 'Hola, quiero información sobre los inmuebles de Casa a la Vista.';
+const MENSAJE_WHATSAPP = 'Hola, quiero información sobre las propiedades de Casa a la Vista.';
 
 function prepararWhatsApp() {
   for (const enlace of document.querySelectorAll('a[href*="wa.me/"]')) {

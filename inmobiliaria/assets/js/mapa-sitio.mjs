@@ -8,7 +8,7 @@ const inmuebles = disponibles(window.INMUEBLES || []);
 
 if (lista) {
   if (inmuebles.length === 0) {
-    lista.innerHTML = '<li class="arbol-sitio__cargando">Todavía no hay inmuebles publicados.</li>';
+    lista.innerHTML = '<li class="arbol-sitio__cargando">Todavía no hay propiedades publicadas.</li>';
   } else {
     lista.innerHTML = inmuebles
       .map((inmueble) => {

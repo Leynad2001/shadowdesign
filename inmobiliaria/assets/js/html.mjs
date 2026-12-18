@@ -16,7 +16,7 @@ export function escaparAtributo(valor) {
 
 export function textoTipo(tipo) {
   const mapa = { casa: 'Casa', apartamento: 'Apartamento', solar: 'Solar', local: 'Local', oficina: 'Oficina' };
-  return mapa[String(tipo || '').toLowerCase()] || 'Inmueble';
+  return mapa[String(tipo || '').toLowerCase()] || 'Propiedad';
 }
 
 /** `01.jpg` → `01-640.jpg`: la miniatura que sube el panel junto a la foto grande. */
@@ -24,7 +24,7 @@ export function variante640(foto) {
   return String(foto).replace(/\.(jpg|jpeg|png|webp)$/i, '-640.$1');
 }
 
-/** Marcador para los inmuebles sin fotos (todos los de demostración). */
+/** Marcador para las propiedades sin fotos. */
 export function marcadorFoto(inmueble) {
-  return `<div class="foto-vacia" aria-label="Foto de demostración">Foto de demostración<br><span class="foto-vacia-tipo">${escaparHtml(textoTipo(inmueble && inmueble.tipo))}</span></div>`;
+  return `<div class="foto-vacia" aria-label="Sin foto">Sin foto<br><span class="foto-vacia-tipo">${escaparHtml(textoTipo(inmueble && inmueble.tipo))}</span></div>`;
 }

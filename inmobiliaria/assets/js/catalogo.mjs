@@ -167,7 +167,7 @@ function pintar(filtros) {
   if (vacio) vacio.hidden = lista.length > 0;
 
   const cuenta = porId('cuenta');
-  if (cuenta) cuenta.textContent = lista.length === 1 ? '1 inmueble' : `${lista.length} inmuebles`;
+  if (cuenta) cuenta.textContent = lista.length === 1 ? '1 propiedad' : `${lista.length} propiedades`;
 
   const limpiar = porId('limpiar');
   const consulta = escribirFiltros(filtros);
@@ -178,7 +178,7 @@ function pintar(filtros) {
 
   const tituloResultados = porId('titulo-resultados');
   const lugar = String(filtros.zona || '').trim() || String(filtros.municipio || '').trim();
-  const titulo = lugar ? `Inmuebles en ${lugar}` : 'Inmuebles en La Habana';
+  const titulo = lugar ? `Propiedades en ${lugar}` : 'Propiedades en La Habana';
   if (tituloResultados) tituloResultados.textContent = titulo;
   document.title = titulo + SUFIJO_TITULO;
 }

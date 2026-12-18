@@ -46,9 +46,9 @@ test('el chatbot entiende comparación, primera vez y saludos', () => {
 });
 
 test('la barra de comparación redacta cantidades y arma la URL', () => {
-  assert.equal(textoComparacion(1), '1 inmueble en comparación');
-  assert.equal(textoComparacion(3), '3 inmuebles en comparación');
-  assert.equal(textoComparacion(0), '0 inmuebles en comparación');
+  assert.equal(textoComparacion(1), '1 propiedad en comparación');
+  assert.equal(textoComparacion(3), '3 propiedades en comparación');
+  assert.equal(textoComparacion(0), '0 propiedades en comparación');
 
   const conIds = new URL(urlComparacion(['020', '010']));
   assert.equal(conIds.pathname.endsWith('/comparar.html'), true);

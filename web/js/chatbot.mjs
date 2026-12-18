@@ -12,19 +12,19 @@ function enlaceWa(mensaje) {
   return `https://wa.me/${TELEFONO}?text=${encodeURIComponent(mensaje)}`;
 }
 
-const ENLACE_WA = { texto: 'Escribir por WhatsApp', href: enlaceWa('Hola, quiero información sobre los inmuebles de Casa a la Vista.') };
+const ENLACE_WA = { texto: 'Escribir por WhatsApp', href: enlaceWa('Hola, quiero información sobre las propiedades de Casa a la Vista.') };
 const ENLACE_CATALOGO = { texto: 'Ver el catálogo', href: URL_CATALOGO };
 const ENLACE_CONTACTO = { texto: 'Formas de contacto', href: URL_CONTACTO };
 
 const REGLAS = [
   {
     claves: [/vender|vendo|alquilar mi|publicar mi|soy propietari|propietari/i],
-    texto: 'Si quiere vender o alquilar su casa, escríbanos por WhatsApp. Primero conversamos, después visitamos y valoramos su inmueble, y solo publicamos cuando usted lo decida. Sin compromiso y sin publicar la dirección exacta.',
+    texto: 'Si quiere vender o alquilar su casa, escríbanos por WhatsApp. Primero conversamos, después visitamos y valoramos su propiedad, y solo publicamos cuando usted lo decida. Sin compromiso y sin publicar la dirección exacta.',
     enlaces: [{ texto: 'Contar mi caso por WhatsApp', href: enlaceWa('Hola, quiero vender o alquilar mi casa. ¿Me pueden orientar?') }]
   },
   {
     claves: [/buscar (una )?(casa|vivienda|apartamento)|busco|quiero comprar|comprar|encontrar/i],
-    texto: 'Puede filtrar por municipio, tipo, operación y precio máximo en el catálogo. También puede recorrer el mapa de la portada para ver qué municipios tienen inmuebles disponibles.',
+    texto: 'Puede filtrar por municipio, tipo, operación y precio máximo en el catálogo. También puede recorrer el mapa de la portada para ver qué municipios tienen propiedades disponibles.',
     enlaces: [ENLACE_CATALOGO]
   },
   {
@@ -33,28 +33,28 @@ const REGLAS = [
     enlaces: [ENLACE_CATALOGO]
   },
   {
-    claves: [/visita|ver la casa|ver el inmueble|conocer|ense[ñn]|agendar/i],
-    texto: 'Para pedir una visita, escriba por WhatsApp con el ID del inmueble (por ejemplo, ID 001). La visita se acuerda con el propietario en el día y la hora que convengan. La dirección exacta se da cuando la visita está confirmada.',
-    enlaces: [{ texto: 'Pedir una visita por WhatsApp', href: enlaceWa('Hola, quiero pedir una visita. ¿Me ayudan con un inmueble del catálogo?') }, ENLACE_CATALOGO]
+    claves: [/visita|ver la casa|ver la propiedad|ver el inmueble|conocer|ense[ñn]|agendar/i],
+    texto: 'Para pedir una visita, escriba por WhatsApp con el ID de la propiedad (por ejemplo, ID 001). La visita se acuerda con el propietario en el día y la hora que convengan. La dirección exacta se da cuando la visita está confirmada.',
+    enlaces: [{ texto: 'Pedir una visita por WhatsApp', href: enlaceWa('Hola, quiero pedir una visita. ¿Me ayudan con una propiedad del catálogo?') }, ENLACE_CATALOGO]
   },
   {
     claves: [/reservad/i],
-    texto: 'Que un inmueble esté reservado significa que hay una operación en marcha y no se están tomando nuevas visitas. Sigue visible para que sepa qué hay en el mercado, pero ya no se ofrece.',
+    texto: 'Que una propiedad esté reservada significa que hay una operación en marcha y no se están tomando nuevas visitas. Sigue visible para que sepa qué hay en el mercado, pero ya no se ofrece.',
     enlaces: [ENLACE_CATALOGO]
   },
   {
     claves: [/direcci[oó]n|ubicaci[oó]n exacta|d[oó]nde queda|d[oó]nde est[aá]/i],
-    texto: 'No publicamos la dirección exacta de los inmuebles. En la web aparecen la zona y el municipio; la dirección se entrega cuando la visita está confirmada, para proteger a quien vive en la casa.',
+    texto: 'No publicamos la dirección exacta de las propiedades. En la web aparecen la zona y el municipio; la dirección se entrega cuando la visita está confirmada, para proteger a quien vive en la casa.',
     enlaces: [ENLACE_CATALOGO]
   },
   {
     claves: [/compar|favorit/i],
-    texto: 'Puede guardar favoritos y seleccionar hasta tres inmuebles para comparar lado a lado desde las tarjetas del catálogo. Los favoritos se guardan en este navegador y, si entra con su correo, también en su cuenta para verlos en otros dispositivos. La lista de comparación se guarda solo en este navegador; si no aparecen, revise que no esté borrando los datos del sitio.',
+    texto: 'Puede guardar favoritos y seleccionar hasta tres propiedades para comparar lado a lado desde las tarjetas del catálogo. Los favoritos se guardan en este navegador y, si entra con su correo, también en su cuenta para verlos en otros dispositivos. La lista de comparación se guarda solo en este navegador; si no aparecen, revise que no esté borrando los datos del sitio.',
     enlaces: [ENLACE_CATALOGO, { texto: 'Abrir comparador', href: URL_COMPARAR }]
   },
   {
     claves: [/zona|municipio|barrio|vedado|miramar|playa|habana|d[oó]nde/i],
-    texto: 'El mapa de la portada muestra los municipios con inmuebles disponibles y cuántos tiene cada uno. También puede filtrar por municipio y barrio en el catálogo.',
+    texto: 'El mapa de la portada muestra los municipios con propiedades disponibles y cuántas tiene cada uno. También puede filtrar por municipio y barrio en el catálogo.',
     enlaces: [ENLACE_CATALOGO]
   },
   {
@@ -64,7 +64,7 @@ const REGLAS = [
   },
   {
     claves: [/primera vez|nuevo por aqu[ií]|soy nuevo/i],
-    texto: 'Si es su primera vez, bienvenido. Puedo orientarle sobre precios, visitas, zonas, cómo vender su casa y cómo comparar inmuebles. ¿Por dónde quiere empezar?',
+    texto: 'Si es su primera vez, bienvenido. Puedo orientarle sobre precios, visitas, zonas, cómo vender su casa y cómo comparar propiedades. ¿Por dónde quiere empezar?',
     enlaces: [ENLACE_CATALOGO]
   },
   {
@@ -74,7 +74,7 @@ const REGLAS = [
   },
   {
     claves: [/^(hola|buenos d[ií]as|buenas|saludos)\b/i],
-    texto: 'Hola. Puedo orientarle sobre precios, visitas, zonas, cómo vender su casa y cómo comparar inmuebles. ¿En qué le ayudo?',
+    texto: 'Hola. Puedo orientarle sobre precios, visitas, zonas, cómo vender su casa y cómo comparar propiedades. ¿En qué le ayudo?',
     enlaces: []
   }
 ];
