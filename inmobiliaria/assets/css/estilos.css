@@ -1309,7 +1309,7 @@ input:hover {
 
 .campo-doble {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.55rem;
 }
 
@@ -8624,57 +8624,18 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
   display: none;
 }
 
-/* Hero interior: misma estructura y foto del index, sin buscador ni cifras.
-   Se aclara el velo (el oscuro de la portada aquí resultaba demasiado oscuro)
-   y la entrada no mueve el titular: así Nosotros y Contacto quedan al mismo
-   nivel aunque uno de los textos ocupe más líneas. */
+/* Hero interior: misma estructura y foto del index, sin buscador ni cifras. */
 .hero--interior {
   min-height: clamp(300px, 34vw, 420px);
   padding-block: clamp(2.2rem, 4.5vw, 3.8rem);
 }
 
-.hero--interior picture {
-  filter: brightness(1.22) saturate(1.12);
-}
-
-.hero--interior .hero__velo {
-  background:
-    radial-gradient(ellipse 60% 80% at 50% 48%, rgba(3, 27, 39, 0.62) 0%, rgba(3, 27, 39, 0.42) 46%, rgba(3, 27, 39, 0) 78%),
-    linear-gradient(180deg, rgba(6, 42, 58, 0.32) 0%, rgba(6, 42, 58, 0.08) 42%, rgba(8, 47, 66, 0.5) 100%),
-    linear-gradient(95deg, rgba(6, 174, 217, 0.1) 0%, rgba(6, 174, 217, 0) 55%);
-}
-
-.hero--interior h1 {
-  text-shadow: 0 2px 26px rgba(3, 24, 34, 0.8), 0 1px 3px rgba(3, 24, 34, 0.65);
-}
-
-@media (max-width: 620px) {
-  /* En móvil la elipse se veía redonda: el velo vuelve a ser solo vertical. */
-  .hero--interior .hero__velo {
-    background:
-      linear-gradient(180deg, rgba(6, 42, 58, 0.32) 0%, rgba(6, 42, 58, 0.08) 42%, rgba(8, 47, 66, 0.5) 100%),
-      linear-gradient(95deg, rgba(6, 174, 217, 0.1) 0%, rgba(6, 174, 217, 0) 55%);
-  }
-}
-
 .hero--interior .hero__texto {
-  position: relative;
   max-width: 760px;
 }
 
-.hero--interior .antetitulo--claro {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 12px rgba(4, 30, 42, 0.65);
-}
-
 .hero--interior .hero__entrada {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  /* Mismo aire que dejaba el margen inferior del titular (0.5em de su
-     tamaño, definido en .hero h1) sin que la entrada descuadre el bloque. */
-  margin: calc(clamp(2rem, 1.3rem + 2.8vw, 3.3rem) / 2) auto 0;
+  margin: 0.7rem auto 0;
   max-width: 58ch;
 }
 
@@ -9154,7 +9115,7 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
   }
 
   .hero--interior {
-    min-height: 300px;
+    min-height: 280px;
   }
 }
 
@@ -9789,9 +9750,9 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
 /* Pantallas de portátil (hasta 1366 px): el hero y el pie se compactan para que
    quepan en 768 px de alto sin cambiar el diseño de escritorio grande. */
-@media (min-width: 981px) and (max-width: 1919px) {
+@media (min-width: 981px) and (max-width: 1366px) {
   .hero.hero--pildora {
-    min-height: clamp(480px, 68vh, 640px);
+    min-height: clamp(500px, 72vh, 680px);
     padding-block: clamp(1.7rem, 3.2vw, 2.7rem) clamp(1.6rem, 2.8vw, 2.4rem);
   }
 
@@ -9800,7 +9761,7 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
   }
 
   .hero--pildora h1 {
-    font-size: clamp(1.9rem, 1.25rem + 2.2vw, 2.75rem);
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
   }
 
   .hero--pildora .hero__entrada {
@@ -10250,13 +10211,13 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
 
 /* ======================================================================
-   Escalado propio por debajo de 1920 px (hasta 1919 px)
+   Escalado propio para pantallas menores de 1080 px
    De 1080 px en adelante se conserva el tamaño de escritorio. Por debajo,
    la tipografía, la cabecera, el acceso a la cuenta, el catálogo, los
    filtros, las tarjetas y el pie se compactan en proporción al ancho.
    ====================================================================== */
 
-@media (max-width: 1919px) {
+@media (max-width: 1080px) {
   body {
     font-size: 1rem;
   }
@@ -10395,13 +10356,6 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
     left: auto;
     right: 0.5rem;
   }
-
-  /* La etiqueta «Nuevo» también va arriba a la derecha: sin `left: auto` el
-     panel responsive la estiraba de lado a lado. */
-  .etiqueta--nuevo {
-    left: auto;
-    right: 0.5rem;
-  }
 }
 
 @media (max-width: 560px) {
@@ -10411,9 +10365,9 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 }
 
 /* Cabecera y tipografía base de tablet y portátiles pequeños */
-@media (min-width: 621px) and (max-width: 1919px) {
+@media (min-width: 621px) and (max-width: 1080px) {
   html {
-    font-size: clamp(14.4px, 1.5vw, 15.2px);
+    font-size: clamp(14.4px, 1.5vw, 16px);
   }
 
   .sitio-cabecera {
@@ -10446,7 +10400,7 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
 /* ---------- Acceso a la cuenta (iniciar sesión) ---------- */
 
-@media (min-width: 961px) and (max-width: 1919px) {
+@media (min-width: 961px) and (max-width: 1080px) {
   .acceso {
     min-height: 0;
   }
@@ -10670,7 +10624,7 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
 /* ---------- Catálogo, filtros y tarjetas ---------- */
 
-@media (min-width: 821px) and (max-width: 1919px) {
+@media (min-width: 821px) and (max-width: 1080px) {
   .migas {
     padding-block: 0.8rem 0;
     font-size: 0.76rem;

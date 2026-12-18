@@ -557,6 +557,37 @@
       "asesor": "Tania",
       "demo": true,
       "negociable": true
+    },
+    {
+      "ref": "REF-024",
+      "titulo": "Casa prueba 18 dic",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 500000,
+      "zona": "Vedado",
+      "municipio": "Plaza de la Revolución",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "priorizado",
+      "caracteristicas": [
+        "dos plantas",
+        "agua las 24 h",
+        "cerca del mar"
+      ],
+      "descripcion": "Prueba nueva 18 diciembre 2026",
+      "fotos": [],
+      "destacado": true,
+      "masBuscada": true,
+      "alta": "2026-12-18",
+      "estado": "disponible",
+      "asesor": "Katia",
+      "demo": true,
+      "negociable": true
     }
   ]
 }
