@@ -362,6 +362,28 @@ await copiarSiExiste(join(raiz, 'datos', 'inmuebles.json'), join(destino, 'datos
   await copiarSiExiste(join(aqui, 'lib', 'modelo.mjs'), join(jsDir, 'modelo.mjs'));
   await copiarPanel(join(raiz, 'web', 'panel'), join(destino, 'panel'));
 
+  // Primer pintado de la barra de cuenta: si hay sesión guardada se muestra el
+  // perfil antes de cargar los módulos, para que no aparezca «Iniciar sesión».
+  const BOOT_SESION = "(function(){try{var g=window.localStorage;if(!g||g.getItem('sd_cuenta')!=='1')return;var caja=document.querySelector('.cuenta-nav');if(!caja)return;var p=null;try{p=JSON.parse(g.getItem('sd_cuenta_perfil')||'null');}catch(e){p=null;}var nombre=String((p&&(p.nombre||p.email))||'Cuenta').split('@')[0]||'Cuenta';var marca=document.createElement('span');marca.className='cuenta-nav__boton cuenta-nav__boton--carga';marca.setAttribute('aria-hidden','true');if(p&&typeof p.foto==='string'&&p.foto.indexOf('data:image/')===0){var foto=document.createElement('img');foto.className='cuenta-nav__foto';foto.src=p.foto;foto.alt='';foto.width=28;foto.height=28;marca.appendChild(foto);}else{var inicial=document.createElement('span');inicial.className='cuenta-nav__inicial';inicial.textContent=nombre.slice(0,1).toUpperCase();marca.appendChild(inicial);}var texto=document.createElement('span');texto.className='cuenta-nav__nombre';texto.textContent=nombre;marca.appendChild(texto);caja.replaceChildren(marca);}catch(e){}})();";
+  const BOOT_MARCA = "(function(){try{if(window.localStorage&&window.localStorage.getItem('sd_cuenta')==='1')document.documentElement.classList.add('cuenta-con-sesion');}catch(e){}})();";
+  for (const pagina of paginas) {
+    const rutaPagina = join(destino, ...pagina.split('/'));
+    let html = await readFile(rutaPagina, 'utf8');
+    if (!html.includes('</body>')) continue;
+    let cambio = false;
+    if (!html.includes('data-cuenta-marca') && html.includes('</head>')) {
+      html = html.replace('</head>', `<script data-cuenta-marca>${BOOT_MARCA}</script>\n</head>`);
+      cambio = true;
+    }
+    if (!html.includes('data-cuenta-boot')) {
+      const etiqueta = `<script data-cuenta-boot>${BOOT_SESION}</script>`;
+      if (html.includes('</header>')) html = html.replace('</header>', `</header>\n${etiqueta}`);
+      else html = html.replace('</body>', `${etiqueta}\n</body>`);
+      cambio = true;
+    }
+    if (cambio) await writeFile(rutaPagina, html, 'utf8');
+  }
+
   await writeFile(join(destino, 'sitemap.xml'), sitemapXML(publicados, config, barrios), 'utf8');
   await writeFile(join(destino, 'robots.txt'), robotsTXT(config), 'utf8');
 

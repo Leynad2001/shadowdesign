@@ -41,15 +41,32 @@
   </header>
 
   
-  <main>
-    <article class="contenedor legal">
-      <header class="qs-heroe" data-reveal>
-        <div class="qs-heroe__texto">
-          <p class="antetitulo">Casa a la Vista</p>
-          <h1>Nosotros</h1>
-          <p>Tu hogar en manos seguras. Confianza que abre puertas.</p>
+    <main>
+    <section class="hero hero--interior" aria-labelledby="titulo-nosotros">
+      <picture>
+        <source media="(max-width: 620px)" srcset="./assets/img/portada-960.jpg">
+        <img class="hero__foto" src="./assets/img/portada-1200.jpg" alt="" srcset="./assets/img/portada-960.jpg 960w, ./assets/img/portada-1200.jpg 1200w" sizes="100vw" width="1200" height="800" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="hero__velo" aria-hidden="true"></span>
+      <div class="contenedor">
+        <div class="hero__texto">
+          <p class="antetitulo antetitulo--claro">Casa a la Vista</p>
+          <h1 id="titulo-nosotros">Nosotros</h1>
+          <p class="hero__entrada">Tu hogar en manos seguras. Confianza que abre puertas.</p>
         </div>
-        <div class="qs-heroe__logo" role="img" aria-label="Llavero de Casa a la Vista">
+      </div>
+    </section>
+
+    <article class="contenedor nosotros-pagina">
+      <section class="nos-intro" data-reveal>
+        <div class="nos-intro__texto">
+          <p class="antetitulo">Quiénes somos</p>
+          <h2>Qué hacemos</h2>
+          <p>Casa a la Vista es una agencia inmobiliaria en La Habana, liderada por la gestora Laura Patiño. Nos dedicamos a la gestión y asesoría inmobiliarias: compra y venta de casas, apartamentos y penthouses.</p>
+          <p>Acompañamos la búsqueda por WhatsApp, coordinamos la visita con el propietario y damos la dirección exacta solo cuando la visita está confirmada. La información importante se dice desde el principio: qué se vende, cuánto cuesta y qué se puede esperar.</p>
+        </div>
+        <aside class="nos-lado">
+          <div class="qs-heroe__logo" role="img" aria-label="Llavero de Casa a la Vista">
           <span class="llavero__aro" aria-hidden="true"></span>
           <div class="llavero__cuelgue" aria-hidden="true">
             <span class="llavero__anilla"></span>
@@ -58,10 +75,7 @@
             </span>
           </div>
         </div>
-      </header>
-
-      <section class="qs-quehacer" data-reveal>
-        <figure class="qs-gestora">
+          <figure class="qs-gestora">
           <!-- Retrato de la gestora. Cuando esté la foto real, sustituir este div por:
                <img class="qs-gestora__foto" src="./assets/img/gestora-laura.jpg" alt="Laura Patiño, gestora de Casa a la Vista" width="600" height="750" loading="lazy"> -->
           <div class="qs-gestora__retrato" role="img" aria-label="Laura Patiño, gestora de Casa a la Vista">
@@ -72,22 +86,17 @@
             <span>Gestora inmobiliaria</span>
           </figcaption>
         </figure>
-        <div class="qs-quehacer__texto">
-          <p class="antetitulo">Quiénes somos</p>
-          <h2>Qué hacemos</h2>
-          <p>Casa a la Vista es una agencia inmobiliaria en La Habana, liderada por la gestora Laura Patiño. Nos dedicamos a la gestión y asesoría inmobiliarias: compra y venta de casas, apartamentos y penthouses.</p>
-          <p>Acompañamos la búsqueda por WhatsApp, coordinamos la visita con el propietario y damos la dirección exacta solo cuando la visita está confirmada. La información importante se dice desde el principio: qué se vende, cuánto cuesta y qué se puede esperar.</p>
-        </div>
+        </aside>
       </section>
 
-      <figure class="qs-franja" data-reveal>
-        <img src="./assets/img/municipios/la-habana-vieja.jpg" alt="Plaza Vieja, en La Habana Vieja" width="800" height="600" loading="lazy" decoding="async">
-        <figcaption>Le acompañamos desde la primera visita hasta las llaves.</figcaption>
-      </figure>
+      <p class="nos-frase" data-reveal>Le acompañamos desde la primera visita hasta las llaves.</p>
 
-      <section>
-        <h2 data-reveal>Cómo trabajamos</h2>
-        <p class="qs-entrada" data-reveal>Cuatro reglas que no cambian, se venda una casa pequeña o una grande.</p>
+      <section class="nos-valores" aria-labelledby="h-como">
+        <div class="nos-valores__intro" data-reveal>
+          <p class="antetitulo">Cómo trabajamos</p>
+          <h2 id="h-como">Lo que nos define</h2>
+          <p class="qs-entrada">Cuatro reglas que no cambian, se venda una casa pequeña o una grande.</p>
+        </div>
         <div class="valor-rejilla">
           <article class="valor-tarjeta" data-reveal data-girar>
             <div class="valor-tarjeta__interior">

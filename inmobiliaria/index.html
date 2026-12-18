@@ -21,6 +21,7 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#106a91">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Casa a la Vista","areaServed":{"@type":"City","name":"La Habana"},"address":{"@type":"PostalAddress","addressLocality":"La Habana","addressCountry":"CU"},"sameAs":["https://www.instagram.com/casa_a_la_vista_inmobiliaria/","https://www.facebook.com/p/Casa-a-Vista-Inmobiliaria-61586571073432/"],"url":"https://leynad2001.github.io/shadowdesign/inmobiliaria/","logo":"https://leynad2001.github.io/shadowdesign/inmobiliaria/assets/img/icono-512.png","telephone":"+5350524448"}</script>
+<script data-cuenta-marca>(function(){try{if(window.localStorage&&window.localStorage.getItem('sd_cuenta')==='1')document.documentElement.classList.add('cuenta-con-sesion');}catch(e){}})();</script>
 </head>
 <body data-whatsapp="5350524448">
 
@@ -55,6 +56,7 @@
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </header>
+<script data-cuenta-boot>(function(){try{var g=window.localStorage;if(!g||g.getItem('sd_cuenta')!=='1')return;var caja=document.querySelector('.cuenta-nav');if(!caja)return;var p=null;try{p=JSON.parse(g.getItem('sd_cuenta_perfil')||'null');}catch(e){p=null;}var nombre=String((p&&(p.nombre||p.email))||'Cuenta').split('@')[0]||'Cuenta';var marca=document.createElement('span');marca.className='cuenta-nav__boton cuenta-nav__boton--carga';marca.setAttribute('aria-hidden','true');if(p&&typeof p.foto==='string'&&p.foto.indexOf('data:image/')===0){var foto=document.createElement('img');foto.className='cuenta-nav__foto';foto.src=p.foto;foto.alt='';foto.width=28;foto.height=28;marca.appendChild(foto);}else{var inicial=document.createElement('span');inicial.className='cuenta-nav__inicial';inicial.textContent=nombre.slice(0,1).toUpperCase();marca.appendChild(inicial);}var texto=document.createElement('span');texto.className='cuenta-nav__nombre';texto.textContent=nombre;marca.appendChild(texto);caja.replaceChildren(marca);}catch(e){}})();</script>
 
   <main>
     <section class="hero" aria-labelledby="titulo-hero">
@@ -199,8 +201,7 @@
             </div>
             <p class="mapa__nota">Pulse un municipio con inmuebles para ver sus propiedades. El número indica cuántos inmuebles tiene cada uno; los municipios en gris no tienen propiedades publicadas por ahora. Límites municipales de <a href="https://www.geoboundaries.org/" rel="noopener noreferrer" target="_blank">geoBoundaries</a> (ODbL), a partir de OpenStreetMap.</p>
           </div>
-          <div class="municipios-rejilla" id="zonas-lista"></div>
-          <button class="ver-mas" type="button" id="zonas-ver-mas" aria-controls="zonas-lista" aria-expanded="false" hidden>Ver los municipios restantes</button>
+          <div class="municipios-reel" id="zonas-lista" role="region" aria-label="Municipios con propiedades publicadas" tabindex="0"></div>
         </div>
       </div>
     </section>

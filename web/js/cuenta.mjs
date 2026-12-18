@@ -677,6 +677,11 @@ function nombreCorto(usuario) {
 }
 
 function actualizarMenu() {
+  try {
+    document.documentElement.classList.toggle('cuenta-con-sesion', Boolean(usuarioActual));
+  } catch {
+    // sin documento
+  }
   const caja = document.querySelector('.cuenta-nav');
   if (!caja) return;
   const usuario = usuarioActual ? usuarioDeSesion(usuarioActual) : null;
@@ -785,7 +790,6 @@ function montarMenu() {
     const caja = crear('div', 'cuenta-nav');
     nav.append(caja);
   }
-  actualizarMenu();
   return true;
 }
 
@@ -1345,6 +1349,9 @@ export async function iniciarCuenta() {
         fotoPerfil = fotoCache();
         actualizarMenu();
       }
+    } else {
+      // Sin sesión guardada se pinta el enlace de entrada de inmediato.
+      actualizarMenu();
     }
     usuarioActual = await sesionActual();
     actualizarMenu();
