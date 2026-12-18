@@ -9272,6 +9272,7 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
 .hero--pildora .buscador--pildora .btn {
   display: inline-flex;
+  grid-column: auto;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
@@ -9747,6 +9748,142 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+/* Pantallas de portátil (hasta 1366 px): el hero y el pie se compactan para que
+   quepan en 768 px de alto sin cambiar el diseño de escritorio grande. */
+@media (min-width: 981px) and (max-width: 1366px) {
+  .hero.hero--pildora {
+    min-height: clamp(500px, 72vh, 680px);
+    padding-block: clamp(1.7rem, 3.2vw, 2.7rem) clamp(1.6rem, 2.8vw, 2.4rem);
+  }
+
+  .hero--pildora .hero__script {
+    font-size: clamp(1.5rem, 1.15rem + 1.15vw, 2.1rem);
+  }
+
+  .hero--pildora h1 {
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  }
+
+  .hero--pildora .hero__entrada {
+    margin-top: 0.7rem;
+    font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
+  }
+
+  .hero--pildora .buscador.buscador--pildora {
+    max-width: 980px;
+    margin-top: 1.25rem;
+    padding: 0.32rem 0.38rem 0.32rem 0.75rem;
+  }
+
+  .hero--pildora .buscador--pildora > label,
+  .hero--pildora .buscador--pildora > .buscador-campo {
+    gap: 0.06rem;
+    padding: 0.36rem 0.85rem;
+  }
+
+  .hero--pildora .buscador--pildora > label:first-child {
+    padding-left: 0.55rem;
+  }
+
+  .hero--pildora .buscador--pildora > label > span,
+  .hero--pildora .buscador--pildora > .buscador-campo > span {
+    font-size: 0.58rem;
+  }
+
+  .hero--pildora .buscador--pildora select,
+  .hero--pildora .buscador--pildora input,
+  .hero--pildora .buscador--pildora .campo-numero,
+  .hero--pildora .buscador--pildora .campo-numero input {
+    height: 26px;
+    font-size: 0.86rem;
+  }
+
+  .hero--pildora .buscador--pildora .btn {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    margin-left: 0.28rem;
+  }
+
+  .hero--pildora .buscador--pildora .btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hero--pildora .hero__accesos {
+    max-width: 960px;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+
+  .hero--pildora .hero__accesos a {
+    min-height: 36px;
+    padding: 0.22rem 0.8rem 0.22rem 0.28rem;
+    font-size: 0.78rem;
+  }
+
+  .hero--pildora .hero__acceso-icono {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero--pildora .hero__acceso-icono svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hero--pildora .hero__cifras {
+    max-width: 840px;
+    margin-top: 1.05rem;
+  }
+
+  .hero--pildora .hero__cifras li {
+    padding: 0.15rem 1rem;
+  }
+
+  .hero--pildora .hero__cifras strong {
+    font-size: clamp(1.25rem, 1rem + 0.55vw, 1.55rem);
+  }
+
+  .sugeridas {
+    padding-block: clamp(2.2rem, 4vw, 3.1rem) clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  .sugeridas__cabecera {
+    margin-bottom: 1.15rem;
+  }
+
+  .sugeridas h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
+  }
+
+  .sitio-pie {
+    margin-top: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .pie-cta__caja {
+    min-height: clamp(260px, 24vw, 340px);
+    padding-block: clamp(2.4rem, 4.6vw, 3.6rem);
+  }
+
+  .pie-cuerpo {
+    padding-block: clamp(2.8rem, 5vw, 4.2rem) 2.2rem;
+  }
+
+  .pie-columnas {
+    gap: clamp(1.2rem, 2.4vw, 2rem);
+  }
+
+  .sitio-pie .pie-siguenos {
+    margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+  }
+
+  .sitio-pie .pie-siguenos + .pie-legal {
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+  }
+}
+
 /* ---------- Adaptación ---------- */
 
 @media (max-width: 980px) {
@@ -9794,6 +9931,116 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
 
   .sugeridas__rejilla {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 621px) and (max-width: 980px) {
+  .hero.hero--pildora {
+    min-height: auto;
+    padding-block: 1.6rem 1.8rem;
+  }
+
+  .hero--pildora .hero__script {
+    margin-bottom: 0.1rem;
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
+  }
+
+  .hero--pildora h1 {
+    font-size: clamp(1.9rem, 1.1rem + 2.8vw, 2.35rem);
+  }
+
+  .hero--pildora .hero__entrada {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .hero--pildora .buscador.buscador--pildora {
+    max-width: 600px;
+    margin-top: 1rem;
+    padding: 0.45rem 0.55rem 0.6rem;
+  }
+
+  .hero--pildora .buscador--pildora > label,
+  .hero--pildora .buscador--pildora > .buscador-campo {
+    gap: 0.02rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .hero--pildora .buscador--pildora > label:first-child {
+    padding-left: 0.6rem;
+  }
+
+  .hero--pildora .buscador--pildora select,
+  .hero--pildora .buscador--pildora input,
+  .hero--pildora .buscador--pildora .campo-numero,
+  .hero--pildora .buscador--pildora .campo-numero input {
+    height: 26px;
+    font-size: 0.86rem;
+  }
+
+  .hero--pildora .buscador--pildora .btn {
+    height: 40px;
+    margin-top: 0.5rem;
+  }
+
+  .hero--pildora .buscador__enviar-texto {
+    font-size: 0.8rem;
+  }
+
+  .hero--pildora .buscador-boton {
+    min-height: 38px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .hero--pildora .hero__accesos {
+    gap: 0.4rem;
+    max-width: 600px;
+    margin-top: 0.8rem;
+  }
+
+  .hero--pildora .hero__accesos a {
+    min-height: 34px;
+    padding: 0.2rem 0.75rem 0.2rem 0.24rem;
+    font-size: 0.76rem;
+  }
+
+  .hero--pildora .hero__acceso-icono {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero--pildora .hero__cifras {
+    max-width: 600px;
+    margin-top: 0.85rem;
+  }
+
+  .hero--pildora .hero__cifras li {
+    padding: 0.15rem 0.7rem;
+  }
+
+  .hero--pildora .hero__cifras strong {
+    font-size: clamp(1.2rem, 1rem + 0.45vw, 1.45rem);
+  }
+
+  .hero--pildora .hero__cifras span {
+    font-size: 0.68rem;
+  }
+
+  .sugeridas {
+    padding-block: 2.1rem 1.9rem;
+  }
+
+  .sugeridas__cabecera {
+    margin-bottom: 1rem;
+  }
+
+  .sugeridas h2 {
+    font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.8rem);
+  }
+
+  .sugeridas__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -9959,5 +10206,762 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
   .contacto-icono,
   .contacto-faq__item summary::after {
     transition: none;
+  }
+}
+
+
+/* ======================================================================
+   Escalado propio para pantallas menores de 1080 px
+   De 1080 px en adelante se conserva el tamaño de escritorio. Por debajo,
+   la tipografía, la cabecera, el acceso a la cuenta, el catálogo, los
+   filtros, las tarjetas y el pie se compactan en proporción al ancho.
+   ====================================================================== */
+
+@media (max-width: 1080px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .banda {
+    padding-block: clamp(1.8rem, 4vw, 2.6rem);
+  }
+
+  .titulo-seccion {
+    margin-bottom: 1.05rem;
+  }
+
+  .btn {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.8rem;
+  }
+
+  select,
+  input[type="number"],
+  input[type="search"],
+  input[type="text"],
+  input[type="password"] {
+    height: 38px;
+    font-size: 0.88rem;
+  }
+
+  .campo-numero {
+    height: 38px;
+  }
+
+  .sugeridas {
+    padding-block: clamp(1.8rem, 4vw, 2.6rem) clamp(1.5rem, 3vw, 2.1rem);
+  }
+
+  .sugeridas__cabecera {
+    margin-bottom: 1rem;
+  }
+
+  .sugeridas__rejilla {
+    gap: 0.75rem;
+  }
+
+  .sugeridas__todo {
+    font-size: 0.82rem;
+  }
+
+  .sitio-pie {
+    font-size: 0.82rem;
+  }
+
+  .sitio-pie .contenedor {
+    gap: 1.2rem;
+  }
+
+  .pie-columnas {
+    gap: 1.1rem;
+  }
+
+  .pie-cta__caja {
+    min-height: clamp(220px, 22vw, 300px);
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  .pie-cuerpo {
+    padding-block: clamp(2.4rem, 4.5vw, 3.4rem) 2rem;
+  }
+
+  .rejilla {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    gap: clamp(0.8rem, 1.6vw, 1.15rem);
+  }
+
+  .tarjeta__foto {
+    aspect-ratio: 3 / 2;
+  }
+
+  .tarjeta__cuerpo {
+    gap: 0.22rem;
+    padding: 0.72rem 0.8rem 0.85rem;
+  }
+
+  .tarjeta__precio {
+    font-size: 1.2rem;
+  }
+
+  .tarjeta__titulo {
+    font-size: 0.9rem;
+    line-height: 1.32;
+  }
+
+  .tarjeta__zona {
+    font-size: 0.74rem;
+  }
+
+  .tarjeta__datos {
+    gap: 0.15rem 0.7rem;
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .tarjeta__pie {
+    margin-top: 0.4rem;
+    padding-top: 0.45rem;
+    font-size: 0.74rem;
+  }
+
+  .tarjeta__acciones {
+    gap: 0.35rem;
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .tarjeta__accion {
+    padding: 0.4rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .tarjeta__whatsapp {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .tarjeta__whatsapp svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .etiqueta {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.16rem 0.48rem;
+    font-size: 0.64rem;
+  }
+
+  .etiqueta--reservado {
+    left: auto;
+    right: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cabecera y tipografía base de tablet y portátiles pequeños */
+@media (min-width: 621px) and (max-width: 1080px) {
+  html {
+    font-size: clamp(14.4px, 1.5vw, 16px);
+  }
+
+  .sitio-cabecera {
+    gap: 0.7rem;
+    padding: 0.5rem clamp(14px, 2.8vw, 24px);
+  }
+
+  .marca__logo {
+    height: 52px;
+  }
+
+  .cabecera-nav {
+    gap: clamp(0.7rem, 1.7vw, 1.3rem);
+    font-size: 0.78rem;
+  }
+
+  .cabecera-nav a,
+  .cabecera-nav .nav-rama__boton {
+    padding-block: 0.25rem;
+  }
+
+  .barra-superior {
+    font-size: 0.74rem;
+  }
+
+  .cinta__grupo {
+    padding-block: 0.28rem;
+  }
+}
+
+/* ---------- Acceso a la cuenta (iniciar sesión) ---------- */
+
+@media (min-width: 961px) and (max-width: 1080px) {
+  .acceso {
+    min-height: 0;
+  }
+
+  .acceso-marca {
+    padding: clamp(1.8rem, 3.6vw, 2.9rem);
+  }
+
+  .acceso-marca__caja {
+    gap: 0.85rem;
+    max-width: 440px;
+  }
+
+  .acceso-marca__logo {
+    width: 70px;
+    height: 70px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .acceso-marca h1 {
+    max-width: 12ch;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  }
+
+  .acceso-marca__texto {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .acceso-marca__ventajas {
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  .acceso-marca__vicono {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .acceso-marca__ventajas strong {
+    font-size: 0.84rem;
+  }
+
+  .acceso-marca__ventajas span span,
+  .acceso-marca__ventajas div > span {
+    font-size: 0.77rem;
+  }
+
+  .acceso-marca__sello {
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .acceso-panel {
+    padding: 1.3rem clamp(1rem, 2.8vw, 2.4rem);
+  }
+
+  .acceso-panel .cuenta {
+    max-width: 430px;
+  }
+
+  .acceso-panel .cuenta__caja--entrar {
+    padding: clamp(1.15rem, 2.2vw, 1.5rem);
+  }
+
+  .acceso-panel .cuenta__titulo {
+    font-size: clamp(1.45rem, 1.25rem + 0.5vw, 1.75rem);
+  }
+
+  .acceso-panel .cuenta__subtitulo {
+    font-size: 0.86rem;
+  }
+
+  .acceso-panel .cuenta__pestanas {
+    gap: 0.2rem;
+    margin-top: 0.95rem;
+    padding: 0.25rem;
+  }
+
+  .acceso-panel .cuenta__pestana {
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+
+  .acceso-panel .cuenta__form {
+    gap: 0.7rem;
+    margin-top: 0.9rem;
+  }
+
+  .acceso-panel .cuenta__campo label {
+    font-size: 0.76rem;
+  }
+
+  .acceso-panel .cuenta__entrada input {
+    min-height: 42px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .acceso-panel .cuenta__btn-enviar {
+    min-height: 42px;
+    font-size: 0.84rem;
+  }
+
+  .acceso-panel .cuenta__alternativa {
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+
+  .acceso-panel .cuenta__alternativa .cuenta__enlace-boton {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .acceso-panel .cuenta__subform {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+  }
+
+  .acceso-panel .cuenta__legal {
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 960px) {
+  .acceso-marca {
+    padding: 1.1rem clamp(1rem, 4vw, 2rem) 1.25rem;
+  }
+
+  .acceso-marca__caja {
+    gap: 0.55rem;
+  }
+
+  .acceso-marca__logo {
+    width: 54px;
+    height: 54px;
+    padding: 7px;
+    border-radius: 15px;
+  }
+
+  .acceso-marca h1 {
+    font-size: clamp(1.65rem, 1.2rem + 2vw, 2.1rem);
+  }
+
+  .acceso-marca__texto {
+    font-size: 0.85rem;
+  }
+
+  .acceso-marca__sello {
+    width: 13rem;
+    height: 13rem;
+  }
+
+  .acceso-panel {
+    padding: 1rem clamp(0.9rem, 3.4vw, 2rem) 1.8rem;
+  }
+
+  .acceso-panel .cuenta {
+    max-width: 430px;
+  }
+
+  .acceso-panel .cuenta__caja--entrar {
+    padding: 1.15rem 1.1rem;
+  }
+
+  .acceso-panel .cuenta__titulo {
+    font-size: clamp(1.35rem, 1.15rem + 1vw, 1.65rem);
+  }
+
+  .acceso-panel .cuenta__subtitulo {
+    font-size: 0.86rem;
+  }
+
+  .acceso-panel .cuenta__pestanas {
+    margin-top: 0.9rem;
+  }
+
+  .acceso-panel .cuenta__pestana {
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+
+  .acceso-panel .cuenta__form {
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+  }
+
+  .acceso-panel .cuenta__campo label {
+    font-size: 0.76rem;
+  }
+
+  .acceso-panel .cuenta__entrada input {
+    min-height: 42px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .acceso-panel .cuenta__btn-enviar {
+    min-height: 42px;
+    font-size: 0.84rem;
+  }
+
+  .acceso-panel .cuenta__alternativa {
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+
+  .acceso-panel .cuenta__alternativa .cuenta__enlace-boton {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .acceso-panel .cuenta__legal {
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- Catálogo, filtros y tarjetas ---------- */
+
+@media (min-width: 821px) and (max-width: 1080px) {
+  .migas {
+    padding-block: 0.8rem 0;
+    font-size: 0.76rem;
+  }
+
+  .catalogo {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.2rem;
+    padding-block: 1rem 2.2rem;
+  }
+
+  .panel-filtros {
+    top: 68px;
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .panel-filtros h2 {
+    padding-bottom: 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .panel-filtros .campo {
+    gap: 0.2rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .campo-doble {
+    gap: 0.4rem;
+  }
+
+  .panel-filtros .casillas {
+    gap: 0.25rem;
+  }
+
+  .panel-filtros .casillas legend {
+    margin-bottom: 0.25rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .casilla {
+    gap: 0.35rem;
+    font-size: 0.78rem;
+  }
+
+  .panel-filtros .casilla input {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .panel-filtros select,
+  .panel-filtros input[type="search"],
+  .panel-filtros input[type="number"] {
+    height: 32px;
+    font-size: 0.82rem;
+  }
+
+  .panel-filtros .campo-numero {
+    height: 32px;
+  }
+
+  .panel-filtros .campo-numero input {
+    height: 100%;
+  }
+
+  .panel-filtros .btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .resultados__cabeza {
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .resultados__cabeza h1 {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.35rem);
+  }
+
+  #cuenta {
+    font-size: 0.8rem;
+  }
+
+  .resultados__orden {
+    font-size: 0.68rem;
+  }
+
+  .resultados__orden select {
+    height: 32px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 820px) {
+  .migas {
+    padding-block: 0.75rem 0;
+    font-size: 0.74rem;
+  }
+
+  .catalogo {
+    padding-block: 0.9rem 2rem;
+  }
+
+  .panel-filtros {
+    gap: 0.55rem;
+    padding: 0.75rem;
+  }
+
+  .panel-filtros h2 {
+    padding-bottom: 0.4rem;
+    font-size: 0.68rem;
+  }
+
+  .panel-filtros .campo {
+    gap: 0.18rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .campo-doble {
+    gap: 0.45rem;
+  }
+
+  .panel-filtros .casillas {
+    gap: 0.25rem;
+  }
+
+  .panel-filtros .casillas legend {
+    margin-bottom: 0.2rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .casilla {
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .panel-filtros .casilla input {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .panel-filtros select,
+  .panel-filtros input[type="search"],
+  .panel-filtros input[type="number"] {
+    height: 34px;
+    font-size: 0.84rem;
+  }
+
+  .panel-filtros .campo-numero {
+    height: 34px;
+  }
+
+  .panel-filtros .campo-numero input {
+    height: 100%;
+  }
+
+  .panel-filtros .btn {
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .resultados__cabeza {
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .resultados__cabeza h1 {
+    font-size: 1.25rem;
+  }
+
+  #cuenta {
+    font-size: 0.76rem;
+  }
+
+  .resultados__orden {
+    font-size: 0.66rem;
+  }
+
+  .resultados__orden select {
+    height: 34px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    font-size: 15px;
+  }
+
+  .migas {
+    padding-block: 0.7rem 0;
+    font-size: 0.72rem;
+  }
+
+  .catalogo {
+    padding-block: 0.85rem 1.8rem;
+  }
+
+  .panel-filtros {
+    gap: 0.55rem;
+    padding: 0.75rem;
+  }
+
+  .panel-filtros h2 {
+    padding-bottom: 0.4rem;
+    font-size: 0.68rem;
+  }
+
+  .panel-filtros .campo {
+    gap: 0.18rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .casillas {
+    gap: 0.28rem;
+  }
+
+  .panel-filtros .casillas legend {
+    margin-bottom: 0.2rem;
+    font-size: 0.66rem;
+  }
+
+  .panel-filtros .casilla {
+    gap: 0.35rem;
+    font-size: 0.82rem;
+  }
+
+  .panel-filtros .casilla input {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .panel-filtros select,
+  .panel-filtros input[type="search"],
+  .panel-filtros input[type="number"] {
+    height: 38px;
+    font-size: 0.86rem;
+  }
+
+  .panel-filtros .campo-numero {
+    height: 38px;
+  }
+
+  .panel-filtros .campo-numero input {
+    height: 100%;
+  }
+
+  .panel-filtros .btn {
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .resultados__cabeza {
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .resultados__orden {
+    font-size: 0.66rem;
+  }
+
+  .resultados__orden select {
+    height: 34px;
+    font-size: 0.8rem;
+  }
+
+  /* Acceso en móvil: algo más contenido sin reducir los campos táctiles */
+  .acceso-marca {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .acceso-marca__logo {
+    width: 52px;
+    height: 52px;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .acceso-marca h1 {
+    font-size: clamp(1.6rem, 1.15rem + 4vw, 1.95rem);
+  }
+
+  .acceso-marca__texto {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .acceso-panel {
+    padding: 1rem 1rem 1.7rem;
+  }
+
+  .acceso-panel .cuenta__caja--entrar {
+    padding: 1.05rem 1rem;
+  }
+
+  .acceso-panel .cuenta__titulo {
+    font-size: clamp(1.35rem, 1.1rem + 2.4vw, 1.6rem);
+  }
+
+  .acceso-panel .cuenta__pestanas {
+    margin-top: 0.85rem;
+  }
+
+  .acceso-panel .cuenta__pestana {
+    min-height: 38px;
+    font-size: 0.8rem;
+  }
+
+  .acceso-panel .cuenta__form {
+    gap: 0.68rem;
+    margin-top: 0.8rem;
+  }
+
+  .acceso-panel .cuenta__entrada input {
+    min-height: 42px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .acceso-panel .cuenta__btn-enviar {
+    min-height: 42px;
+    font-size: 0.82rem;
+  }
+
+  .acceso-panel .cuenta__alternativa {
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+
+  .acceso-panel .cuenta__alternativa .cuenta__enlace-boton {
+    min-height: 40px;
+    font-size: 0.78rem;
+  }
+
+  .acceso-panel .cuenta__legal {
+    font-size: 0.72rem;
   }
 }
