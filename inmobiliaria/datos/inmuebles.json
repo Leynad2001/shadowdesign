@@ -585,6 +585,32 @@
       "asesor": "Laura Patiño",
       "whatsapp": "5350524448",
       "demo": true
+    },
+    {
+      "ref": "REF-025",
+      "titulo": "Casa prueba 6",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 40000,
+      "zona": "La Lima",
+      "municipio": "Guanabacoa",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "frecuentes",
+      "caracteristicas": [],
+      "descripcion": "Prueba Appwrite rapidez",
+      "fotos": [],
+      "masBuscada": false,
+      "alta": "2026-12-19",
+      "estado": "disponible",
+      "asesor": "Laura Patiño",
+      "whatsapp": "5350524448",
+      "demo": true
     }
   ]
 }
