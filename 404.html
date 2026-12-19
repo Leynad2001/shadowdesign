@@ -9,10 +9,11 @@
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
       background: radial-gradient(circle at 20% 10%, #1a1033 0, #05050A 55%);
       color: #ece8f6; font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    main { max-width: 560px; }
+    main { width: 100%; max-width: 560px; }
     .sello { margin: 0 0 12px; font: 700 13px/1 system-ui, sans-serif; letter-spacing: .12em;
       text-transform: uppercase; color: #B14BFF; }
     h1 { margin: 0 0 12px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05;
@@ -22,46 +23,144 @@
     a { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700;
       text-decoration: none; color: #05050A; background: linear-gradient(135deg, #22D3EE, #B14BFF); }
     a.secundario { color: #ece8f6; background: transparent; border: 1px solid #4b3f66; }
+
+    /* Casa a la Vista: la ficha de una propiedad nueva puede tardar unos segundos
+       en generarse; esta pantalla acompaña la carga sin salir de la inmobiliaria. */
+    html.inmobiliaria { color-scheme: light; }
+    html.inmobiliaria body {
+      background: linear-gradient(180deg, #eef8fc 0%, #ffffff 42%, #f5f9fb 100%);
+      color: #12232b;
+      font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    html.inmobiliaria main {
+      max-width: 580px;
+      padding: clamp(2rem, 6vw, 3.1rem) clamp(1.35rem, 5vw, 2.75rem);
+      background: #ffffff;
+      border: 1px solid #dde8ed;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(14, 46, 60, 0.12);
+      text-align: center;
+    }
+    html.inmobiliaria .logo { display: flex; justify-content: center; margin: 0 auto 1.15rem; }
+    html.inmobiliaria .logo picture { display: flex; align-items: center; justify-content: center; }
+    html.inmobiliaria .logo img { display: block; width: auto; height: 68px; max-width: 100%; }
+    html.inmobiliaria h1 {
+      margin: 0 0 0.7rem;
+      color: #0b4e6b;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      font-style: normal;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    html.inmobiliaria p { margin: 0 auto 1.5rem; max-width: 44ch; color: #5b6f78; font-size: 1.02rem; line-height: 1.65; }
+    html.inmobiliaria nav { justify-content: center; gap: 12px; }
+    html.inmobiliaria a { border-radius: 6px; padding: 12px 22px; font-size: 0.92rem; color: #ffffff; background: #106a91; }
+    html.inmobiliaria a:hover { background: #0b4e6b; }
+    html.inmobiliaria a.secundario { color: #0b4e6b; background: #ffffff; border: 1px solid #c3d5dd; }
+    html.inmobiliaria a.secundario:hover { background: #eef8fc; border-color: #106a91; }
+    html.preparando-ficha body { display: none; }
   </style>
+  <script>
+    (function () {
+      var ruta = location.pathname || '';
+      var i = ruta.indexOf('/inmobiliaria/');
+      if (i < 0) return;
+      var baseInmo = ruta.slice(0, i) + '/inmobiliaria';
+      document.documentElement.classList.add('inmobiliaria');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#106a91');
+      var origen = location.origin || '';
+      var fuentes = document.createElement('style');
+      fuentes.textContent =
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-600.woff2") format("woff2")}' +
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-700.woff2") format("woff2")}' +
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-800.woff2") format("woff2")}';
+      document.head.appendChild(fuentes);
+    })();
+  </script>
 </head>
 <body>
   <main>
-    <p class="sello">ShaDow_DeSign · Casa a la Vista</p>
-    <h1 id="titulo">Página no encontrada</h1>
-    <p id="texto">La dirección que abrió no existe o cambió de lugar. Puede volver al inicio o ver las propiedades disponibles.</p>
-    <nav>
-      <a id="enlace-inmobiliaria" href="/inmobiliaria/">Ver propiedades</a>
-      <a id="enlace-inicio" class="secundario" href="/">Ir al inicio</a>
+    <div class="logo" id="logo" hidden></div>
+    <p class="sello" id="sello" hidden></p>
+    <h1 id="titulo">Cargando…</h1>
+    <p id="texto">Un momento.</p>
+    <nav id="acciones" hidden>
+      <a id="enlace-principal" class="btn" href="#">Ver propiedades</a>
+      <a id="enlace-inicio" class="btn secundario" href="#">Ir al inicio</a>
     </nav>
   </main>
   <script>
-    // 404 de la raíz del sitio publicado. Si falta una ficha
+    // 404 de la raíz del sitio publicado. Si la dirección pertenece a Casa a la
+    // Vista se muestra su propia marca; si falta la ficha de una propiedad
     // (/inmobiliaria/inmueble/<slug>.html) porque GitHub Pages aún no la ha
     // generado, se pinta con el catálogo vivo de Appwrite.
     (function () {
       var ruta = location.pathname || '';
-      var raiz = /\.github\.io$/i.test(location.hostname) ? '/shadowdesign' : '';
+      var enGithub = /\.github\.io$/i.test(location.hostname);
       var i = ruta.indexOf('/inmobiliaria/');
-      if (i >= 0) raiz = ruta.slice(0, i);
-      document.getElementById('enlace-inmobiliaria').href = raiz + '/inmobiliaria/catalogo.html';
-      document.getElementById('enlace-inicio').href = raiz + '/';
+      var enInmobiliaria = i >= 0;
+      var raizSitio = enInmobiliaria ? ruta.slice(0, i) : (enGithub ? '/shadowdesign' : '');
+      var baseInmo = raizSitio + '/inmobiliaria';
 
-      var marca = '/inmobiliaria/inmueble/';
-      var j = ruta.indexOf(marca);
-      if (j < 0 || !/\.html?$/i.test(ruta)) return;
-      var base = ruta.slice(0, j);
+      var logo = document.getElementById('logo');
+      var sello = document.getElementById('sello');
       var titulo = document.getElementById('titulo');
       var texto = document.getElementById('texto');
+      var acciones = document.getElementById('acciones');
+      var enlacePrincipal = document.getElementById('enlace-principal');
+      var enlaceInicio = document.getElementById('enlace-inicio');
+
+      if (!enInmobiliaria) {
+        document.title = 'Página no encontrada';
+        sello.hidden = false;
+        sello.textContent = 'ShaDow_DeSign';
+        titulo.textContent = 'Página no encontrada';
+        texto.textContent = 'La dirección que abrió no existe o cambió de lugar. Puede volver al inicio o ver las propiedades disponibles.';
+        enlacePrincipal.textContent = 'Ver propiedades';
+        enlacePrincipal.href = baseInmo + '/catalogo.html';
+        enlaceInicio.textContent = 'Ir al inicio';
+        enlaceInicio.href = (raizSitio || '') + '/';
+        acciones.hidden = false;
+        return;
+      }
+
+      logo.hidden = false;
+      logo.innerHTML = '<picture><source media="(max-width: 620px)" srcset="' + baseInmo + '/assets/img/logo-movil.svg"><img src="' + baseInmo + '/assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320"></picture>';
+      enlacePrincipal.textContent = 'Ver propiedades';
+      enlacePrincipal.href = baseInmo + '/catalogo.html';
+      enlaceInicio.textContent = 'Ir al inicio';
+      enlaceInicio.href = baseInmo + '/index.html';
+
+      var marcaFicha = '/inmobiliaria/inmueble/';
+      var j = ruta.indexOf(marcaFicha);
+      if (j < 0 || !/\.html?$/i.test(ruta)) {
+        document.title = 'Página no encontrada | Casa a la Vista';
+        titulo.textContent = 'Página no encontrada';
+        texto.textContent = 'La dirección que abrió no existe o cambió de lugar. Puede volver al inicio o ver las propiedades disponibles.';
+        acciones.hidden = false;
+        return;
+      }
+
+      // La espera de una ficha («Buscando la propiedad…») vive en su propia
+      // página, buscando-propiedad.html, para no mezclarla con esta 404.
+      document.documentElement.classList.add('preparando-ficha');
       var noDisponible = function () {
-        document.title = 'Propiedad no disponible';
+        document.documentElement.classList.remove('preparando-ficha');
+        document.title = 'Propiedad no disponible | Casa a la Vista';
         titulo.textContent = 'Propiedad no disponible';
         texto.textContent = 'Esta propiedad no está en el catálogo o fue retirada. Puede ver las disponibles en Casa a la Vista.';
+        acciones.hidden = false;
       };
-      document.addEventListener('ficha-viva:no-encontrada', noDisponible);
-      document.title = 'Cargando propiedad…';
-      titulo.textContent = 'Buscando la propiedad…';
-      texto.textContent = 'En un momento se muestra la ficha.';
-      import(base + '/inmobiliaria/assets/js/ficha-viva.mjs').catch(noDisponible);
+      fetch(baseInmo + '/buscando-propiedad.html', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (html) {
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(noDisponible);
     })();
   </script>
 </body>
