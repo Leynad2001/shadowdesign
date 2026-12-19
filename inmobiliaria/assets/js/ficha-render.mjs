@@ -68,13 +68,13 @@ function bloqueFotos(inmueble, config, opciones = {}) {
   // Rutas relativas: así la galería funciona en local y al publicar en GitHub Pages.
   const base = `../fotos/${encodeURIComponent(inmueble.ref)}/`;
   const fotoPublica = typeof opciones.fotoUrl === 'function' ? opciones.fotoUrl : null;
-  const urlDe = (archivo) => (fotoPublica ? fotoPublica(archivo) : '') || `${base}${encodeURIComponent(archivo)}`;
+  const urlDe = (archivo) => (fotoPublica ? fotoPublica(archivo, inmueble.ref) : '') || `${base}${encodeURIComponent(archivo)}`;
   const ruta = (archivo) => escaparAtributo(urlDe(archivo));
   const rutaEstatica = (archivo) => escaparAtributo(`${base}${encodeURIComponent(archivo)}`);
   const respaldo = (archivo) => (fotoPublica ? ` data-respaldo="${rutaEstatica(archivo)}"` : '');
   const principal640 = variante640(fotos[0]);
   const respaldoPrincipal = `${baseAbs}${encodeURIComponent(principal640)}`;
-  const ogImage = fotoPublica ? (fotoPublica(principal640) || respaldoPrincipal) : respaldoPrincipal;
+  const ogImage = fotoPublica ? (fotoPublica(principal640, inmueble.ref) || respaldoPrincipal) : respaldoPrincipal;
   const lista = JSON.stringify(fotos.map((f) => urlDe(f)));
   const lista640 = JSON.stringify(fotos.map((f) => urlDe(variante640(f))));
   const listaEstatica = fotoPublica ? JSON.stringify(fotos.map((f) => `${base}${encodeURIComponent(f)}`)) : '';
@@ -247,16 +247,31 @@ function jsonLdOrganizacion(config = {}) {
   return jsonLd(objeto);
 }
 
+export function seleccionarRelacionadas(otros = [], inmueble = {}, maximo = 3, azar = Math.random) {
+  const estados = new Set(['disponible', 'reservado']);
+  const candidatas = (Array.isArray(otros) ? otros : []).filter((otro) => {
+    if (!otro || !otro.ref || otro.ref === inmueble.ref) return false;
+    const estado = String(otro.estado || 'disponible').toLowerCase();
+    return estados.has(estado);
+  });
+  for (let i = candidatas.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(azar() * (i + 1));
+    [candidatas[i], candidatas[j]] = [candidatas[j], candidatas[i]];
+  }
+  return candidatas.slice(0, maximo);
+}
+
 function tarjetaRelacionada(inmueble, opciones = {}) {
   const ref = inmueble.ref || '';
   const url = `../inmueble/${slugDe(inmueble)}.html`;
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
   const fotoPublica = typeof opciones.fotoUrl === 'function' ? opciones.fotoUrl : null;
-  const srcFoto = fotos.length > 0
-    ? ((fotoPublica && fotoPublica(variante640(fotos[0]))) || `../fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}`)
-    : '';
-  const foto = fotos.length > 0
-    ? `<img src="${escaparAtributo(srcFoto)}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
+  const archivoFoto = fotos.length > 0 ? variante640(fotos[0]) : '';
+  const rutaEstatica = archivoFoto ? `../fotos/${ref}/${archivoFoto}` : '';
+  const srcFoto = (fotoPublica && archivoFoto ? (fotoPublica(archivoFoto, ref) || '') : '') || rutaEstatica;
+  const respaldoFoto = fotoPublica && rutaEstatica ? ` data-respaldo="${escaparAtributo(rutaEstatica)}"` : '';
+  const foto = archivoFoto
+    ? `<img src="${escaparAtributo(srcFoto)}"${respaldoFoto} alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
     : marcadorFoto(inmueble);
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
   const datos = [
@@ -323,10 +338,12 @@ export function fichaHTML(inmueble, config = {}, otros = [], opciones = {}) {
     ? `<img class="ficha-asesor__foto" src="${escaparAtributo(asesorFoto.href)}" alt="Foto de ${escaparAtributo(asesorNombre)}" width="44" height="44" loading="lazy" decoding="async">`
     : `<span class="ficha-asesor__iniciales" aria-hidden="true">${escaparHtml(inicialesAsesor)}</span>`;
 
-  const relacionados = (Array.isArray(otros) ? otros : [])
-    .filter((otro) => otro && otro.ref !== inmueble.ref)
-    .sort((a, b) => (a.zona === inmueble.zona ? 0 : 1) - (b.zona === inmueble.zona ? 0 : 1))
-    .slice(0, 3);
+  const relacionados = seleccionarRelacionadas(
+    otros,
+    inmueble,
+    3,
+    typeof opciones.azar === 'function' ? opciones.azar : Math.random
+  );
 
   const bloqueRelacionados = relacionados.length === 0 ? '' : `<section class="banda banda--alterna" aria-labelledby="titulo-relacionados">
     <div class="contenedor">

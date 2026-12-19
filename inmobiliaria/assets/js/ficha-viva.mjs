@@ -24,7 +24,7 @@ function visible(inmueble) {
 
 function htmlDe(inmueble, lista) {
   return fichaHTML(inmueble, SITIO, lista, {
-    fotoUrl: (archivo) => urlFotoPublica(inmueble.ref, archivo)
+    fotoUrl: (archivo, ref) => urlFotoPublica(ref || inmueble.ref, archivo)
   });
 }
 
