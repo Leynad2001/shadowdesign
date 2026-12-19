@@ -471,38 +471,6 @@
       "estado": "disponible",
       "asesor": "Daniel",
       "demo": true
-    },
-    {
-      "ref": "REF-021",
-      "titulo": "Casa prueba 18 dic",
-      "tipo": "casa",
-      "operacion": "venta",
-      "precio": 20000,
-      "zona": "Rancho Boyeros",
-      "municipio": "Boyeros",
-      "habitaciones": 0,
-      "banos": 0,
-      "metros": 0,
-      "plantas": 0,
-      "gasCalle": false,
-      "telefonoFijo": false,
-      "cisterna": false,
-      "electricidad": "frecuentes",
-      "caracteristicas": [
-        "patio",
-        "terraza",
-        "balcón",
-        "piscina",
-        "amueblado"
-      ],
-      "descripcion": "Prueba piloto",
-      "fotos": [],
-      "masBuscada": false,
-      "alta": "2026-12-19",
-      "estado": "disponible",
-      "asesor": "Laura Patiño",
-      "whatsapp": "5350524448",
-      "demo": true
     }
   ]
 }
