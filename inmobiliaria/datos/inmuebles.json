@@ -503,6 +503,40 @@
       "asesor": "Laura Patiño",
       "whatsapp": "5350524448",
       "demo": true
+    },
+    {
+      "ref": "REF-022",
+      "titulo": "Casa prueba 2",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 10000,
+      "zona": "Dragones",
+      "municipio": "Centro Habana",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": true,
+      "telefonoFijo": true,
+      "cisterna": true,
+      "electricidad": "frecuentes",
+      "caracteristicas": [
+        "terraza",
+        "balcón",
+        "piscina",
+        "amueblado",
+        "agua las 24 h",
+        "vista al mar"
+      ],
+      "descripcion": "Otra prueba",
+      "fotos": [],
+      "masBuscada": true,
+      "alta": "2026-12-19",
+      "estado": "reservado",
+      "asesor": "Laura Patiño",
+      "whatsapp": "5350524448",
+      "demo": true,
+      "negociable": true
     }
   ]
 }
