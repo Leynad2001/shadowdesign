@@ -22,8 +22,9 @@ import {
 import { actualizarBarraComparar } from './comparar-barra.mjs';
 import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
 import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
+import { cargarInmuebles } from './datos-vivos.mjs';
 
-const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
+let inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
 
 const porId = (id) => document.getElementById(id);
 
@@ -212,7 +213,8 @@ function actualizar() {
   pintar(filtros);
 }
 
-function iniciar() {
+async function iniciar() {
+  inmuebles = await cargarInmuebles(inmuebles);
   pintarOpciones();
 
   const formulario = porId('filtros');

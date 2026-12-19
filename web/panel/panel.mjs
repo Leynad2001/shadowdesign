@@ -203,7 +203,6 @@ function inmuebleVacio() {
     caracteristicas: [],
     descripcion: '',
     fotos: [],
-    destacado: false,
     masBuscada: false,
     alta: new Date().toISOString().slice(0, 10),
     estado: 'disponible',
@@ -310,7 +309,6 @@ function escribirFicha(inmueble) {
     .filter((texto) => !conocidas.has(normalizarTexto(texto)))
     .join(', ');
   $('f-descripcion').value = inmueble.descripcion || '';
-  $('f-destacado').checked = inmueble.destacado === true;
   $('f-masbuscada').checked = inmueble.masBuscada === true;
   $('f-alta').value = inmueble.alta || '';
   $('f-estado').value = inmueble.estado || 'disponible';
@@ -352,7 +350,6 @@ function leerFicha() {
     ].filter((valor, i, lista) => lista.findIndex((otro) => normalizarTexto(otro) === normalizarTexto(valor)) === i),
     descripcion: $('f-descripcion').value.trim(),
     fotos: [],
-    destacado: $('f-destacado').checked,
     masBuscada: $('f-masbuscada').checked,
     alta: $('f-alta').value,
     estado: $('f-estado').value,

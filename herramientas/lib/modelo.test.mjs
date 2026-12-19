@@ -15,6 +15,13 @@ test('un inmueble completo no da errores', () => {
   assert.deepEqual(validarInmueble(base), []);
 });
 
+test('destacar en portada ya no es obligatorio; solo cuenta masBuscada', () => {
+  const sinDestacado = { ...base };
+  delete sinDestacado.destacado;
+  assert.deepEqual(validarInmueble(sinDestacado), []);
+  assert.match(validarInmueble({ ...base, masBuscada: 'si' }).join(' '), /masBuscada/);
+});
+
 test('falta la referencia', () => {
   assert.match(validarInmueble({ ...base, ref: '' }).join(' '), /ref/);
 });

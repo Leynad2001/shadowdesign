@@ -3,7 +3,41 @@ import { formatearVisitas, sumarVisita } from './visitas.mjs';
 import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './favoritos.mjs';
 import { actualizarBarraComparar } from './comparar-barra.mjs';
 import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
-import { haceCuanto } from './formato.mjs';
+import { formatearPrecio, haceCuanto } from './formato.mjs';
+
+/** Refresca precio, asesor y WhatsApp con el catálogo vivo del panel. */
+async function actualizarEnVivo(raiz, ref) {
+  if (!ref || typeof fetch !== 'function') return;
+  let inmueble = null;
+  try {
+    const respuesta = await fetch(new URL('../datos/inmuebles.json', document.baseURI), { cache: 'no-store' });
+    if (!respuesta.ok) return;
+    const datos = await respuesta.json();
+    inmueble = (Array.isArray(datos?.inmuebles) ? datos.inmuebles : [])
+      .find((item) => item && item.ref === ref) || null;
+  } catch {
+    return;
+  }
+  if (!inmueble) return;
+  const precio = raiz.querySelector('.ficha-precio');
+  if (precio && inmueble.precio != null) precio.textContent = formatearPrecio(inmueble.precio);
+  const nombre = raiz.querySelector('.ficha-asesor__nombre');
+  if (nombre && inmueble.asesor) nombre.textContent = inmueble.asesor;
+  const whatsapp = String(inmueble.whatsapp || '').replace(/\D/g, '');
+  if (!whatsapp) return;
+  const formulario = document.getElementById('ficha-pedir');
+  if (formulario) formulario.setAttribute('data-whatsapp', whatsapp);
+  const consultar = raiz.querySelector('.btn-whatsapp');
+  if (consultar) {
+    try {
+      const url = new URL(consultar.href);
+      url.pathname = `/${whatsapp}`;
+      consultar.href = url.toString();
+    } catch {
+      // Si el enlace no es una URL válida se deja como está.
+    }
+  }
+}
 
 function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
   boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
@@ -88,6 +122,7 @@ export function iniciarFicha() {
   const ref = raiz.getAttribute('data-ref') || '';
   const id = raiz.getAttribute('data-id') || ref;
   const titulo = raiz.getAttribute('data-titulo') || document.title;
+  actualizarEnVivo(raiz, ref);
 
   const visitas = document.getElementById('ficha-visitas');
   if (visitas) {

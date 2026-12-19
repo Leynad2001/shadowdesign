@@ -85,7 +85,7 @@ export function validarInmueble(inmueble, { refs = new Set(), demo = false } = {
   if (!demo && (!Array.isArray(dato.fotos) || dato.fotos.length === 0)) {
     errores.push(`${prefijo} debe tener al menos una foto.`);
   }
-  if (typeof dato.destacado !== 'boolean') {
+  if (dato.destacado !== undefined && typeof dato.destacado !== 'boolean') {
     errores.push(`${prefijo} destacado debe ser verdadero o falso.`);
   }
   if (dato.masBuscada !== undefined && typeof dato.masBuscada !== 'boolean') {

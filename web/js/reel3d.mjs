@@ -41,17 +41,29 @@ function tarjetaReel(inmueble, visitas) {
     </article>`;
 }
 
-/** Elige y ordena las viviendas del reel: destacadas y más buscadas primero. */
+/** Elige y ordena las viviendas del reel: las marcadas primero, luego las más visitadas. */
 export function seleccionarReel(datos = [], visitas = {}, maximo = MAXIMO) {
-  const porBuscada = (a, b) => (b.masBuscada ? 1 : 0) - (a.masBuscada ? 1 : 0);
-  const porDestacada = (a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0);
+  const porVisitas = (a, b) => (Number(visitas[b.ref]) || 0) - (Number(visitas[a.ref]) || 0);
   const porAlta = (a, b) => (Date.parse(String(b.alta || '')) || 0) - (Date.parse(String(a.alta || '')) || 0);
-  return [...disponibles(datos)]
-    .sort((a, b) => porDestacada(a, b)
-      || porBuscada(a, b)
-      || ((Number(visitas[b.ref]) || 0) - (Number(visitas[a.ref]) || 0))
-      || porAlta(a, b))
-    .slice(0, maximo);
+  const orden = (a, b) => porVisitas(a, b) || porAlta(a, b);
+  const lista = disponibles(datos);
+  const marcadas = lista.filter((i) => i.masBuscada === true).sort(orden);
+  const resto = lista.filter((i) => i.masBuscada !== true).sort(orden);
+  return [...marcadas, ...resto].slice(0, maximo);
+}
+
+/** Lee el catálogo publicado para que el reel no dependa de regenerar el HTML. */
+export async function cargarCatalogo(respaldo = []) {
+  if (typeof fetch !== 'function' || typeof document === 'undefined') return respaldo;
+  try {
+    const url = new URL('datos/inmuebles.json', document.baseURI);
+    const respuesta = await fetch(url, { cache: 'no-store' });
+    if (!respuesta.ok) return respaldo;
+    const datos = await respuesta.json();
+    return Array.isArray(datos?.inmuebles) ? datos.inmuebles : respaldo;
+  } catch {
+    return respaldo;
+  }
 }
 
 export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
@@ -61,7 +73,9 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   const candidatas = disponibles(datos);
   if (candidatas.length === 0) return null;
 
-  const ordenar = (v) => seleccionarReel(candidatas, v, MAXIMO);
+  const frescas = disponibles(await cargarCatalogo(candidatas));
+  if (frescas.length === 0) return null;
+  const ordenar = (v) => seleccionarReel(frescas, v, MAXIMO);
 
   let tarjetas = [];
   let ordenActual = '';
@@ -187,7 +201,7 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
 
   colocar(ordenar({}), {});
 
-  const visitas = await leerVisitas(candidatas.map((i) => i.ref)).catch(() => ({}));
+  const visitas = await leerVisitas(frescas.map((i) => i.ref)).catch(() => ({}));
   const lista = ordenar(visitas);
   if (lista.map((i) => i.ref).join('|') !== ordenActual) {
     colocar(lista, visitas);

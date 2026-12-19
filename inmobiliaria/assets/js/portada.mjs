@@ -6,6 +6,7 @@ import { escaparAtributo, escaparHtml } from './html.mjs';
 import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
+import { cargarInmuebles } from './datos-vivos.mjs';
 import { esNuevo, slugBarrio } from './formato.mjs';
 import { REPRESENTATIVOS, fotoMunicipio } from './barrios-representativos.mjs';
 import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
@@ -14,7 +15,7 @@ const MAX_NUEVOS = 8;
 const MAX_ULTIMAS = 3;
 const DIAS_NUEVO = 30;
 
-const inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
+let inmuebles = Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : [];
 
 function rellenarMunicipios() {
   const select = document.getElementById('b-municipio');
@@ -241,7 +242,8 @@ function pintarMunicipios() {
   }
 }
 
-function iniciar() {
+async function iniciar() {
+  inmuebles = await cargarInmuebles(inmuebles);
   rellenarMunicipios();
   cifras();
   montarReel({ datos: inmuebles });
