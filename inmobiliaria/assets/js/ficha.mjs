@@ -4,20 +4,13 @@ import { alternarComparado, alternarFavorito, esComparado, esFavorito } from './
 import { actualizarBarraComparar } from './comparar-barra.mjs';
 import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
 import { formatearPrecio, haceCuanto } from './formato.mjs';
+import { cargarInmuebles } from './datos-vivos.mjs';
 
 /** Refresca precio, asesor y WhatsApp con el catálogo vivo del panel. */
 async function actualizarEnVivo(raiz, ref) {
-  if (!ref || typeof fetch !== 'function') return;
-  let inmueble = null;
-  try {
-    const respuesta = await fetch(new URL('../datos/inmuebles.json', document.baseURI), { cache: 'no-store' });
-    if (!respuesta.ok) return;
-    const datos = await respuesta.json();
-    inmueble = (Array.isArray(datos?.inmuebles) ? datos.inmuebles : [])
-      .find((item) => item && item.ref === ref) || null;
-  } catch {
-    return;
-  }
+  if (!ref) return;
+  const lista = await cargarInmuebles([]);
+  const inmueble = lista.find((item) => item && item.ref === ref) || null;
   if (!inmueble) return;
   const precio = raiz.querySelector('.ficha-precio');
   if (precio && inmueble.precio != null) precio.textContent = formatearPrecio(inmueble.precio);

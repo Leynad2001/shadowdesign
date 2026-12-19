@@ -4,5 +4,6 @@ export const APPWRITE = Object.freeze({
   "proyecto": "6b2298850021a6c23c9c",
   "funcion": "panel-github",
   "funcionBorrarCuenta": "borrar-cuenta",
-  "funcionResolverAcceso": "borrar-cuenta"
+  "funcionResolverAcceso": "borrar-cuenta",
+  "bucket": "inmobiliaria-publica"
 });

@@ -2,6 +2,7 @@
 import { formatearPrecio, haceCuanto, idPublico, plural, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
 import { icono } from './iconos.mjs';
+import { urlFotoPublica } from './datos-vivos.mjs';
 
 const ETIQUETAS = { reservado: 'Reservado' };
 
@@ -35,8 +36,9 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const url = `${base}inmueble/${slugDe(inmueble)}.html`;
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
 
+  const respaldoFoto = fotos.length > 0 ? urlFotoPublica(ref, variante640(fotos[0])) : '';
   const foto = fotos.length > 0
-    ? `<img src="${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
+    ? `<img src="${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}"${respaldoFoto ? ` data-respaldo="${escaparAtributo(respaldoFoto)}"` : ''} alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
     : marcadorFoto(inmueble);
 
   const etiqueta = ETIQUETAS[inmueble.estado]
@@ -81,9 +83,10 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     : 'Precio a consultar';
 
   const urls = fotos.map((f) => `${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(f))}`);
+  const respaldos = fotos.map((f) => urlFotoPublica(ref, variante640(f)));
   const conCarrusel = opciones.carrusel === true && urls.length > 1;
   const controles = conCarrusel
-    ? `<div class="tarjeta__media" data-carrusel data-fotos="${escaparAtributo(JSON.stringify(urls))}">
+    ? `<div class="tarjeta__media" data-carrusel data-fotos="${escaparAtributo(JSON.stringify(urls))}" data-respaldos="${escaparAtributo(JSON.stringify(respaldos))}">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="${escaparAtributo(url)}">
       <div class="tarjeta__foto">${foto}<span class="etiqueta etiqueta--operacion">${operacion}</span>${etiqueta}${nueva}</div>
     </a>
@@ -116,8 +119,10 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
 export function iniciarCarruseles(raiz = document) {
   for (const media of raiz.querySelectorAll('[data-carrusel]')) {
     let urls = [];
+    let respaldos = [];
     try {
       urls = JSON.parse(media.getAttribute('data-fotos') || '[]');
+      respaldos = JSON.parse(media.getAttribute('data-respaldos') || '[]');
     } catch {
       continue;
     }
@@ -129,6 +134,8 @@ export function iniciarCarruseles(raiz = document) {
 
     let indice = 0;
     const pintar = () => {
+      img.dataset.respaldoHecho = '';
+      img.setAttribute('data-respaldo', respaldos[indice] || '');
       img.src = urls[indice];
       if (cuenta) cuenta.textContent = `${indice + 1}/${urls.length}`;
     };
