@@ -207,7 +207,8 @@ function inmuebleVacio() {
     masBuscada: false,
     alta: new Date().toISOString().slice(0, 10),
     estado: 'disponible',
-    asesor: '',
+    asesor: 'Laura Patiño',
+    whatsapp: '5350524448',
     demo: esDemo()
   };
 }
@@ -313,7 +314,8 @@ function escribirFicha(inmueble) {
   $('f-masbuscada').checked = inmueble.masBuscada === true;
   $('f-alta').value = inmueble.alta || '';
   $('f-estado').value = inmueble.estado || 'disponible';
-  $('f-asesor').value = inmueble.asesor || '';
+  $('f-asesor').value = inmueble.asesor || 'Laura Patiño';
+  $('f-whatsapp').value = inmueble.whatsapp || '5350524448';
   $('f-anio').value = Number.isInteger(inmueble.anioConstruccion) ? inmueble.anioConstruccion : '';
   $('f-documentos').value = typeof inmueble.documentos === 'string' ? inmueble.documentos : '';
   $('f-forma-pago').value = typeof inmueble.formaPago === 'string' ? inmueble.formaPago : '';
@@ -355,6 +357,7 @@ function leerFicha() {
     alta: $('f-alta').value,
     estado: $('f-estado').value,
     asesor: $('f-asesor').value.trim(),
+    whatsapp: $('f-whatsapp').value.replace(/\D/g, ''),
     demo: false
   };
   const anioTexto = $('f-anio').value.trim();
@@ -453,20 +456,32 @@ async function agregarFotos(archivos) {
   $('f-fotos').disabled = true;
   avisar('Preparando las fotos…', 'info');
   let fallos = 0;
-  for (const archivo of archivos) {
-    try {
-      const { principal, mini } = await procesarArchivo(archivo);
-      fotos.push({
-        tipo: 'nuevo',
-        nombre: '',
-        rutaRef: '',
-        url: URL.createObjectURL(principal),
-        principal,
-        mini
-      });
-    } catch {
-      fallos += 1;
+  const lista = Array.from(archivos);
+  const resultados = new Array(lista.length).fill(null);
+  let siguiente = 0;
+  const trabajador = async () => {
+    while (siguiente < lista.length) {
+      const indice = siguiente;
+      siguiente += 1;
+      try {
+        resultados[indice] = await procesarArchivo(lista[indice]);
+      } catch {
+        fallos += 1;
+      }
     }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, lista.length) }, trabajador));
+  for (const resultado of resultados) {
+    if (!resultado) continue;
+    const { principal, mini } = resultado;
+    fotos.push({
+      tipo: 'nuevo',
+      nombre: '',
+      rutaRef: '',
+      url: URL.createObjectURL(principal),
+      principal,
+      mini
+    });
   }
   $('f-fotos').disabled = false;
   $('f-fotos').value = '';
@@ -487,24 +502,27 @@ async function loteFotos(entrada, original) {
   const dirViejo = original ? `datos/fotos/${original.ref}` : null;
   const finales = entrada.fotos;
   const archivos = [];
-  const contenido = [];
-
-  for (let i = 0; i < fotos.length; i += 1) {
-    const foto = fotos[i];
-    const renombrada = !original || dirViejo !== dir || foto.nombre !== finales[i];
-    if (foto.tipo === 'nuevo') {
-      contenido.push({
-        principal: await bytesDe(foto.principal),
-        mini: await bytesDe(foto.mini)
-      });
-    } else if (renombrada) {
-      const principal = await transporte.leerArchivo(`${dirViejo}/${foto.nombre}`);
-      const mini = await transporte.leerArchivo(`${dirViejo}/${nombreMini(foto.nombre)}`);
-      contenido.push({ principal, mini });
-    } else {
-      contenido.push(null);
+  const contenido = new Array(fotos.length).fill(null);
+  let siguiente = 0;
+  const trabajador = async () => {
+    while (siguiente < fotos.length) {
+      const i = siguiente;
+      siguiente += 1;
+      const foto = fotos[i];
+      const renombrada = !original || dirViejo !== dir || foto.nombre !== finales[i];
+      if (foto.tipo === 'nuevo') {
+        contenido[i] = {
+          principal: await bytesDe(foto.principal),
+          mini: await bytesDe(foto.mini)
+        };
+      } else if (renombrada) {
+        const principal = await transporte.leerArchivo(`${dirViejo}/${foto.nombre}`);
+        const mini = await transporte.leerArchivo(`${dirViejo}/${nombreMini(foto.nombre)}`);
+        contenido[i] = { principal, mini };
+      }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, fotos.length) }, trabajador));
 
   for (let i = 0; i < fotos.length; i += 1) {
     const datos = contenido[i];

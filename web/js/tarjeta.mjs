@@ -54,7 +54,7 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   </div>`
     : '';
 
-  const numeroWhatsapp = resolverWhatsapp(opciones.whatsapp);
+  const numeroWhatsapp = String(inmueble.whatsapp || '').replace(/\D/g, '') || resolverWhatsapp(opciones.whatsapp);
   const botonWhatsapp = numeroWhatsapp
     ? `
   <a class="tarjeta__whatsapp" href="${escaparAtributo(urlWhatsapp(numeroWhatsapp, inmueble))}" target="_blank" rel="noopener noreferrer" aria-label="${escaparAtributo(`Preguntar por WhatsApp por ${inmueble.titulo || 'esta propiedad'} (ID ${idPublico(ref)})`)}" title="Preguntar por WhatsApp">${SVG_WHATSAPP}</a>`

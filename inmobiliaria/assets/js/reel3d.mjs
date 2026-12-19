@@ -6,7 +6,6 @@ import { icono } from './iconos.mjs';
 import { leerVisitas, formatearVisitas } from './visitas.mjs';
 
 const MAXIMO = 5;
-const CANDIDATAS = 12;
 // Cada cuánto avanza el reel. En el móvil la tarjeta se lee de un vistazo, así
 // que un compás más lento parecía congelado; en el ordenador 5 s también se
 // hacían largos. Los dos van al mismo ritmo.
@@ -42,18 +41,27 @@ function tarjetaReel(inmueble, visitas) {
     </article>`;
 }
 
+/** Elige y ordena las viviendas del reel: destacadas y más buscadas primero. */
+export function seleccionarReel(datos = [], visitas = {}, maximo = MAXIMO) {
+  const porBuscada = (a, b) => (b.masBuscada ? 1 : 0) - (a.masBuscada ? 1 : 0);
+  const porDestacada = (a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0);
+  const porAlta = (a, b) => (Date.parse(String(b.alta || '')) || 0) - (Date.parse(String(a.alta || '')) || 0);
+  return [...disponibles(datos)]
+    .sort((a, b) => porDestacada(a, b)
+      || porBuscada(a, b)
+      || ((Number(visitas[b.ref]) || 0) - (Number(visitas[a.ref]) || 0))
+      || porAlta(a, b))
+    .slice(0, maximo);
+}
+
 export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
   const pista = document.getElementById('reel-pista');
   if (!pista) return null;
 
-  const candidatas = disponibles(datos).slice(0, CANDIDATAS);
+  const candidatas = disponibles(datos);
   if (candidatas.length === 0) return null;
 
-  const porBuscada = (a, b) => (b.masBuscada ? 1 : 0) - (a.masBuscada ? 1 : 0);
-  const porAlta = (a, b) => (Date.parse(String(b.alta || '')) || 0) - (Date.parse(String(a.alta || '')) || 0);
-  const ordenar = (v) => [...candidatas]
-    .sort((a, b) => ((Number(v[b.ref]) || 0) - (Number(v[a.ref]) || 0)) || porBuscada(a, b) || porAlta(a, b))
-    .slice(0, MAXIMO);
+  const ordenar = (v) => seleccionarReel(candidatas, v, MAXIMO);
 
   let tarjetas = [];
   let ordenActual = '';

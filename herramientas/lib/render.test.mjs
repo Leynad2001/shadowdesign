@@ -106,15 +106,18 @@ test('la ficha incluye JSON-LD de RealEstateListing válido', () => {
   assert.equal(datos.provider.telephone, '+5359729996');
 });
 
-test('la tarjeta del asesor muestra el nombre y las iniciales sin foto', () => {
-  const html = fichaHTML(casa, { ...config, asesor: 'Daniel Pérez' });
-  assert.match(html, /class="ficha-asesor"/);
-  assert.match(html, /Le atiende/);
-  assert.match(html, /Daniel Pérez/);
-  assert.match(html, /class="ficha-asesor__iniciales"[^>]*>DP</);
-  assert.doesNotMatch(html, /ficha-asesor__foto/);
-  const conFoto = fichaHTML(casa, { ...config, asesor: 'Daniel', asesorFoto: 'https://ejemplo.test/daniel.jpg' });
-  assert.match(conFoto, /class="ficha-asesor__foto" src="https:\/\/ejemplo\.test\/daniel\.jpg"/);
+test('la tarjeta del asesor usa el del inmueble y si falta el de la agencia', () => {
+  const conInmueble = fichaHTML(casa, { ...config, asesor: 'Daniel Pérez', asesorFoto: 'https://ejemplo.test/daniel.jpg' });
+  assert.match(conInmueble, /class="ficha-asesor"/);
+  assert.match(conInmueble, /Le atiende/);
+  assert.match(conInmueble, /<strong class="ficha-asesor__nombre">Daniel<\/strong>/);
+  assert.match(conInmueble, /class="ficha-asesor__iniciales"[^>]*>D</);
+  assert.doesNotMatch(conInmueble, /ficha-asesor__foto/);
+  const sinInmueble = fichaHTML({ ...casa, asesor: '' }, { ...config, asesor: 'Daniel Pérez', asesorFoto: 'https://ejemplo.test/daniel.jpg' });
+  assert.match(sinInmueble, /Daniel Pérez/);
+  assert.match(sinInmueble, /class="ficha-asesor__foto" src="https:\/\/ejemplo\.test\/daniel\.jpg"/);
+  const sinFoto = fichaHTML({ ...casa, asesor: '' }, { ...config, asesor: 'Daniel Pérez' });
+  assert.match(sinFoto, /class="ficha-asesor__iniciales"[^>]*>DP</);
 });
 
 test('la plantilla inyecta el JSON-LD de la organización en la portada', () => {

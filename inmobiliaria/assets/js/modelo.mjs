@@ -121,6 +121,11 @@ export function validarInmueble(inmueble, { refs = new Set(), demo = false } = {
   if (typeof dato.asesor !== 'string' || !dato.asesor.trim()) {
     errores.push(`${prefijo} falta el asesor.`);
   }
+  if (dato.whatsapp !== undefined && dato.whatsapp !== null && String(dato.whatsapp).trim() !== '') {
+    if (typeof dato.whatsapp !== 'string' || !/^\d{7,15}$/.test(dato.whatsapp.trim())) {
+      errores.push(`${prefijo} el WhatsApp debe ser un número de 7 a 15 dígitos.`);
+    }
+  }
   if (demo && dato.demo !== true) {
     errores.push(`${prefijo} debe estar marcado como demo en un catálogo de demostración.`);
   }

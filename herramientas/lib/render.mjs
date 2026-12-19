@@ -176,7 +176,7 @@ function jsonLdFicha(inmueble, config, urlPagina, ogImage) {
   const sitio = String(config.sitio || '').replace(/\/+$/, '');
   const proveedor = { '@type': 'RealEstateAgent', name: config.marca?.nombre || 'Inmobiliaria' };
   if (sitio) proveedor.url = `${sitio}/`;
-  const telefono = String(config.whatsapp || '').replace(/\D/g, '');
+  const telefono = String(inmueble.whatsapp || config.whatsapp || '').replace(/\D/g, '');
   if (telefono) proveedor.telephone = `+${telefono}`;
   const disponibilidad = inmueble.estado === 'vendido'
     ? 'https://schema.org/SoldOut'
@@ -278,7 +278,8 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
   const fotosInfo = bloqueFotos(inmueble, config);
   const precio = formatearPrecio(inmueble.precio);
   const mensaje = `Hola, me interesa la propiedad con ID ${idPublico(inmueble.ref)} (${inmueble.titulo || ''}, ${inmueble.zona || ''}). ¿Sigue disponible?`;
-  const waUrl = `https://wa.me/${encodeURIComponent(String(config.whatsapp || ''))}?text=${encodeURIComponent(mensaje)}`;
+  const whatsappPropiedad = String(inmueble.whatsapp || config.whatsapp || '').replace(/\D/g, '');
+  const waUrl = `https://wa.me/${encodeURIComponent(whatsappPropiedad)}?text=${encodeURIComponent(mensaje)}`;
   const domain = extraerDominio(sitio);
   const jsonLdPagina = jsonLdFicha(inmueble, config, urlPagina, fotosInfo.ogImage);
 
@@ -299,8 +300,9 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
 
   const multimedia = bloqueMultimedia(inmueble);
 
-  const asesorNombre = config.asesor || 'nuestro asesor';
-  const asesorFoto = urlSegura(config.asesorFoto);
+  const asesorNombre = inmueble.asesor || config.asesor || 'nuestro asesor';
+  const usaFotoDeAgencia = !inmueble.asesor || inmueble.asesor === config.asesor;
+  const asesorFoto = usaFotoDeAgencia ? urlSegura(config.asesorFoto) : null;
   const inicialesAsesor = String(asesorNombre).trim().split(/\s+/).slice(0, 2)
     .map((parte) => parte[0] || '').join('').toUpperCase() || 'A';
   const avatarAsesor = asesorFoto
@@ -477,7 +479,7 @@ export function fichaHTML(inmueble, config = {}, otros = []) {
           </div>
           <p class="nota-privacidad">Zona: ${escaparHtml(inmueble.zona || '')}. No se publica la dirección exacta.</p>
           <a class="btn btn-whatsapp" href="${escaparAtributo(waUrl)}" rel="noopener noreferrer" target="_blank">Consultar por WhatsApp</a>
-          <form class="ficha-pedir" id="ficha-pedir" data-whatsapp="${escaparAtributo(String(config.whatsapp || ''))}">
+          <form class="ficha-pedir" id="ficha-pedir" data-whatsapp="${escaparAtributo(whatsappPropiedad)}">
             <h3>Pedir una visita</h3>
             <label>Su nombre<input type="text" name="nombre" autocomplete="name" required></label>
             <div class="fila">

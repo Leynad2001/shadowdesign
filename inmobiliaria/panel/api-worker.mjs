@@ -90,25 +90,53 @@ export async function leerArchivoRemoto(ruta, { deps = null } = {}) {
   return deBase64(datos.bytesBase64);
 }
 
+const LIMITE_TANDA = 4_000_000;
+
+/** Reparte el lote en tandas que quepan en el límite; el catálogo va al final. */
+export function trocearLote(lote = [], limite = LIMITE_TANDA) {
+  const esCatalogo = (item) => item && item.ruta === 'datos/inmuebles.json' && typeof item.texto === 'string';
+  const prioridad = [...lote.filter((item) => !esCatalogo(item)), ...lote.filter(esCatalogo)];
+  const tandas = [];
+  let actual = [];
+  for (const item of prioridad) {
+    const tamano = JSON.stringify({ archivos: [...actual, item] }).length;
+    if (tamano > limite) {
+      if (actual.length === 0) {
+        throw new Error('El lote es demasiado grande para guardarlo de una vez. Prueba con menos fotos o más ligeras.');
+      }
+      tandas.push(actual);
+      actual = [item];
+      if (JSON.stringify({ archivos: actual }).length > limite) {
+        throw new Error('El lote es demasiado grande para guardarlo de una vez. Prueba con menos fotos o más ligeras.');
+      }
+    } else {
+      actual.push(item);
+    }
+  }
+  if (actual.length > 0) tandas.push(actual);
+  return tandas;
+}
+
 export async function guardarRemoto(archivos = [], { deps = null } = {}) {
   const lote = prepararLote(archivos);
-  const cuerpo = JSON.stringify({ archivos: lote });
-  if (cuerpo.length > LIMITE_LOTE) {
-    throw new Error('El lote es demasiado grande para guardarlo de una vez. Prueba con menos fotos o más ligeras.');
-  }
+  const tandas = JSON.stringify({ archivos: lote }).length <= LIMITE_TANDA ? [lote] : trocearLote(lote);
   const base = deps || await dependenciasPorDefecto();
-  let ejecucion;
-  try {
-    ejecucion = await base.ejecutarFuncion(base.config.funcion, {
-      method: 'PUT',
-      xpath: '/lote',
-      body: cuerpo
-    });
-  } catch {
-    throw new Error('Sin conexión con el servidor del panel. Comprueba tu internet.');
+  let ultimo = null;
+  for (const tanda of tandas) {
+    const cuerpo = JSON.stringify({ archivos: tanda });
+    let ejecucion;
+    try {
+      ejecucion = await base.ejecutarFuncion(base.config.funcion, {
+        method: 'PUT',
+        xpath: '/lote',
+        body: cuerpo
+      });
+    } catch {
+      throw new Error('Sin conexión con el servidor del panel. Comprueba tu internet.');
+    }
+    ultimo = leerRespuesta(ejecucion, 'No se pudo guardar') || { ok: true };
   }
-  const datos = leerRespuesta(ejecucion, 'No se pudo guardar');
-  return datos || { ok: true };
+  return ultimo || { ok: true };
 }
 
 /** Devuelve el usuario/rol actual desde la sesión de Appwrite, o null. */
