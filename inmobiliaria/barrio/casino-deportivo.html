@@ -72,11 +72,11 @@
         <h1>Casino Deportivo</h1>
         
         <p class="barrio-hero__intro">Barrio residencial y tranquilo, con avenidas amplias y servicios de cercanía.</p>
-        <p class="barrio-hero__cuenta">1 propiedad publicada · Municipio Cerro · <a href="../catalogo.html?zona=Casino%20Deportivo">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta" data-barrio-cuenta>1 propiedad publicada · Municipio Cerro · <a href="../catalogo.html?zona=Casino%20Deportivo">ver en el catálogo</a></p>
       </div>
     </section>
 
-    <section class="banda contenedor" aria-labelledby="titulo-barrio">
+    <section class="banda contenedor" aria-labelledby="titulo-barrio" data-barrio="casino-deportivo" data-barrio-nombre="Casino Deportivo" data-barrio-municipio="Cerro">
       <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Disponibles ahora</p>
@@ -84,7 +84,7 @@
         </div>
         <a href="../catalogo.html?zona=Casino%20Deportivo">Filtrar en el catálogo</a>
       </div>
-      <div class="rejilla">
+      <div class="rejilla" data-barrio-lista>
 <article class="tarjeta" data-reveal>
   <div class="tarjeta__media">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/apartamento-economico-en-casino-deportivo-ref-009.html">
@@ -192,6 +192,7 @@
     </div>
   </footer>
 
+  <script type="module" src="../assets/js/barrio-vivo.mjs"></script>
   <script type="module" src="../assets/js/nav.mjs"></script>
 </body>
 </html>

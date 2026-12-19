@@ -3,6 +3,7 @@ import { disponibles } from './filtros.mjs';
 import { formatearPrecio, idPublico, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml } from './html.mjs';
 import { CLAVE_COMPARAR, leerLista } from './favoritos.mjs';
+import { cargarInmuebles } from './datos-vivos.mjs';
 
 // Puntos que aporta cada extra. El total se limita a 30.
 const EXTRAS = [
@@ -76,7 +77,7 @@ function nivelTexto(inmueble) {
   return `<span class="nivel nivel--${nivel}">${escaparHtml(etiqueta)}</span> <span class="comparar__puntos">${puntos}/100</span>`;
 }
 
-export function iniciarComparar() {
+export async function iniciarComparar() {
   const contenedor = document.getElementById('comparar-tabla');
   const vacio = document.getElementById('comparar-vacio');
   const nota = document.getElementById('comparar-nota');
@@ -85,7 +86,8 @@ export function iniciarComparar() {
   const params = new URLSearchParams(location.search);
   const desdeUrl = (params.get('ids') || '').split(',').map((x) => x.trim()).filter(Boolean);
   const ids = desdeUrl.length > 0 ? desdeUrl : leerLista(CLAVE_COMPARAR);
-  const todos = disponibles(globalThis.INMUEBLES || []);
+  const catalogo = await cargarInmuebles(Array.isArray(globalThis.INMUEBLES) ? globalThis.INMUEBLES : []);
+  const todos = disponibles(catalogo);
   const porId = new Map(todos.map((i) => [idPublico(i.ref), i]));
   const elegidos = ids.map((id) => porId.get(id)).filter(Boolean);
 

@@ -4,7 +4,7 @@ import { formatearPrecio, idPublico, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
 import { icono } from './iconos.mjs';
 import { leerVisitas, formatearVisitas } from './visitas.mjs';
-import { cargarInmuebles, urlFotoPublica } from './datos-vivos.mjs';
+import { cargarInmuebles, urlFotoPublica, versionCatalogo } from './datos-vivos.mjs';
 
 const MAXIMO = 5;
 // Cada cuánto avanza el reel. En el móvil la tarjeta se lee de un vistazo, así
@@ -19,8 +19,13 @@ function tarjetaReel(inmueble, visitas) {
       const base = `./fotos/${escaparAtributo(inmueble.ref)}/`;
       const grande = base + escaparAtributo(fotos[0]);
       const pequena = base + escaparAtributo(variante640(fotos[0]));
-      const respaldo = escaparAtributo(urlFotoPublica(inmueble.ref, variante640(fotos[0])));
-      return `<picture><source media="(max-width: 620px)" srcset="${pequena}"><img src="${pequena}" srcset="${pequena} 640w, ${grande} 1200w" data-respaldo="${respaldo}" sizes="(max-width: 620px) 88vw, 400px" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" decoding="async" width="1200" height="800"></picture>`;
+      const publicaGrande = urlFotoPublica(inmueble.ref, fotos[0]);
+      const publicaPequena = urlFotoPublica(inmueble.ref, variante640(fotos[0]));
+      if (versionCatalogo() > 0 && publicaGrande && publicaPequena) {
+        return `<picture><source media="(max-width: 620px)" srcset="${escaparAtributo(publicaPequena)}"><img src="${escaparAtributo(publicaGrande)}" srcset="${escaparAtributo(publicaPequena)} 640w, ${escaparAtributo(publicaGrande)} 1200w" data-respaldo="${escaparAtributo(pequena)}" sizes="(max-width: 620px) 88vw, 400px" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" decoding="async" width="1200" height="800"></picture>`;
+      }
+      const respaldo = escaparAtributo(publicaPequena);
+      return `<picture><source media="(max-width: 620px)" srcset="${pequena}"><img src="${pequena}" srcset="${pequena} 640w, ${grande} 1200w"${respaldo ? ` data-respaldo="${respaldo}"` : ''} sizes="(max-width: 620px) 88vw, 400px" alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" decoding="async" width="1200" height="800"></picture>`;
     })()
     : marcadorFoto(inmueble);
   const periodo = inmueble.operacion === 'alquiler' ? ' <span class="tarjeta__periodo">/mes</span>' : '';
@@ -43,15 +48,15 @@ function tarjetaReel(inmueble, visitas) {
     </article>`;
 }
 
-/** Elige y ordena las viviendas del reel: las marcadas primero, luego las más visitadas. */
+/** Elige las viviendas marcadas como destacadas, ordenadas por visitas y alta. */
 export function seleccionarReel(datos = [], visitas = {}, maximo = MAXIMO) {
   const porVisitas = (a, b) => (Number(visitas[b.ref]) || 0) - (Number(visitas[a.ref]) || 0);
   const porAlta = (a, b) => (Date.parse(String(b.alta || '')) || 0) - (Date.parse(String(a.alta || '')) || 0);
-  const orden = (a, b) => porVisitas(a, b) || porAlta(a, b);
   const lista = disponibles(datos);
-  const marcadas = lista.filter((i) => i.masBuscada === true).sort(orden);
-  const resto = lista.filter((i) => i.masBuscada !== true).sort(orden);
-  return [...marcadas, ...resto].slice(0, maximo);
+  return lista
+    .filter((i) => i.masBuscada === true)
+    .sort((a, b) => porVisitas(a, b) || porAlta(a, b))
+    .slice(0, maximo);
 }
 
 /** Lee el catálogo en vivo (Appwrite y, si falla, el sitio publicado). */
@@ -68,6 +73,14 @@ export async function montarReel({ datos = globalThis.INMUEBLES || [] } = {}) {
 
   const frescas = disponibles(await cargarCatalogo(candidatas));
   if (frescas.length === 0) return null;
+  if (seleccionarReel(frescas, {}, MAXIMO).length === 0) {
+    const seccion = document.getElementById('seccion-visitadas');
+    if (seccion) seccion.hidden = true;
+    pista.innerHTML = '';
+    const listaPuntos = document.getElementById('reel-puntos');
+    if (listaPuntos) listaPuntos.innerHTML = '';
+    return null;
+  }
   const ordenar = (v) => seleccionarReel(frescas, v, MAXIMO);
 
   let tarjetas = [];

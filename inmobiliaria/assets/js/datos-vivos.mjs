@@ -39,6 +39,10 @@ export function urlFotoPublica(ref, archivo) {
   return `${base}/${encodeURIComponent(idFotoPublica(ref, archivo))}/view?project=${encodeURIComponent(APPWRITE.proyecto)}${sello}`;
 }
 
+export function versionCatalogo() {
+  return versionPublica;
+}
+
 function leerCatalogo(datos) {
   if (!datos || !Array.isArray(datos.inmuebles)) return null;
   versionPublica = Number(datos.version) || 0;

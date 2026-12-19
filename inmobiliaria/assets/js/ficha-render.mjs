@@ -70,11 +70,18 @@ function bloqueFotos(inmueble, config, opciones = {}) {
   const fotoPublica = typeof opciones.fotoUrl === 'function' ? opciones.fotoUrl : null;
   const urlDe = (archivo) => (fotoPublica ? fotoPublica(archivo) : '') || `${base}${encodeURIComponent(archivo)}`;
   const ruta = (archivo) => escaparAtributo(urlDe(archivo));
+  const rutaEstatica = (archivo) => escaparAtributo(`${base}${encodeURIComponent(archivo)}`);
+  const respaldo = (archivo) => (fotoPublica ? ` data-respaldo="${rutaEstatica(archivo)}"` : '');
   const principal640 = variante640(fotos[0]);
   const respaldoPrincipal = `${baseAbs}${encodeURIComponent(principal640)}`;
   const ogImage = fotoPublica ? (fotoPublica(principal640) || respaldoPrincipal) : respaldoPrincipal;
   const lista = JSON.stringify(fotos.map((f) => urlDe(f)));
   const lista640 = JSON.stringify(fotos.map((f) => urlDe(variante640(f))));
+  const listaEstatica = fotoPublica ? JSON.stringify(fotos.map((f) => `${base}${encodeURIComponent(f)}`)) : '';
+  const lista640Estatica = fotoPublica ? JSON.stringify(fotos.map((f) => `${base}${encodeURIComponent(variante640(f))}`)) : '';
+  const datosEstaticos = fotoPublica
+    ? ` data-fotos-estaticas='${escaparAtributo(listaEstatica)}' data-fotos-640-estaticas='${escaparAtributo(lista640Estatica)}'`
+    : '';
   const flechas = fotos.length > 1
     ? `
       <button class="galeria-flecha galeria-flecha--prev" type="button" data-galeria-prev aria-label="Foto anterior">
@@ -87,13 +94,13 @@ function bloqueFotos(inmueble, config, opciones = {}) {
     : '';
   const thumbs = fotos.map((f, idx) => `
     <button type="button" class="thumb${idx === 0 ? ' es-activa' : ''}" data-galeria-thumb="${idx}" aria-label="Ver foto ${idx + 1}">
-      <img src="${ruta(variante640(f))}" alt="" loading="lazy" width="640" height="480">
+      <img src="${ruta(variante640(f))}"${respaldo(variante640(f))} alt="" loading="lazy" width="640" height="480">
     </button>`).join('');
   const galeria = `
-    <div class="galeria-principal" data-galeria data-total="${fotos.length}" data-fotos='${escaparAtributo(lista)}' data-fotos-640='${escaparAtributo(lista640)}' role="group" aria-label="Fotos de la propiedad" tabindex="0">
+    <div class="galeria-principal" data-galeria data-total="${fotos.length}" data-fotos='${escaparAtributo(lista)}' data-fotos-640='${escaparAtributo(lista640)}'${datosEstaticos} role="group" aria-label="Fotos de la propiedad" tabindex="0">
       <picture>
         <source media="(max-width: 620px)" srcset="${ruta(principal640)}">
-        <img src="${ruta(fotos[0])}" srcset="${ruta(principal640)} 640w, ${ruta(fotos[0])} 1200w" sizes="(max-width: 620px) 92vw, 960px" alt="${escaparAtributo(inmueble.titulo)} - foto 1" data-galeria-img decoding="async">
+        <img src="${ruta(fotos[0])}"${respaldo(fotos[0])} srcset="${ruta(principal640)} 640w, ${ruta(fotos[0])} 1200w" sizes="(max-width: 620px) 92vw, 960px" alt="${escaparAtributo(inmueble.titulo)} - foto 1" data-galeria-img decoding="async">
       </picture>
       ${flechas}
     </div>

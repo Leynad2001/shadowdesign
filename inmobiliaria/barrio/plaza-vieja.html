@@ -72,11 +72,11 @@
         <h1>Plaza Vieja</h1>
         
         <p class="barrio-hero__intro">Plaza histórica rodeada de edificios coloniales, uno de los espacios más conocidos del centro histórico.</p>
-        <p class="barrio-hero__cuenta">1 propiedad publicada · Municipio La Habana Vieja · <a href="../catalogo.html?zona=Plaza%20Vieja">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta" data-barrio-cuenta>1 propiedad publicada · Municipio La Habana Vieja · <a href="../catalogo.html?zona=Plaza%20Vieja">ver en el catálogo</a></p>
       </div>
     </section>
 
-    <section class="banda contenedor" aria-labelledby="titulo-barrio">
+    <section class="banda contenedor" aria-labelledby="titulo-barrio" data-barrio="plaza-vieja" data-barrio-nombre="Plaza Vieja" data-barrio-municipio="La Habana Vieja">
       <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Disponibles ahora</p>
@@ -84,7 +84,7 @@
         </div>
         <a href="../catalogo.html?zona=Plaza%20Vieja">Filtrar en el catálogo</a>
       </div>
-      <div class="rejilla">
+      <div class="rejilla" data-barrio-lista>
 <article class="tarjeta" data-reveal>
   <div class="tarjeta__media">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/apartamento-en-plaza-vieja-ref-020.html">
@@ -192,6 +192,7 @@
     </div>
   </footer>
 
+  <script type="module" src="../assets/js/barrio-vivo.mjs"></script>
   <script type="module" src="../assets/js/nav.mjs"></script>
 </body>
 </html>

@@ -81,7 +81,13 @@ function escribirFormulario(filtros) {
 }
 
 function opcionesBarrios(municipio, actual = '') {
-  const lista = municipio ? barriosDe(municipio) : BARRIOS;
+  const lista = municipio ? [...barriosDe(municipio)] : [...BARRIOS];
+  for (const inmueble of disponibles(inmuebles)) {
+    const nombre = String(inmueble.zona || '').trim();
+    const mun = String(inmueble.municipio || '').trim();
+    if (!nombre || !mun || (municipio && mun !== municipio)) continue;
+    if (!lista.some((b) => b.municipio === mun && b.nombre === nombre)) lista.push({ municipio: mun, nombre });
+  }
   const grupos = new Map();
   for (const barrio of lista) {
     if (!grupos.has(barrio.municipio)) grupos.set(barrio.municipio, []);
@@ -111,9 +117,10 @@ function pintarOpciones() {
   const selectMunicipio = porId('f-municipio');
   if (selectMunicipio) {
     const actual = selectMunicipio.value;
-    const municipios = MUNICIPIOS
-      .map((m) => m.nombre)
-      .sort((a, b) => a.localeCompare(b, 'es'));
+    const municipios = [...new Set([
+      ...MUNICIPIOS.map((m) => m.nombre),
+      ...disponibles(inmuebles).map((i) => String(i.municipio || '').trim()).filter(Boolean)
+    ])].sort((a, b) => a.localeCompare(b, 'es'));
     selectMunicipio.innerHTML = '<option value="">Todos los municipios</option>' + municipios
       .map((municipio) => `<option value="${escaparAtributo(municipio)}">${escaparHtml(municipio)}</option>`)
       .join('');
@@ -123,17 +130,21 @@ function pintarOpciones() {
   pintarBarrios();
 
   const selectTipo = porId('f-tipo');
-  if (selectTipo && selectTipo.options.length <= 1) {
-    const tipos = [...new Set(disponibles(inmuebles).map((i) => i.tipo))].filter(Boolean);
+  if (selectTipo) {
+    const actualTipo = selectTipo.value;
+    const tipos = [...new Set(disponibles(inmuebles).map((i) => i.tipo))].filter(Boolean)
+      .sort((a, b) => textoTipo(a).localeCompare(textoTipo(b), 'es'));
     selectTipo.innerHTML = '<option value="">Todos los tipos</option>' + tipos
       .map((tipo) => `<option value="${escaparAtributo(tipo)}">${escaparHtml(textoTipo(tipo))}</option>`)
       .join('');
+    selectTipo.value = tipos.includes(actualTipo) ? actualTipo : '';
   }
 
   const caja = porId('f-caracteristicas');
-  if (caja && caja.children.length === 0) {
+  if (caja) {
+    const marcadas = new Set([...caja.querySelectorAll('input[name="c"]:checked')].map((i) => i.value));
     caja.innerHTML = caracteristicasDisponibles(inmuebles)
-      .map((c) => `<label class="casilla"><input type="checkbox" name="c" value="${escaparAtributo(c)}"> ${escaparHtml(c)}</label>`)
+      .map((c) => `<label class="casilla"><input type="checkbox" name="c" value="${escaparAtributo(c)}"${marcadas.has(c) ? ' checked' : ''}> ${escaparHtml(c)}</label>`)
       .join('');
   }
 }

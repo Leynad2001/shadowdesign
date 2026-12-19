@@ -72,11 +72,11 @@
         <h1>Vedado</h1>
         <p class="barrio-hero__lema">El más destacado de la ciudad</p>
         <p class="barrio-hero__intro">Barrio amplio y cosmopolita, con avenidas, hoteles, universidades y vida cultural.</p>
-        <p class="barrio-hero__cuenta">3 propiedades publicadas · Municipio Plaza de la Revolución · <a href="../catalogo.html?zona=Vedado">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta" data-barrio-cuenta>3 propiedades publicadas · Municipio Plaza de la Revolución · <a href="../catalogo.html?zona=Vedado">ver en el catálogo</a></p>
       </div>
     </section>
 
-    <section class="banda contenedor" aria-labelledby="titulo-barrio">
+    <section class="banda contenedor" aria-labelledby="titulo-barrio" data-barrio="vedado" data-barrio-nombre="Vedado" data-barrio-municipio="Plaza de la Revolución">
       <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Disponibles ahora</p>
@@ -84,7 +84,7 @@
         </div>
         <a href="../catalogo.html?zona=Vedado">Filtrar en el catálogo</a>
       </div>
-      <div class="rejilla">
+      <div class="rejilla" data-barrio-lista>
 <article class="tarjeta" data-reveal>
   <div class="tarjeta__media">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/casa-amplia-en-vedado-ref-001.html">
@@ -228,6 +228,7 @@
     </div>
   </footer>
 
+  <script type="module" src="../assets/js/barrio-vivo.mjs"></script>
   <script type="module" src="../assets/js/nav.mjs"></script>
 </body>
 </html>

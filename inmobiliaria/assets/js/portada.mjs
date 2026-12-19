@@ -7,6 +7,7 @@ import { contar, revelar } from './animar.mjs';
 import { CAJA, MUNICIPIOS } from './mapa-datos.mjs';
 import { montarReel } from './reel3d.mjs';
 import { cargarInmuebles } from './datos-vivos.mjs';
+import { ordenarPorAlta } from './recientes.mjs';
 import { esNuevo, slugBarrio } from './formato.mjs';
 import { REPRESENTATIVOS, fotoMunicipio } from './barrios-representativos.mjs';
 import { conRepeticion, valorConPaso } from './numero-pasos.mjs';
@@ -41,18 +42,12 @@ function cifras() {
   if (total) total.textContent = String(lista.length);
 }
 
-function porAlta(a, b) {
-  const fa = Date.parse(String(a.alta || '')) || 0;
-  const fb = Date.parse(String(b.alta || '')) || 0;
-  return fb - fa;
-}
-
 function pintarUltimas() {
   const contenedor = document.getElementById('ultimas-propiedades');
   const seccion = document.getElementById('seccion-ultimas');
   if (!contenedor) return [];
 
-  const lista = disponibles(inmuebles).sort(porAlta).slice(0, MAX_ULTIMAS);
+  const lista = ordenarPorAlta(disponibles(inmuebles), inmuebles).slice(0, MAX_ULTIMAS);
   if (seccion) seccion.hidden = lista.length === 0;
 
   contenedor.innerHTML = lista
@@ -67,13 +62,13 @@ function pintarNuevos(evitar = []) {
   if (!contenedor) return;
 
   const vistas = new Set(evitar.map((inmueble) => inmueble.ref));
-  let lista = disponibles(inmuebles)
-    .filter((inmueble) => !vistas.has(inmueble.ref))
-    .sort(porAlta)
-    .slice(0, MAX_NUEVOS);
+  let lista = ordenarPorAlta(
+    disponibles(inmuebles).filter((inmueble) => !vistas.has(inmueble.ref)),
+    inmuebles
+  ).slice(0, MAX_NUEVOS);
 
   if (lista.length === 0) {
-    lista = disponibles(inmuebles).sort(porAlta).slice(0, MAX_NUEVOS);
+    lista = ordenarPorAlta(disponibles(inmuebles), inmuebles).slice(0, MAX_NUEVOS);
   }
 
   contenedor.innerHTML = lista
@@ -242,9 +237,34 @@ function pintarMunicipios() {
   }
 }
 
+function pintarCinta() {
+  const pista = document.querySelector('.cinta__pista');
+  if (!pista) return;
+  const vivas = ordenarPorAlta(
+    disponibles(inmuebles)
+      .filter((inmueble) => inmueble && inmueble.municipio && inmueble.estado !== 'archivado'),
+    inmuebles
+  );
+  const municipios = [];
+  for (const inmueble of vivas) {
+    if (!municipios.includes(inmueble.municipio)) municipios.push(inmueble.municipio);
+    if (municipios.length === 2) break;
+  }
+  if (municipios.length < 2) return;
+  for (const grupo of pista.querySelectorAll('.barra-superior__texto')) {
+    const enlaces = [...grupo.querySelectorAll('a:not(.barra-superior__enlace)')];
+    if (enlaces.length < 2) continue;
+    enlaces[0].textContent = municipios[0];
+    enlaces[0].setAttribute('href', `catalogo.html?municipio=${encodeURIComponent(municipios[0])}`);
+    enlaces[1].textContent = municipios[1];
+    enlaces[1].setAttribute('href', `catalogo.html?municipio=${encodeURIComponent(municipios[1])}`);
+  }
+}
+
 async function iniciar() {
   inmuebles = await cargarInmuebles(inmuebles);
   rellenarMunicipios();
+  pintarCinta();
   cifras();
   montarReel({ datos: inmuebles });
   const ultimas = pintarUltimas();

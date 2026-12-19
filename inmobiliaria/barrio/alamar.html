@@ -72,11 +72,11 @@
         <h1>Alamar</h1>
         
         <p class="barrio-hero__intro">Uno de los barrios más poblados de La Habana, con bloques, parques y servicios de todo tipo.</p>
-        <p class="barrio-hero__cuenta">1 propiedad publicada · Municipio Habana del Este · <a href="../catalogo.html?zona=Alamar">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta" data-barrio-cuenta>1 propiedad publicada · Municipio Habana del Este · <a href="../catalogo.html?zona=Alamar">ver en el catálogo</a></p>
       </div>
     </section>
 
-    <section class="banda contenedor" aria-labelledby="titulo-barrio">
+    <section class="banda contenedor" aria-labelledby="titulo-barrio" data-barrio="alamar" data-barrio-nombre="Alamar" data-barrio-municipio="Habana del Este">
       <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Disponibles ahora</p>
@@ -84,7 +84,7 @@
         </div>
         <a href="../catalogo.html?zona=Alamar">Filtrar en el catálogo</a>
       </div>
-      <div class="rejilla">
+      <div class="rejilla" data-barrio-lista>
 <article class="tarjeta" data-reveal>
   <div class="tarjeta__media">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/local-comercial-en-alamar-ref-006.html">
@@ -192,6 +192,7 @@
     </div>
   </footer>
 
+  <script type="module" src="../assets/js/barrio-vivo.mjs"></script>
   <script type="module" src="../assets/js/nav.mjs"></script>
 </body>
 </html>

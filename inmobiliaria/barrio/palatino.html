@@ -72,11 +72,11 @@
         <h1>Palatino</h1>
         
         <p class="barrio-hero__intro">Zona tradicional del municipio Cerro, con calles arboladas y vida de barrio.</p>
-        <p class="barrio-hero__cuenta">1 propiedad publicada · Municipio Cerro · <a href="../catalogo.html?zona=Palatino">ver en el catálogo</a></p>
+        <p class="barrio-hero__cuenta" data-barrio-cuenta>1 propiedad publicada · Municipio Cerro · <a href="../catalogo.html?zona=Palatino">ver en el catálogo</a></p>
       </div>
     </section>
 
-    <section class="banda contenedor" aria-labelledby="titulo-barrio">
+    <section class="banda contenedor" aria-labelledby="titulo-barrio" data-barrio="palatino" data-barrio-nombre="Palatino" data-barrio-municipio="Cerro">
       <div class="titulo-seccion" data-reveal>
         <div>
           <p class="antetitulo">Disponibles ahora</p>
@@ -84,7 +84,7 @@
         </div>
         <a href="../catalogo.html?zona=Palatino">Filtrar en el catálogo</a>
       </div>
-      <div class="rejilla">
+      <div class="rejilla" data-barrio-lista>
 <article class="tarjeta" data-reveal>
   <div class="tarjeta__media">
     <a class="tarjeta__enlace tarjeta__enlace--foto" href="../inmueble/casa-con-patio-en-palatino-ref-004.html">
@@ -192,6 +192,7 @@
     </div>
   </footer>
 
+  <script type="module" src="../assets/js/barrio-vivo.mjs"></script>
   <script type="module" src="../assets/js/nav.mjs"></script>
 </body>
 </html>

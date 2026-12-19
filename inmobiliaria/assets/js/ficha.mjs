@@ -5,6 +5,7 @@ import { actualizarBarraComparar } from './comparar-barra.mjs';
 import { avisarFavoritos, EVENTO_FAVORITOS, sincronizarFavoritos } from './cuenta.mjs';
 import { formatearPrecio, haceCuanto } from './formato.mjs';
 import { cargarInmuebles } from './datos-vivos.mjs';
+import { actualizarFichaViva } from './ficha-viva.mjs';
 
 /** Refresca precio, asesor y WhatsApp con el catálogo vivo del panel. */
 async function actualizarEnVivo(raiz, ref) {
@@ -47,12 +48,18 @@ function iniciarGaleria() {
   const cuenta = caja.querySelector('[data-galeria-cuenta]');
   let fotos = [];
   let fotos640 = [];
+  let fotosEstaticas = [];
+  let fotos640Estaticas = [];
   try {
     fotos = JSON.parse(caja.getAttribute('data-fotos') || '[]');
     fotos640 = JSON.parse(caja.getAttribute('data-fotos-640') || '[]');
+    fotosEstaticas = JSON.parse(caja.getAttribute('data-fotos-estaticas') || '[]');
+    fotos640Estaticas = JSON.parse(caja.getAttribute('data-fotos-640-estaticas') || '[]');
   } catch {
     fotos = [];
     fotos640 = [];
+    fotosEstaticas = [];
+    fotos640Estaticas = [];
   }
   if (!img || fotos.length < 2) return;
 
@@ -62,6 +69,10 @@ function iniciarGaleria() {
   const pintar = (indice) => {
     actual = (indice + fotos.length) % fotos.length;
     img.src = fotos[actual];
+    if (fotosEstaticas[actual]) {
+      img.setAttribute('data-respaldo', fotosEstaticas[actual]);
+      delete img.dataset.respaldoHecho;
+    }
     if (fotos640[actual]) img.srcset = `${fotos640[actual]} 640w, ${fotos[actual]} 1200w`;
     if (fuente && fotos640[actual]) fuente.srcset = fotos640[actual];
     const base = img.alt.replace(/ - foto \d+$/, '');
@@ -101,8 +112,7 @@ export async function compartir({ titulo = '', texto = '', url = location.href }
   }
 }
 
-export function iniciarFicha() {
-  const raiz = document.querySelector('[data-ficha]');
+export function iniciarFicha(raiz = document.querySelector('[data-ficha]')) {
   if (!raiz) return;
 
   for (const sello of raiz.querySelectorAll('[data-publicado]')) {
@@ -193,8 +203,21 @@ export function iniciarFicha() {
   }
 }
 
+async function arrancarFicha() {
+  let raiz = document.querySelector('[data-ficha]');
+  if (!raiz) return;
+  try {
+    await actualizarFichaViva(raiz);
+  } catch {
+    // si falla la actualización en vivo queda la ficha estática
+  }
+  raiz = document.querySelector('[data-ficha]');
+  if (raiz) iniciarFicha(raiz);
+  document.querySelectorAll('[data-reveal]:not(.es-visible)').forEach((el) => el.classList.add('es-visible'));
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', iniciarFicha, { once: true });
+  document.addEventListener('DOMContentLoaded', arrancarFicha, { once: true });
 } else {
-  iniciarFicha();
+  arrancarFicha();
 }

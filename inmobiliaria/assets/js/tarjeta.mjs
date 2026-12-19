@@ -2,7 +2,7 @@
 import { formatearPrecio, haceCuanto, idPublico, plural, slugDe } from './formato.mjs';
 import { escaparAtributo, escaparHtml, marcadorFoto, variante640 } from './html.mjs';
 import { icono } from './iconos.mjs';
-import { urlFotoPublica } from './datos-vivos.mjs';
+import { urlFotoPublica, versionCatalogo } from './datos-vivos.mjs';
 
 const ETIQUETAS = { reservado: 'Reservado' };
 
@@ -36,9 +36,14 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
   const url = `${base}inmueble/${slugDe(inmueble)}.html`;
   const fotos = Array.isArray(inmueble.fotos) ? inmueble.fotos.filter(Boolean) : [];
 
-  const respaldoFoto = fotos.length > 0 ? urlFotoPublica(ref, variante640(fotos[0])) : '';
+  const viva = versionCatalogo() > 0;
+  const estatica640 = `${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0] || ''))}`;
+  const publica640 = fotos.length > 0 ? urlFotoPublica(ref, variante640(fotos[0])) : '';
+  const usarViva = viva && Boolean(publica640);
+  const srcFoto = usarViva ? publica640 : estatica640;
+  const respaldoFoto = usarViva ? estatica640 : publica640;
   const foto = fotos.length > 0
-    ? `<img src="${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(fotos[0]))}"${respaldoFoto ? ` data-respaldo="${escaparAtributo(respaldoFoto)}"` : ''} alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
+    ? `<img src="${escaparAtributo(srcFoto)}"${respaldoFoto ? ` data-respaldo="${escaparAtributo(respaldoFoto)}"` : ''} alt="${escaparAtributo(inmueble.titulo)}" loading="lazy" width="640" height="480">`
     : marcadorFoto(inmueble);
 
   const etiqueta = ETIQUETAS[inmueble.estado]
@@ -82,8 +87,10 @@ export function tarjetaHTML(inmueble = {}, opciones = {}) {
     ? escaparHtml(formatearPrecio(inmueble.precio)) + periodo
     : 'Precio a consultar';
 
-  const urls = fotos.map((f) => `${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(f))}`);
-  const respaldos = fotos.map((f) => urlFotoPublica(ref, variante640(f)));
+  const urlsEstaticas = fotos.map((f) => `${base}fotos/${escaparAtributo(ref)}/${escaparAtributo(variante640(f))}`);
+  const urlsPublicas = fotos.map((f) => urlFotoPublica(ref, variante640(f)));
+  const urls = usarViva ? urlsPublicas : urlsEstaticas;
+  const respaldos = usarViva ? urlsEstaticas : urlsPublicas;
   const conCarrusel = opciones.carrusel === true && urls.length > 1;
   const controles = conCarrusel
     ? `<div class="tarjeta__media" data-carrusel data-fotos="${escaparAtributo(JSON.stringify(urls))}" data-respaldos="${escaparAtributo(JSON.stringify(respaldos))}">

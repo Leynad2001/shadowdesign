@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" class="inmobiliaria">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscando propiedad | Casa a la Vista</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#106a91">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #eef8fc 0%, #ffffff 42%, #f5f9fb 100%);
+      color: #12232b;
+      font: 16px/1.6 "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 580px;
+      padding: clamp(2rem, 6vw, 3.1rem) clamp(1.35rem, 5vw, 2.75rem);
+      background: #ffffff;
+      border: 1px solid #dde8ed;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(14, 46, 60, 0.12);
+      text-align: center;
+    }
+    .logo { display: flex; justify-content: center; margin: 0 auto 1.15rem; }
+    .logo picture { display: flex; align-items: center; justify-content: center; }
+    .logo img { display: block; width: auto; height: 68px; max-width: 100%; }
+    h1 {
+      margin: 0 0 0.7rem;
+      color: #0b4e6b;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 auto 1.5rem; max-width: 44ch; color: #5b6f78; font-size: 1.02rem; line-height: 1.65; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    a {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: #106a91;
+    }
+    a:hover { background: #0b4e6b; }
+    a.secundario { color: #0b4e6b; background: #ffffff; border: 1px solid #c3d5dd; }
+    a.secundario:hover { background: #eef8fc; border-color: #106a91; }
+    .cargando { display: flex; justify-content: center; margin: 1.25rem auto 0; }
+    .cargando__aro {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 4px solid #e3f6fc;
+      border-top-color: #106a91;
+      animation: girar 0.9s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .cargando__aro { animation: none; } }
+  </style>
+  <script>
+    (function () {
+      var ruta = location.pathname || '';
+      var i = ruta.indexOf('/inmobiliaria/');
+      var baseInmo = i >= 0 ? (ruta.slice(0, i) + '/inmobiliaria') : '';
+      var origen = location.origin || '';
+      var fuentes = document.createElement('style');
+      fuentes.textContent =
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-600.woff2") format("woff2")}' +
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-700.woff2") format("woff2")}' +
+        '@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("' + origen + baseInmo + '/assets/fuentes/montserrat-800.woff2") format("woff2")}';
+      document.head.appendChild(fuentes);
+      window.__baseInmo = baseInmo;
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <div class="logo" id="logo"></div>
+    <h1 id="titulo">Buscando la propiedad…</h1>
+    <p id="texto">Estamos preparando la ficha de esta propiedad. En un momento la verá aquí.</p>
+    <div class="cargando" id="cargando" aria-hidden="true"><span class="cargando__aro"></span></div>
+    <nav id="acciones" hidden>
+      <a id="enlace-principal" class="btn" href="#">Ver propiedades</a>
+      <a id="enlace-inicio" class="btn secundario" href="#">Ir al inicio</a>
+    </nav>
+  </main>
+  <script>
+    // Página de espera para la ficha de una propiedad que GitHub Pages aún no
+    // ha generado. La pinta la 404 general y la completa ficha-viva.mjs.
+    (function () {
+      var baseInmo = window.__baseInmo || '';
+      var logo = document.getElementById('logo');
+      var titulo = document.getElementById('titulo');
+      var texto = document.getElementById('texto');
+      var cargando = document.getElementById('cargando');
+      var acciones = document.getElementById('acciones');
+      var enlacePrincipal = document.getElementById('enlace-principal');
+      var enlaceInicio = document.getElementById('enlace-inicio');
+
+      logo.innerHTML = '<picture><source media="(max-width: 620px)" srcset="' + baseInmo + '/assets/img/logo-movil.svg"><img src="' + baseInmo + '/assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320"></picture>';
+      enlacePrincipal.textContent = 'Ver propiedades';
+      enlacePrincipal.href = baseInmo + '/catalogo.html';
+      enlaceInicio.textContent = 'Ir al inicio';
+      enlaceInicio.href = baseInmo + '/index.html';
+
+      var noDisponible = function () {
+        cargando.hidden = true;
+        document.title = 'Propiedad no disponible | Casa a la Vista';
+        titulo.textContent = 'Propiedad no disponible';
+        texto.textContent = 'Esta propiedad no está en el catálogo o fue retirada. Puede ver las disponibles en Casa a la Vista.';
+        acciones.hidden = false;
+      };
+      document.addEventListener('ficha-viva:no-encontrada', noDisponible);
+      import(baseInmo + '/assets/js/ficha-viva.mjs').catch(noDisponible);
+    })();
+  </script>
+</body>
+</html>
