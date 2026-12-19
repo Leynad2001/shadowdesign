@@ -505,6 +505,32 @@
       "whatsapp": "5350524448",
       "demo": true,
       "negociable": true
+    },
+    {
+      "ref": "REF-022",
+      "titulo": "Casa prueba 3",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 100000,
+      "zona": "Martí",
+      "municipio": "Cerro",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "frecuentes",
+      "caracteristicas": [],
+      "descripcion": "Ok 2",
+      "fotos": [],
+      "masBuscada": true,
+      "alta": "2026-12-19",
+      "estado": "disponible",
+      "asesor": "Laura Patiño",
+      "whatsapp": "5350524448",
+      "demo": true
     }
   ]
 }
