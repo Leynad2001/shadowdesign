@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#05050A">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(circle at 20% 10%, #1a1033 0, #05050A 55%);
+      color: #ece8f6; font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    main { max-width: 560px; }
+    .sello { margin: 0 0 12px; font: 700 13px/1 system-ui, sans-serif; letter-spacing: .12em;
+      text-transform: uppercase; color: #B14BFF; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05;
+      font-style: italic; font-weight: 900; }
+    p { margin: 0 0 24px; color: #c9c2dc; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    a { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700;
+      text-decoration: none; color: #05050A; background: linear-gradient(135deg, #22D3EE, #B14BFF); }
+    a.secundario { color: #ece8f6; background: transparent; border: 1px solid #4b3f66; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="sello">ShaDow_DeSign · Casa a la Vista</p>
+    <h1 id="titulo">Página no encontrada</h1>
+    <p id="texto">La dirección que abrió no existe o cambió de lugar. Puede volver al inicio o ver las propiedades disponibles.</p>
+    <nav>
+      <a id="enlace-inmobiliaria" href="/inmobiliaria/">Ver propiedades</a>
+      <a id="enlace-inicio" class="secundario" href="/">Ir al inicio</a>
+    </nav>
+  </main>
+  <script>
+    // 404 de la raíz del sitio publicado. Si falta una ficha
+    // (/inmobiliaria/inmueble/<slug>.html) porque GitHub Pages aún no la ha
+    // generado, se pinta con el catálogo vivo de Appwrite.
+    (function () {
+      var ruta = location.pathname || '';
+      var raiz = /\.github\.io$/i.test(location.hostname) ? '/shadowdesign' : '';
+      var i = ruta.indexOf('/inmobiliaria/');
+      if (i >= 0) raiz = ruta.slice(0, i);
+      document.getElementById('enlace-inmobiliaria').href = raiz + '/inmobiliaria/catalogo.html';
+      document.getElementById('enlace-inicio').href = raiz + '/';
+
+      var marca = '/inmobiliaria/inmueble/';
+      var j = ruta.indexOf(marca);
+      if (j < 0 || !/\.html?$/i.test(ruta)) return;
+      var base = ruta.slice(0, j);
+      var titulo = document.getElementById('titulo');
+      var texto = document.getElementById('texto');
+      var noDisponible = function () {
+        document.title = 'Propiedad no disponible';
+        titulo.textContent = 'Propiedad no disponible';
+        texto.textContent = 'Esta propiedad no está en el catálogo o fue retirada. Puede ver las disponibles en Casa a la Vista.';
+      };
+      document.addEventListener('ficha-viva:no-encontrada', noDisponible);
+      document.title = 'Cargando propiedad…';
+      titulo.textContent = 'Buscando la propiedad…';
+      texto.textContent = 'En un momento se muestra la ficha.';
+      import(base + '/inmobiliaria/assets/js/ficha-viva.mjs').catch(noDisponible);
+    })();
+  </script>
+</body>
+</html>
