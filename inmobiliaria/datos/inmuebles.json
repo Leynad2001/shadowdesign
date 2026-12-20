@@ -607,7 +607,7 @@
       "fotos": [
         "1.jpg"
       ],
-      "masBuscada": true,
+      "masBuscada": false,
       "alta": "2026-12-19",
       "estado": "disponible",
       "asesor": "Laura Patiño",
