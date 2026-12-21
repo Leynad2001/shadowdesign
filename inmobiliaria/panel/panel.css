@@ -937,3 +937,15 @@ img.barra-logo {
     max-width: 12ch;
   }
 }
+
+/* En móvil el perfil queda pegado al borde izquierdo: el menú se abre hacia
+   la derecha (no hacia la izquierda) y nunca más ancho que la pantalla. */
+@media (max-width: 700px) {
+  .sesion-panel__menu {
+    left: 0;
+    right: auto;
+    width: min(15rem, calc(100vw - 2rem));
+    min-width: 0;
+    max-width: calc(100vw - 2rem);
+  }
+}
