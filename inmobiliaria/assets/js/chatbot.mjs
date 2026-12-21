@@ -7,6 +7,7 @@ const TELEFONO = '5350524448';
 const URL_CATALOGO = new URL('../../catalogo.html', import.meta.url).href;
 const URL_COMPARAR = new URL('../../comparar.html', import.meta.url).href;
 const URL_CONTACTO = new URL('../../contacto.html', import.meta.url).href;
+const URL_ICONO = new URL('../img/favicon.svg', import.meta.url).href;
 
 function enlaceWa(mensaje) {
   return `https://wa.me/${TELEFONO}?text=${encodeURIComponent(mensaje)}`;
@@ -130,22 +131,30 @@ function crearInterfaz() {
   caja.id = 'chat-casa';
   caja.innerHTML = `
     <div class="chat__aviso" id="chat-aviso" hidden>
-      <p>¿Es su primera vez en Casa a la Vista?</p>
-      <div class="chat__aviso-acciones">
-        <button type="button" class="chat__aviso-si" data-chat-primera="si">Sí, es mi primera vez</button>
-        <button type="button" class="chat__aviso-no" data-chat-primera="no">Ya lo conozco</button>
+      <span class="chat__aviso-logo" aria-hidden="true"><img src="${URL_ICONO}" alt="" width="34" height="34"></span>
+      <div>
+        <p>¿Es su primera vez en Casa a la Vista?</p>
+        <div class="chat__aviso-acciones">
+          <button type="button" class="chat__aviso-si" data-chat-primera="si">Sí, es mi primera vez</button>
+          <button type="button" class="chat__aviso-no" data-chat-primera="no">Ya lo conozco</button>
+        </div>
       </div>
     </div>
-    <button type="button" class="chat__lanzador" id="chat-lanzador" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir ayuda de Casa a la Vista">
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <button type="button" class="chat__lanzador" id="chat-lanzador" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir el asistente de Casa a la Vista">
+      <span class="chat__lanzador-logo" aria-hidden="true"><img src="${URL_ICONO}" alt="" width="32" height="32"></span>
+      <span class="chat__lanzador-punto" aria-hidden="true"></span>
     </button>
     <section class="chat__panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-titulo" hidden>
       <header class="chat__cabecera">
-        <div>
-          <strong id="chat-titulo">Ayuda de Casa a la Vista</strong>
-          <span>Respuestas en este navegador</span>
+        <span class="chat__bot" aria-hidden="true">
+          <img src="${URL_ICONO}" alt="" width="30" height="30">
+          <span class="chat__bot-punto"></span>
+        </span>
+        <div class="chat__cabecera-texto">
+          <strong id="chat-titulo">Asistente de Casa a la Vista</strong>
+          <span><i class="chat__en-linea" aria-hidden="true"></i>En línea · responde al instante</span>
         </div>
-        <button type="button" class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar ayuda">
+        <button type="button" class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar el asistente">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </header>
@@ -154,9 +163,12 @@ function crearInterfaz() {
       <form class="chat__form" id="chat-form">
         <label class="visualmente-oculto" for="chat-entrada">Escriba su pregunta</label>
         <input id="chat-entrada" name="entrada" type="text" autocomplete="off" placeholder="Escriba su pregunta…" maxlength="180">
-        <button type="submit">Enviar</button>
+        <button type="submit" aria-label="Enviar mensaje">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12 20 4l-3.5 16-4.8-6.2L4 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <span>Enviar</span>
+        </button>
       </form>
-      <p class="chat__privacidad">Chat local: las respuestas no salen de este navegador. Los favoritos solo se sincronizan si entras con tu correo.</p>
+      <p class="chat__privacidad">Asistente virtual de Casa a la Vista. Las respuestas se generan en este navegador y no salen de él.</p>
     </section>`;
 
   document.body.append(caja);
@@ -184,7 +196,18 @@ export function iniciarChatbot() {
     const parrafo = document.createElement('p');
     parrafo.className = `chat__mensaje chat__mensaje--${tipo}`;
     parrafo.textContent = texto;
-    hilo.append(parrafo);
+    if (tipo === 'bot') {
+      const fila = document.createElement('div');
+      fila.className = 'chat__fila chat__fila--bot';
+      const avatar = document.createElement('span');
+      avatar.className = 'chat__avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.innerHTML = `<img src="${URL_ICONO}" alt="" width="24" height="24">`;
+      fila.append(avatar, parrafo);
+      hilo.append(fila);
+    } else {
+      hilo.append(parrafo);
+    }
   };
   const pintarEnlaces = (enlaces = []) => {
     if (!enlaces.length) return;
@@ -203,14 +226,30 @@ export function iniciarChatbot() {
     }
     hilo.append(fila);
   };
+  let cola = Promise.resolve();
   const responder = (texto) => {
     const limpio = String(texto || '').trim();
     if (!limpio) return;
     burbuja(limpio, 'usuario');
     const respuesta = respuestaChat(limpio);
-    burbuja(respuesta.texto, 'bot');
-    pintarEnlaces(respuesta.enlaces);
     irAlFinal();
+    cola = cola.then(() => new Promise((resolver) => {
+      const escribiendo = document.createElement('div');
+      escribiendo.className = 'chat__fila chat__fila--bot chat__escribiendo';
+      escribiendo.setAttribute('aria-label', 'El asistente está escribiendo');
+      escribiendo.innerHTML = `
+        <span class="chat__avatar" aria-hidden="true"><img src="${URL_ICONO}" alt="" width="24" height="24"></span>
+        <span class="chat__puntos" aria-hidden="true"><i></i><i></i><i></i></span>`;
+      hilo.append(escribiendo);
+      irAlFinal();
+      setTimeout(() => {
+        escribiendo.remove();
+        burbuja(respuesta.texto, 'bot');
+        pintarEnlaces(respuesta.enlaces);
+        irAlFinal();
+        resolver();
+      }, 520);
+    }));
   };
   const enfocable = (el) => el instanceof HTMLElement && el.isConnected && el.getClientRects().length > 0;
   const abrir = () => {

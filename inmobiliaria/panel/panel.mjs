@@ -2,7 +2,6 @@
 // GitHub. Se sirve en `sitio/panel/`, así que los módulos compartidos llegan
 // por `../assets/js/`.
 
-import { cargarLocal, esLocal, guardarLocal, leerArchivoLocal } from './api-local.mjs';
 import { transporteRemoto } from './api-worker.mjs';
 import { esAdmin, sesionActual, cerrarSesion, leerFotoPerfil } from '../assets/js/cuenta.mjs';
 import { procesarArchivo } from './fotos.mjs';
@@ -31,13 +30,6 @@ let catalogo = [];
 let indiceEditando = -1;
 let fotos = [];
 let guardando = false;
-
-const transporteLocal = {
-  nombre: 'local',
-  cargar: () => cargarLocal(),
-  guardar: (archivos) => guardarLocal(archivos),
-  leerArchivo: (ruta) => leerArchivoLocal(ruta)
-};
 
 function normalizar(texto) {
   return String(texto == null ? '' : texto)
@@ -763,10 +755,6 @@ function conectar() {
   });
   $('btn-reintentar').addEventListener('click', iniciar);
   $('btn-salir').addEventListener('click', async () => {
-    if (transporte.nombre === 'local') {
-      location.replace('./index.html?salir=1');
-      return;
-    }
     await cerrarSesion();
     location.replace('./index.html?salir=1');
   });
@@ -797,25 +785,6 @@ function conectar() {
 }
 
 async function arrancar() {
-  if (await esLocal()) {
-    transporte = transporteLocal;
-    try {
-      const usuario = await sesionActual();
-      if (usuario) {
-        sesion = {
-          usuario: usuario.$id || usuario.email || '',
-          nombre: usuario.name || usuario.email || 'Cuenta',
-          email: usuario.email || '',
-          rol: esAdmin(usuario) ? 'admin' : 'consulta',
-          foto: await leerFotoPerfil().catch(() => '')
-        };
-      }
-    } catch {
-      sesion = null;
-    }
-    conectar();
-    return;
-  }
   let usuario = null;
   try {
     usuario = await sesionActual({ forzar: true });

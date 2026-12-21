@@ -13,26 +13,11 @@
     <h1>Panel de la inmobiliaria</h1>
     <p class="entrada" id="entrada">Este panel es privado. Entra con tu cuenta de administración para consultar y editar el catálogo.</p>
 
-    <div id="acceso-remoto" class="tarjeta" hidden>
+    <div id="acceso-remoto" class="tarjeta">
       <p>Para entrar al panel usa el mismo correo con el que accedes a tu cuenta de la inmobiliaria. Recibirás un enlace de acceso en ese correo.</p>
       <p><a class="boton" id="enlace-entrar" href="../cuenta.html?entrar=1&amp;destino=panel">Entrar con correo</a></p>
       <p id="estado-remoto" class="estado" role="status" aria-live="polite"></p>
     </div>
-
-    <form id="form-acceso" class="tarjeta" novalidate hidden>
-      <div class="campo">
-        <label for="usuario">Usuario</label>
-        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-      </div>
-
-      <div class="campo">
-        <label for="contrasena">Contraseña</label>
-        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
-      </div>
-
-      <button type="submit" id="entrar">Entrar</button>
-      <p id="estado" class="estado" role="status" aria-live="polite"></p>
-    </form>
 
     <div id="sesion-cerrada" class="tarjeta sesion-cerrada" hidden>
       <p><strong>Sesión cerrada.</strong> Puede volver a entrar al panel cuando lo necesite.</p>
@@ -41,137 +26,44 @@
 
     <p class="pie">
       ¿Problemas para entrar? <a href="./ayuda.html">Ayuda del panel</a>.
-      <span id="olvidar-zona" hidden>· <button type="button" id="olvidar" class="enlace">Salir de este navegador</button></span>
     </p>
     <p class="pie"><a href="../">Volver al sitio de la inmobiliaria</a></p>
   </main>
 
   <script type="module">
-    import { huellaUsuario, verificarContrasena } from './boveda.mjs?v=5';
-    import { esLocal } from './api-local.mjs?v=3';
-
-    const SESION = 'inmob_sesion';
-    const USUARIOS = new URL('./usuarios.json', location.href).href;
     const params = new URLSearchParams(location.search);
     const sesionCerrada = params.get('salir') === '1';
 
-    const form = document.getElementById('form-acceso');
     const remoto = document.getElementById('acceso-remoto');
-    const estado = document.getElementById('estado');
     const estadoRemoto = document.getElementById('estado-remoto');
-    const boton = document.getElementById('entrar');
-    const olvidarZona = document.getElementById('olvidar-zona');
     const cerradaCaja = document.getElementById('sesion-cerrada');
     const volverPanel = document.getElementById('volver-panel');
 
     volverPanel.addEventListener('click', () => {
-      location.replace('./panel.html');
+      location.replace('../cuenta.html?entrar=1&destino=panel');
     });
-
-    function avisar(texto, tipo = 'info') {
-      estado.textContent = texto;
-      estado.dataset.tipo = tipo;
-    }
 
     async function iniciarAcceso() {
-      const local = await esLocal();
-      if (local) {
-        remoto.hidden = true;
-        if (sesionCerrada) {
-          form.hidden = true;
-          cerradaCaja.hidden = false;
-        } else {
-          // Con el servidor de desarrollo se entra directo, sin contraseña.
-          location.replace('./panel.html');
-          return;
-        }
-      } else {
-        form.hidden = true;
-        remoto.hidden = false;
-        olvidarZona.hidden = true;
-        if (sesionCerrada) {
-          estadoRemoto.textContent = 'Sesión cerrada. Puedes volver a entrar con tu correo cuando quieras.';
-          estadoRemoto.dataset.tipo = 'info';
-        }
-        try {
-          const { sesionActual, esAdmin } = await import('../assets/js/cuenta.mjs');
-          const usuario = await sesionActual({ forzar: false });
-          if (usuario) {
-            if (esAdmin(usuario)) {
-              location.replace('./panel.html');
-              return;
-            }
-            estadoRemoto.textContent = 'Esta cuenta no tiene acceso al panel de propiedades. Entra con la cuenta de administración.';
-            estadoRemoto.dataset.tipo = 'error';
+      if (sesionCerrada) {
+        estadoRemoto.textContent = 'Sesión cerrada. Puedes volver a entrar con tu correo cuando quieras.';
+        estadoRemoto.dataset.tipo = 'info';
+      }
+      try {
+        const { sesionActual, esAdmin } = await import('../assets/js/cuenta.mjs');
+        const usuario = await sesionActual({ forzar: false });
+        if (usuario) {
+          if (esAdmin(usuario)) {
+            location.replace('./panel.html');
+            return;
           }
-        } catch {
-          estadoRemoto.textContent = 'No se pudo comprobar la sesión. Vuelve a intentarlo.';
+          estadoRemoto.textContent = 'Esta cuenta no tiene acceso al panel de propiedades. Entra con la cuenta de administración.';
           estadoRemoto.dataset.tipo = 'error';
         }
+      } catch {
+        estadoRemoto.textContent = 'No se pudo comprobar la sesión. Vuelve a intentarlo.';
+        estadoRemoto.dataset.tipo = 'error';
       }
-
-      form.reset();
-      sessionStorage.removeItem(SESION);
-      olvidarZona.hidden = true;
     }
-
-    let listaUsuarios = null;
-
-    async function leerUsuarios() {
-      if (listaUsuarios) return listaUsuarios;
-      const res = await fetch(USUARIOS, { cache: 'no-store' });
-      if (!res.ok) throw new Error('no se pudo leer la lista de usuarios');
-      const datos = await res.json();
-      if (!datos || !Array.isArray(datos.usuarios)) throw new Error('la lista de usuarios no es válida');
-      listaUsuarios = datos;
-      return datos;
-    }
-
-    form.addEventListener('submit', async (evento) => {
-      evento.preventDefault();
-      boton.disabled = true;
-      try {
-        const usuario = document.getElementById('usuario').value.trim().toLowerCase();
-        const contrasena = document.getElementById('contrasena').value;
-        if (!usuario || !contrasena) {
-          avisar('Escribe el usuario y la contraseña.', 'error');
-          return;
-        }
-
-        // El acceso por contraseña solo se usa en el modo local de desarrollo.
-        if (!(await esLocal())) {
-          avisar('Este panel se abre con un enlace enviado a tu correo.', 'error');
-          return;
-        }
-
-        avisar('Comprobando…', 'info');
-        const datos = await leerUsuarios();
-        const huella = await huellaUsuario(usuario);
-        const fila = datos.usuarios.find((u) => u.usuario === huella);
-        const correcta = fila
-          ? await verificarContrasena(contrasena, fila.sal, fila.hash, datos.iteraciones || 150000)
-          : await verificarContrasena(contrasena, 'AAAAAAAAAAAAAAAAAAAAAA==', 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', datos.iteraciones || 150000);
-
-        if (!fila || !correcta) {
-          avisar('Usuario o contraseña incorrectos.', 'error');
-          return;
-        }
-
-        sessionStorage.setItem(SESION, JSON.stringify({ usuario, huella: fila.usuario, rol: fila.rol || 'consulta' }));
-        form.reset();
-        avisar('Acceso correcto. Abriendo el panel…', 'ok');
-        location.replace('./panel.html');
-      } catch (error) {
-        avisar(`No se pudo entrar: ${error.message}.`, 'error');
-      } finally {
-        boton.disabled = false;
-      }
-    });
-
-    document.getElementById('olvidar').addEventListener('click', () => {
-      sessionStorage.removeItem(SESION);
-      location.reload();
-    });
 
     iniciarAcceso();
   </script>
