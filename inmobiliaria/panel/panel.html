@@ -48,8 +48,7 @@
   </header>
 
   <main class="panel">
-    <p id="estado-panel" class="estado-panel" role="status" aria-live="polite">Cargando el catálogo…</p>
-    <p id="zona-reintentar" hidden>
+    <p id="estado-panel" class="estado-panel" role="status" aria-live="polite">Cargando el catálogo…</p>    <p id="zona-reintentar" hidden>
       <button type="button" id="btn-reintentar">Volver a intentar</button>
     </p>
 
@@ -57,7 +56,6 @@
       <div class="lista-cabecera">
         <div>
           <h1 id="titulo-lista">Inmuebles</h1>
-          <p id="nota-demo" class="nota" hidden>Este catálogo es de demostración. Los inmuebles nuevos quedan marcados como demostración hasta que retires los de ejemplo.</p>
         </div>
         <button type="button" id="btn-nuevo">Nuevo inmueble</button>
       </div>
@@ -238,7 +236,7 @@
             <input id="f-fotos" name="fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
           </div>
           <ul id="fotos-lista" class="fotos-lista"></ul>
-          <p id="fotos-vacio" class="fotos-vacio" hidden>Todavía no hay fotos. Se puede guardar sin fotos solo si el inmueble es de demostración.</p>
+          <p id="fotos-vacio" class="fotos-vacio" hidden>Todavía no hay fotos. Añade al menos una para que la ficha se vea completa.</p>
         </fieldset>
 
         <div id="errores-validacion" class="errores" role="alert" hidden></div>

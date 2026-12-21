@@ -101,7 +101,6 @@ function estadoGuardando(activo) {
 function mostrarLista() {
   $('vista-form').hidden = true;
   $('vista-lista').hidden = false;
-  $('nota-demo').hidden = !esDemo();
   pintarLista();
 }
 
@@ -141,10 +140,6 @@ function pintarLista() {
     const estadoEtiqueta = ESTADOS.find(([valor]) => valor === inmueble.estado);
     const chip = crear('span', `chip chip--${inmueble.estado || 'desconocido'}`,
       estadoEtiqueta ? estadoEtiqueta[1] : 'Sin estado');
-    if (inmueble.demo === true) {
-      const demo = crear('span', 'chip chip--demo', 'Demostración');
-      chip.append(' ', demo);
-    }
 
     const editar = crear('button', 'boton-secundario', 'Editar');
     editar.type = 'button';

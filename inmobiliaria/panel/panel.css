@@ -482,12 +482,6 @@ button:disabled {
   color: #7d1019;
 }
 
-.chip--demo {
-  background: #e6edf7;
-  color: #1f3a5f;
-  margin-left: 0.35rem;
-}
-
 .lista-vacia {
   padding: 1rem;
   border: 1px dashed var(--borde);

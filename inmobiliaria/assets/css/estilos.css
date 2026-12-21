@@ -6431,63 +6431,201 @@ body:has(.barra-comparar:not([hidden])) .chat {
   bottom: 100px;
 }
 
-.chat__lanzador {
+.chat__globo {
   position: relative;
   display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--acento), var(--marca) 58%, var(--marca-oscuro));
-  color: #fff;
-  box-shadow: 0 10px 26px rgba(8, 40, 54, 0.32), 0 2px 6px rgba(8, 40, 54, 0.18);
+  gap: 0.05rem;
+  width: max-content;
+  max-width: min(210px, calc(100vw - 132px));
+  margin: 0 0 0.15rem 16px;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid var(--marca-oscuro);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 3px 4px 0 rgba(11, 78, 107, 0.16);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.28;
+  text-align: left;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transform: rotate(-2deg);
+  animation: chat-globo-entra 0.45s ease-out both;
+}
+
+.chat__globo[hidden] {
+  display: none;
+}
+
+.chat__globo::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--marca-oscuro);
+  border-bottom: 2px solid var(--marca-oscuro);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.chat__globo span {
+  display: block;
+}
+
+.chat__globo strong {
+  color: var(--marca-oscuro);
+  font-weight: 800;
+}
+
+.chat__globo:hover,
+.chat__globo:focus-visible {
+  transform: rotate(-1deg) translateY(-1px);
+}
+
+.chat__globo:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.chat__lanzador {
+  position: relative;
+  display: block;
+  width: 118px;
+  height: 138px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 16px rgba(8, 40, 54, 0.24));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.chat__lanzador::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 70px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(8, 40, 54, 0.24);
+  filter: blur(3px);
+  transform: translateX(-50%);
+  animation: chat-sombra 3.6s ease-in-out infinite;
 }
 
 .chat__lanzador[hidden] {
   display: none;
 }
 
+.chat__robot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: chat-flotar 3.6s ease-in-out infinite;
+}
+
+.chat__ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chat-parpadear 5.2s ease-in-out infinite;
+}
+
+.chat__pupila {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chat__brazo--der {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: chat-saludar 5s ease-in-out infinite;
+}
+
+.chat__robot-antena {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chat-antena 3.6s ease-in-out infinite;
+}
+
 .chat__lanzador:hover,
 .chat__lanzador:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(8, 40, 54, 0.38), 0 2px 6px rgba(8, 40, 54, 0.18);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 16px 20px rgba(8, 40, 54, 0.3));
 }
 
 .chat__lanzador:focus-visible {
   outline: 3px solid var(--acento);
-  outline-offset: 3px;
-}
-
-.chat__lanzador-logo {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(13, 105, 145, 0.12);
-}
-
-.chat__lanzador-logo img {
-  display: block;
-  width: 30px;
-  height: 30px;
+  outline-offset: 4px;
+  border-radius: 18px;
 }
 
 .chat__lanzador-punto {
   position: absolute;
-  right: 1px;
-  bottom: 1px;
+  right: 18px;
+  bottom: 21px;
   width: 14px;
   height: 14px;
   border: 2px solid #fff;
   border-radius: 50%;
   background: #22c55e;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Con el chat abierto, el robot se queda encima del panel mirando el campo de texto. */
+.chat--abierto .chat__lanzador {
+  width: 92px;
+  height: 108px;
+  margin-left: 14px;
+  margin-bottom: -0.15rem;
+}
+
+.chat--abierto .chat__lanzador::before {
+  width: 56px;
+}
+
+.chat--abierto .chat__lanzador-punto {
+  right: 13px;
+  bottom: 15px;
+}
+
+.chat--abierto .chat__panel {
+  max-height: min(66vh, 520px);
+}
+
+@keyframes chat-flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes chat-sombra {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+  50% { transform: translateX(-50%) scale(0.8); opacity: 0.16; }
+}
+
+@keyframes chat-parpadear {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94%, 96% { transform: scaleY(0.12); }
+}
+
+@keyframes chat-saludar {
+  0%, 55%, 100% { transform: rotate(0); }
+  65% { transform: rotate(-20deg); }
+  75% { transform: rotate(6deg); }
+  85% { transform: rotate(-12deg); }
+}
+
+@keyframes chat-antena {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes chat-globo-entra {
+  from { opacity: 0; transform: translateY(6px) rotate(-2deg) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
 }
 
 .chat__aviso {
@@ -6906,19 +7044,47 @@ body:has(.barra-comparar:not([hidden])) .chat {
 }
 
 @media (max-width: 560px) {
+  .chat {
+    gap: 0.45rem;
+  }
+
   .chat__lanzador {
-    width: 54px;
-    height: 54px;
+    width: 76px;
+    height: 89px;
   }
 
-  .chat__lanzador-logo {
+  .chat__lanzador::before {
+    width: 44px;
+    height: 10px;
+  }
+
+  .chat__lanzador-punto {
+    right: 10px;
+    bottom: 13px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .chat--abierto .chat__lanzador {
+    width: 68px;
+    height: 79px;
+    margin-left: 10px;
+  }
+
+  .chat--abierto .chat__lanzador::before {
     width: 38px;
-    height: 38px;
   }
 
-  .chat__lanzador-logo img {
-    width: 27px;
-    height: 27px;
+  .chat--abierto .chat__lanzador-punto {
+    right: 8px;
+    bottom: 10px;
+  }
+
+  .chat__globo {
+    max-width: min(188px, calc(100vw - 98px));
+    margin-left: 12px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.74rem;
   }
 
   body:has(.barra-comparar:not([hidden])) .chat {
@@ -6947,6 +7113,15 @@ body:has(.barra-comparar:not([hidden])) .chat {
   .chat__lanzador:hover,
   .chat__lanzador:focus-visible {
     transform: none;
+  }
+
+  .chat__robot,
+  .chat__lanzador::before,
+  .chat__ojo,
+  .chat__brazo--der,
+  .chat__robot-antena,
+  .chat__globo {
+    animation: none;
   }
 
   .chat__puntos i {
