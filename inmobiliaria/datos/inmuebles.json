@@ -647,6 +647,38 @@
       "asesor": "Laura Patiño",
       "whatsapp": "5350524448",
       "demo": true
+    },
+    {
+      "ref": "REF-027",
+      "titulo": "hvghgvhg",
+      "tipo": "casa",
+      "operacion": "venta",
+      "precio": 20000,
+      "zona": "Alberro",
+      "municipio": "Cotorro",
+      "habitaciones": 0,
+      "banos": 0,
+      "metros": 0,
+      "plantas": 0,
+      "gasCalle": false,
+      "telefonoFijo": false,
+      "cisterna": false,
+      "electricidad": "frecuentes",
+      "caracteristicas": [
+        "patio",
+        "terraza",
+        "garaje",
+        "piscina",
+        "agua las 24 h"
+      ],
+      "descripcion": "m,nkmn",
+      "fotos": [],
+      "masBuscada": false,
+      "alta": "2026-12-27",
+      "estado": "disponible",
+      "asesor": "Laura Patiño",
+      "whatsapp": "5350524448",
+      "demo": true
     }
   ]
 }
