@@ -198,15 +198,60 @@ function normalizarCorreo(email) {
   return correo;
 }
 
+const TIENE_MAYUSCULA = /\p{Lu}/u;
+const TIENE_MINUSCULA = /\p{Ll}/u;
+const TIENE_ESPECIAL = /[^\p{L}\p{N}\s]/u;
+
 function validarClave(clave, repetir) {
   const nueva = String(clave || '');
   if (nueva.length < MIN_CLAVE) {
     throw new Error(`La contraseña debe tener al menos ${MIN_CLAVE} caracteres.`);
   }
+  if (!TIENE_MAYUSCULA.test(nueva)) {
+    throw new Error('La contraseña debe tener al menos una letra mayúscula.');
+  }
+  if (!TIENE_MINUSCULA.test(nueva)) {
+    throw new Error('La contraseña debe tener al menos una letra minúscula.');
+  }
+  if (!TIENE_ESPECIAL.test(nueva)) {
+    throw new Error('La contraseña debe tener al menos un carácter especial (por ejemplo: !@#$%).');
+  }
   if (String(repetir ?? clave) !== nueva) {
     throw new Error('Las contraseñas no coinciden.');
   }
   return nueva;
+}
+
+/** Evalúa en vivo la contraseña de registro (nivel 0 a 4 y texto de ayuda). */
+export function evaluarFortalezaClave(clave) {
+  const valor = String(clave || '');
+  const requisitos = [
+    valor.length >= MIN_CLAVE,
+    TIENE_MAYUSCULA.test(valor),
+    TIENE_MINUSCULA.test(valor),
+    TIENE_ESPECIAL.test(valor)
+  ];
+  if (!valor) {
+    return {
+      nivel: 0,
+      texto: 'Mínimo 8 caracteres, una mayúscula, una minúscula y un carácter especial.'
+    };
+  }
+  const nivel = requisitos.filter(Boolean).length;
+  if (nivel < 4) {
+    const faltan = [];
+    if (!requisitos[0]) faltan.push(`${MIN_CLAVE} caracteres`);
+    if (!requisitos[1]) faltan.push('una mayúscula');
+    if (!requisitos[2]) faltan.push('una minúscula');
+    if (!requisitos[3]) faltan.push('un carácter especial');
+    return { nivel, texto: `Te falta: ${faltan.join(', ')}.` };
+  }
+  return {
+    nivel: 4,
+    texto: valor.length >= 12
+      ? 'Contraseña muy segura: cumple todos los requisitos.'
+      : 'Contraseña segura: cumple todos los requisitos.'
+  };
 }
 
 /** Distingue el enlace de recuperación del enlace mágico en la URL. */
@@ -284,6 +329,9 @@ function leerMapaNombres() {
 /** Crea una cuenta con correo y contraseña y deja la sesión iniciada. */
 export async function crearCuenta(email, clave, repetir) {
   const correo = normalizarCorreo(email);
+  if (!/@gmail\.com$/i.test(correo)) {
+    throw new Error('Para crear tu cuenta, usa un correo de Gmail válido (terminado en @gmail.com).');
+  }
   const contrasena = validarClave(clave, repetir);
   const SDK = await cargarSDK();
   const account = await obtenerCuenta();
@@ -713,7 +761,10 @@ function actualizarMenu() {
   }
   avatar.setAttribute('aria-hidden', 'true');
   const texto = crear('span', 'cuenta-nav__nombre', nombreCorto(usuario));
-  boton.append(avatar, texto);
+  const flecha = crear('span', 'cuenta-nav__flecha');
+  flecha.setAttribute('aria-hidden', 'true');
+  flecha.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+  boton.append(avatar, texto, flecha);
   boton.title = usuario.email || 'Mi cuenta';
   caja.append(boton);
 
@@ -1087,6 +1138,18 @@ async function iniciarPaginaCuenta() {
       if (boton) boton.disabled = false;
     }
   });
+
+  const entradaClaveCrear = campo('clave-crear');
+  const medidorClave = campo('medidor-clave');
+  const textoMedidorClave = campo('medidor-clave-texto');
+  const pintarMedidorClave = () => {
+    if (!medidorClave) return;
+    const { nivel, texto } = evaluarFortalezaClave(entradaClaveCrear?.value || '');
+    medidorClave.dataset.nivel = String(nivel);
+    if (textoMedidorClave) textoMedidorClave.textContent = texto;
+  };
+  entradaClaveCrear?.addEventListener('input', pintarMedidorClave);
+  pintarMedidorClave();
 
   campo('form-crear')?.addEventListener('submit', async (evento) => {
     evento.preventDefault();

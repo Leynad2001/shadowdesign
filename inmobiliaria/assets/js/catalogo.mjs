@@ -195,6 +195,35 @@ function pintar(filtros) {
   document.title = titulo + SUFIJO_TITULO;
 }
 
+/** Animación breve de latido al pulsar el corazón, reiniciable en clics rápidos. */
+const temporizadoresLatido = new WeakMap();
+
+function latirCorazon(boton) {
+  if (!boton || !boton.classList) return;
+  const previo = temporizadoresLatido.get(boton);
+  if (previo) {
+    clearTimeout(previo.timer);
+    previo.svg?.removeEventListener('animationend', previo.limpiar);
+  }
+  boton.classList.remove('es-latido');
+  // Fuerza reflujo para reiniciar la animación CSS en clics seguidos.
+  void boton.offsetWidth;
+  boton.classList.add('es-latido');
+  const svg = boton.querySelector('.icono');
+  const limpiar = () => {
+    boton.classList.remove('es-latido');
+    const actual = temporizadoresLatido.get(boton);
+    if (actual) {
+      clearTimeout(actual.timer);
+      temporizadoresLatido.delete(boton);
+    }
+    svg?.removeEventListener('animationend', limpiar);
+  };
+  svg?.addEventListener('animationend', limpiar);
+  const timer = setTimeout(limpiar, 450);
+  temporizadoresLatido.set(boton, { timer, limpiar, svg });
+}
+
 /** Pinta el estado guardado de cada botón de tarjeta y la barra de comparación. */
 function marcarAcciones() {
   for (const boton of document.querySelectorAll('[data-favorito]')) {
@@ -280,12 +309,14 @@ async function iniciar() {
       const favorito = evento.target.closest('[data-favorito]');
       if (favorito) {
         evento.preventDefault();
-        alternarFavorito(favorito.dataset.favorito);
+        const idFavorito = favorito.dataset.favorito;
+        alternarFavorito(idFavorito);
         sincronizarFavoritos();
         avisarFavoritos();
-        const filtros = leerFormulario();
-        if (filtros.favoritos === true) pintar(filtros);
-        else marcarAcciones();
+        // avisarFavoritos() ya repinta o remarca sincrónicamente.
+        const vigente = [...resultados.querySelectorAll('[data-favorito]')]
+          .find((b) => b.dataset.favorito === idFavorito);
+        if (vigente) latirCorazon(vigente);
         return;
       }
       const comparar = evento.target.closest('[data-comparar]');

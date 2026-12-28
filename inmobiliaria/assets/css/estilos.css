@@ -11391,3 +11391,312 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
     font-size: 0.72rem;
   }
 }
+
+/* ==========================================================
+   Ajustes de interfaz aprobados (bloque final)
+   ========================================================== */
+
+/* 1. Pie: logo más grande, marco blanco con aire y separación del texto */
+.pie-logo-marco {
+  width: min(270px, 100%);
+  margin-bottom: 1.75rem;
+}
+
+.pie-logo {
+  padding: 6px 8px;
+}
+
+/* En escritorio: primera columna algo más ancha y más aire hacia «Explorar» */
+@media (min-width: 1201px) {
+  .pie-columnas {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.72fr) minmax(0, 1.6fr) minmax(0, 0.82fr) minmax(0, 0.96fr);
+    column-gap: clamp(2rem, 3vw, 2.8rem);
+  }
+}
+
+/* Cuando la marca ocupa toda la fila (tableta): más separación con Explorar */
+@media (max-width: 1200px) {
+  .pie-marca-bloque {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .pie-logo-marco {
+    width: min(165px, 100%);
+  }
+
+  .pie-logo {
+    padding: 5px 6px;
+  }
+}
+
+/* 2. Logo de «Nuestros servicios» en portada (no toca quienes-somos) */
+#servicios .quienes-logo__imagen {
+  width: min(340px, 92%);
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  #servicios .quienes-logo__imagen {
+    width: min(240px, 78%);
+  }
+}
+
+/* 3. FAQ: introducción y cierre */
+.faq .faq-intro {
+  margin: 0 0 0.25rem;
+  color: var(--tenue);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.faq .faq-cierre {
+  margin: 0.25rem 0 0;
+  color: var(--marca-oscuro);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.contacto-faq__intro .faq-intro {
+  line-height: 1.6;
+}
+
+.contacto-faq .contacto-faq__cierre {
+  margin: 0.25rem 0 0;
+  color: var(--marca-oscuro);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+/* 4. Hero de cuenta: contenido arriba y casitas al pie sin tapar el texto */
+.acceso-marca {
+  position: relative;
+  align-items: flex-start;
+}
+
+.acceso:not(.acceso--sesion) .acceso-marca {
+  padding-bottom: calc(6vw + 1.75rem);
+}
+
+.acceso-marca__caja {
+  position: relative;
+  z-index: 1;
+}
+
+.acceso-marca__casitas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.acceso--sesion .acceso-marca__casitas {
+  display: none;
+}
+
+/* Fondo más claro en la franja inferior: las casitas azul oscuro destacan */
+.acceso:not(.acceso--sesion) .acceso-marca {
+  background:
+    radial-gradient(circle at 16% 10%, rgba(6, 174, 217, 0.42), transparent 46%),
+    radial-gradient(circle at 92% 96%, rgba(1, 175, 218, 0.26), transparent 44%),
+    linear-gradient(180deg, rgba(219, 246, 255, 0) 55%, rgba(219, 246, 255, 0.55) 100%),
+    linear-gradient(150deg, #0b4e6b 0%, #106a91 60%, #0a7fa8 100%);
+}
+
+@media (max-width: 960px) {
+  .acceso:not(.acceso--sesion) .acceso-marca {
+    padding-bottom: calc(11.5vw + 1.5rem);
+  }
+}
+
+/* 5. Corazón y comparar: icono mayor, corazón rojo persistente y latido */
+.tarjeta__accion .icono {
+  width: 1.45em;
+  height: 1.45em;
+}
+
+.tarjeta__accion[data-favorito].es-activo,
+.tarjeta__accion[data-favorito][aria-pressed="true"],
+.tarjeta__accion[data-favorito].es-activo:hover,
+.tarjeta__accion[data-favorito][aria-pressed="true"]:hover,
+.ficha-acciones .btn[data-accion="favorito"].es-activo,
+.ficha-acciones .btn[data-accion="favorito"][aria-pressed="true"],
+.ficha-acciones .btn[data-accion="favorito"].es-activo:hover,
+.ficha-acciones .btn[data-accion="favorito"][aria-pressed="true"]:hover {
+  border-color: #e11d48;
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.tarjeta__accion[data-favorito].es-activo .icono,
+.tarjeta__accion[data-favorito][aria-pressed="true"] .icono,
+.ficha-acciones .btn[data-accion="favorito"].es-activo .icono,
+.ficha-acciones .btn[data-accion="favorito"][aria-pressed="true"] .icono,
+.tarjeta__accion[data-favorito].es-activo .icono path,
+.tarjeta__accion[data-favorito][aria-pressed="true"] .icono path,
+.ficha-acciones .btn[data-accion="favorito"].es-activo .icono path,
+.ficha-acciones .btn[data-accion="favorito"][aria-pressed="true"] .icono path {
+  color: #e11d48;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+@keyframes corazon-latido {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.38); }
+  45% { transform: scale(0.92); }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.tarjeta__accion[data-favorito].es-latido .icono,
+[data-favorito].es-latido .icono,
+.ficha-acciones .btn[data-accion="favorito"].es-latido .icono {
+  transform-origin: center;
+  animation: corazon-latido 0.42s ease-out;
+}
+
+/* 6. Hogart: solo cara; abierto asoma sobre el banner azul de la cabecera */
+.chat__lanzador {
+  width: 84px;
+  height: auto;
+}
+
+.chat__lanzador::before {
+  content: none;
+  display: none;
+}
+
+.chat__lanzador-punto {
+  display: none;
+}
+
+.chat__robot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 120 / 92;
+}
+
+.chat--abierto {
+  gap: 0;
+}
+
+.chat--abierto .chat__lanzador {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  width: 82px;
+  height: auto;
+  margin: 0 56px -12px 0;
+  animation: none;
+}
+
+.chat--abierto .chat__robot {
+  animation: none;
+}
+
+.chat--abierto .chat__panel {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 560px) {
+  .chat__lanzador {
+    width: 64px;
+    height: auto;
+  }
+
+  .chat--abierto .chat__lanzador {
+    width: 64px;
+    height: auto;
+    margin-right: 48px;
+    margin-bottom: -9px;
+  }
+}
+
+/* 7. Chevron del menú de usuario en la barra */
+.cuenta-nav__flecha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.cuenta-nav__flecha svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cuenta-nav__boton[aria-expanded="true"] .cuenta-nav__flecha {
+  transform: rotate(180deg);
+}
+
+/* 8. Medidor de seguridad de contraseña en el registro */
+.cuenta__medidor {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.cuenta__medidor-barras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.cuenta__medidor-barras span {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(16, 106, 145, 0.16);
+  transition: background-color 0.2s ease;
+}
+
+.cuenta__medidor-texto {
+  margin: 0;
+  color: var(--tenue);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.cuenta__medidor[data-nivel="1"] .cuenta__medidor-barras span:nth-child(-n+1) {
+  background: #dc2626;
+}
+
+.cuenta__medidor[data-nivel="2"] .cuenta__medidor-barras span:nth-child(-n+2) {
+  background: #06AED9;
+}
+
+.cuenta__medidor[data-nivel="3"] .cuenta__medidor-barras span:nth-child(-n+3) {
+  background: #106A91;
+}
+
+.cuenta__medidor[data-nivel="4"] .cuenta__medidor-barras span {
+  background: #0B4E6B;
+}
+
+.cuenta__medidor[data-nivel="4"] .cuenta__medidor-texto {
+  color: #0B4E6B;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta__accion.es-latido .icono,
+  [data-favorito].es-latido .icono,
+  [data-accion="favorito"].es-latido .icono {
+    animation: none !important;
+  }
+
+  .cuenta-nav__flecha,
+  .cuenta__medidor-barras span {
+    transition: none;
+  }
+}

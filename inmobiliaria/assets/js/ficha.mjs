@@ -33,6 +33,35 @@ async function actualizarEnVivo(raiz, ref) {
   }
 }
 
+/** Animación breve de latido al pulsar el corazón, reiniciable en clics rápidos. */
+const temporizadoresLatido = new WeakMap();
+
+function latirCorazon(boton) {
+  if (!boton || !boton.classList) return;
+  const previo = temporizadoresLatido.get(boton);
+  if (previo) {
+    clearTimeout(previo.timer);
+    previo.svg?.removeEventListener('animationend', previo.limpiar);
+  }
+  boton.classList.remove('es-latido');
+  // Fuerza reflujo para reiniciar la animación CSS en clics seguidos.
+  void boton.offsetWidth;
+  boton.classList.add('es-latido');
+  const svg = boton.querySelector('.icono');
+  const limpiar = () => {
+    boton.classList.remove('es-latido');
+    const actual = temporizadoresLatido.get(boton);
+    if (actual) {
+      clearTimeout(actual.timer);
+      temporizadoresLatido.delete(boton);
+    }
+    svg?.removeEventListener('animationend', limpiar);
+  };
+  svg?.addEventListener('animationend', limpiar);
+  const timer = setTimeout(limpiar, 450);
+  temporizadoresLatido.set(boton, { timer, limpiar, svg });
+}
+
 function textoBoton(boton, dentro, dentroTexto, fueraTexto) {
   boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
   boton.classList.toggle('es-activo', dentro);
@@ -144,6 +173,7 @@ export function iniciarFicha(raiz = document.querySelector('[data-ficha]')) {
       textoBoton(favorito, dentro, 'Guardado', 'Guardar');
       sincronizarFavoritos();
       avisarFavoritos();
+      latirCorazon(favorito);
     });
     document.addEventListener(EVENTO_FAVORITOS, refrescarFavorito);
     window.addEventListener('storage', refrescarFavorito);

@@ -631,15 +631,11 @@ function crearInterfaz() {
       <strong>Yo te ayudo.</strong>
     </button>
     <button type="button" class="chat__lanzador" id="chat-lanzador" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir el asistente de Casa a la Vista">
-      <svg class="chat__robot" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false">
+      <svg class="chat__robot" viewBox="0 0 120 92" width="120" height="92" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="chat-robot-cuerpo" x1="0.15" y1="0" x2="0.85" y2="1">
             <stop offset="0" stop-color="#6ee2f6"/>
             <stop offset="0.45" stop-color="#1aa9cf"/>
-            <stop offset="1" stop-color="#075273"/>
-          </linearGradient>
-          <linearGradient id="chat-robot-torso" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1288ab"/>
             <stop offset="1" stop-color="#075273"/>
           </linearGradient>
           <linearGradient id="chat-robot-visor" x1="0" y1="0" x2="0" y2="1">
@@ -665,23 +661,6 @@ function crearInterfaz() {
             <rect x="93" y="42" width="14" height="28" rx="7" fill="#075273" stroke="#052f44" stroke-width="2.5"/>
             <rect x="98.5" y="48" width="5" height="16" rx="2.5" fill="#22d3ee" opacity="0.85"/>
           </g>
-          <g class="chat__brazo chat__brazo--izq">
-            <rect x="10" y="92" width="13" height="25" rx="6.5" fill="#0a607f" stroke="#052f44" stroke-width="2.5"/>
-            <circle cx="16.5" cy="117" r="6.5" fill="#eafcff" stroke="#052f44" stroke-width="2.2"/>
-            <circle cx="15" cy="115.5" r="1.6" fill="#ffffff"/>
-          </g>
-          <g class="chat__brazo chat__brazo--der">
-            <rect x="97" y="88" width="13" height="26" rx="6.5" fill="#0a607f" stroke="#052f44" stroke-width="2.5"/>
-            <circle cx="103.5" cy="114" r="6.5" fill="#eafcff" stroke="#052f44" stroke-width="2.2"/>
-            <circle cx="102" cy="112.5" r="1.6" fill="#ffffff"/>
-          </g>
-          <rect x="28" y="88" width="64" height="35" rx="17" fill="url(#chat-robot-torso)" stroke="#052f44" stroke-width="3"/>
-          <rect x="53" y="85" width="14" height="8" rx="3" fill="#063b52"/>
-          <circle cx="60" cy="105.5" r="10.5" fill="#f4fdff" stroke="#052f44" stroke-width="2"/>
-          <path d="M53.5 105.5 60 99.8l6.5 5.7" fill="none" stroke="#0a6f8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M56 105.5v5.5h8v-5.5" fill="none" stroke="#0a6f8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="41" y="118" width="16" height="11" rx="5.5" fill="#063b52" stroke="#042a3c" stroke-width="2"/>
-          <rect x="63" y="118" width="16" height="11" rx="5.5" fill="#063b52" stroke="#042a3c" stroke-width="2"/>
           <rect x="21" y="25" width="78" height="63" rx="25" fill="url(#chat-robot-cuerpo)" stroke="#052f44" stroke-width="3"/>
           <path d="M32 39c8-6.5 17-9.5 28-9.5s20 3 28 9.5" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.26"/>
           <rect x="30" y="39" width="60" height="42" rx="19" fill="url(#chat-robot-visor)" stroke="#042b3c" stroke-width="2.5"/>
@@ -709,7 +688,6 @@ function crearInterfaz() {
           <path d="M53.5 75.5q6.5 4.6 13 0" fill="none" stroke="#6ee7fb" stroke-width="2.4" stroke-linecap="round"/>
         </g>
       </svg>
-      <span class="chat__lanzador-punto" aria-hidden="true"></span>
     </button>
     <section class="chat__panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-titulo" hidden>
       <header class="chat__cabecera">
@@ -762,15 +740,26 @@ export function iniciarChatbot() {
   let turno = 0;
   let tema = '';
 
-  // Los ojos siguen al puntero dentro de su órbita; con el puntero fuera
-  // del documento vuelven al centro.
+  // Los ojos siguen al puntero con el panel cerrado y en la cabecera cuando
+  // está abierto. Abierto y sin puntero en la cabecera, alternan la mirada
+  // entre «En línea» y el botón de cerrar. Con movimiento reducido, quietos.
+  const cabecera = panel.querySelector('.chat__cabecera');
+  const objetivoEnLinea = panel.querySelector('.chat__cabecera-texto span') || panel.querySelector('.chat__en-linea');
+  const consultaMovimiento = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  const movimientoReducido = () => Boolean(consultaMovimiento?.matches);
   let cuadroOjos = 0;
   let destinoOjos = null;
+  let timerMirada = null;
+  let indiceMirada = 0;
+  let punteroEnCabecera = false;
+
   const moverPupilas = (x, y) => {
     const rect = lanzador.getBoundingClientRect();
     if (!rect.width) return;
     const centroX = rect.left + rect.width / 2;
-    const centroY = rect.top + rect.height * 0.45;
+    const centroY = rect.top + rect.height * 0.66;
     const dx = x - centroX;
     const dy = y - centroY;
     const distancia = Math.hypot(dx, dy) || 1;
@@ -783,19 +772,83 @@ export function iniciarChatbot() {
   const centrarPupilas = () => {
     for (const pupila of pupilas) pupila.removeAttribute('transform');
   };
-  window.addEventListener('pointermove', (evento) => {
-    if (!panel.hidden) return;
-    destinoOjos = { x: evento.clientX, y: evento.clientY };
+  const programarPuntero = (x, y) => {
+    if (movimientoReducido()) return;
+    destinoOjos = { x, y };
     if (cuadroOjos) return;
     cuadroOjos = requestAnimationFrame(() => {
       cuadroOjos = 0;
-      if (destinoOjos) moverPupilas(destinoOjos.x, destinoOjos.y);
+      if (destinoOjos && !movimientoReducido()) moverPupilas(destinoOjos.x, destinoOjos.y);
     });
+  };
+  const pasoMirada = () => {
+    if (panel.hidden || punteroEnCabecera || movimientoReducido()) return;
+    const objetivos = [objetivoEnLinea, cerrar].filter(Boolean);
+    if (!objetivos.length) return;
+    const objetivo = objetivos[indiceMirada % objetivos.length];
+    indiceMirada += 1;
+    const r = objetivo.getBoundingClientRect();
+    if (r.width || r.height) moverPupilas(r.left + r.width / 2, r.top + r.height / 2);
+  };
+  const detenerCicloMirada = () => {
+    if (timerMirada !== null) {
+      clearInterval(timerMirada);
+      timerMirada = null;
+    }
+  };
+  const iniciarCicloMirada = () => {
+    detenerCicloMirada();
+    if (movimientoReducido()) {
+      centrarPupilas();
+      return;
+    }
+    if (panel.hidden) return;
+    indiceMirada = 0;
+    pasoMirada();
+    timerMirada = setInterval(pasoMirada, 1800);
+  };
+  const alCambiarMovimiento = () => {
+    if (movimientoReducido()) {
+      detenerCicloMirada();
+      if (cuadroOjos && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(cuadroOjos);
+        cuadroOjos = 0;
+      }
+      centrarPupilas();
+    } else if (!panel.hidden) {
+      iniciarCicloMirada();
+    }
+  };
+  if (consultaMovimiento) {
+    if (typeof consultaMovimiento.addEventListener === 'function') {
+      consultaMovimiento.addEventListener('change', alCambiarMovimiento);
+    } else if (typeof consultaMovimiento.addListener === 'function') {
+      consultaMovimiento.addListener(alCambiarMovimiento);
+    }
+  }
+
+  window.addEventListener('pointermove', (evento) => {
+    if (!panel.hidden || movimientoReducido()) return;
+    programarPuntero(evento.clientX, evento.clientY);
   }, { passive: true });
+  if (cabecera) {
+    cabecera.addEventListener('pointerenter', () => { punteroEnCabecera = true; });
+    cabecera.addEventListener('pointermove', (evento) => {
+      punteroEnCabecera = true;
+      if (panel.hidden || movimientoReducido()) return;
+      programarPuntero(evento.clientX, evento.clientY);
+    }, { passive: true });
+    cabecera.addEventListener('pointerleave', () => {
+      punteroEnCabecera = false;
+      if (!panel.hidden && !movimientoReducido()) pasoMirada();
+    });
+  }
   document.addEventListener('pointerleave', () => {
-    if (panel.hidden) centrarPupilas();
+    punteroEnCabecera = false;
+    if (panel.hidden || !movimientoReducido()) centrarPupilas();
   });
   window.addEventListener('blur', () => {
+    punteroEnCabecera = false;
     if (panel.hidden) centrarPupilas();
   });
   window.addEventListener('resize', () => programarMiradaEntrada());
@@ -837,15 +890,25 @@ export function iniciarChatbot() {
   };
   let cola = Promise.resolve();
   const mirarEntrada = () => {
+    if (punteroEnCabecera) return;
+    if (movimientoReducido()) {
+      centrarPupilas();
+      return;
+    }
     const rect = entrada.getBoundingClientRect();
     if (!rect.width) return;
     moverPupilas(rect.left + rect.width / 2, rect.top + rect.height / 2);
   };
   const programarMiradaEntrada = () => {
+    if (punteroEnCabecera) return;
+    if (movimientoReducido()) {
+      centrarPupilas();
+      return;
+    }
     if (cuadroOjos) return;
     cuadroOjos = requestAnimationFrame(() => {
       cuadroOjos = 0;
-      if (!panel.hidden) mirarEntrada();
+      if (!panel.hidden && !movimientoReducido()) mirarEntrada();
     });
   };
   const responder = (texto) => {
@@ -894,9 +957,11 @@ export function iniciarChatbot() {
     }
     entrada.focus();
     irAlFinal();
-    programarMiradaEntrada();
+    iniciarCicloMirada();
   };
   const cerrarPanel = () => {
+    detenerCicloMirada();
+    punteroEnCabecera = false;
     panel.hidden = true;
     caja.classList.remove('chat--abierto');
     lanzador.setAttribute('aria-expanded', 'false');

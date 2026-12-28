@@ -542,8 +542,8 @@ export function fichaHTML(inmueble, config = {}, otros = [], opciones = {}) {
     <div class="pie-columnas">
       <div class="pie-marca-bloque">
         <picture class="pie-logo-marco">
-          <source media="(max-width: 620px)" srcset="../assets/img/logo-movil.svg">
-          <img class="pie-logo" src="../assets/img/logo-escritorio.svg" alt="Casa a la Vista — Inmobiliaria" width="640" height="320">
+          <source media="(max-width: 620px)" srcset="../assets/img/logo-movil-pie.svg">
+          <img class="pie-logo" src="../assets/img/logo-escritorio-pie.svg" alt="Casa a la Vista — Inmobiliaria" width="502" height="188">
         </picture>
         <p>${escaparHtml(String(config.eslogan || 'Tu hogar en manos seguras. Confianza que abre puertas'))}</p>
         <p>Casas y apartamentos en La Habana. Le acompañamos desde la primera visita hasta las llaves.</p>
