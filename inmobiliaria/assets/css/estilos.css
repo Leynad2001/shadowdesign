@@ -11700,3 +11700,34 @@ html.cuenta-con-sesion .cuenta-nav__entrar {
     transition: none;
   }
 }
+
+/* Pie más alto y con más aire arriba: el texto se separa del borde superior. */
+.pie-cta__caja {
+  min-height: clamp(360px, 38vw, 540px);
+  padding-block: clamp(5rem, 10vw, 8.5rem) clamp(4.2rem, 8vw, 6.8rem);
+}
+
+.pie-cuerpo {
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(3.4rem, 6vw, 4.6rem);
+}
+
+.pie-legal {
+  margin-top: 3.2rem;
+  padding-top: 2.2rem;
+}
+
+@media (max-width: 620px) {
+  .pie-cta__caja {
+    min-height: 0;
+    padding-block: clamp(4rem, 14vw, 5.2rem) clamp(3.2rem, 12vw, 4.4rem);
+  }
+
+  .pie-cuerpo {
+    padding-block: clamp(3.4rem, 12vw, 4.6rem) 2.6rem;
+  }
+
+  .pie-legal {
+    margin-top: 2.4rem;
+    padding-top: 1.8rem;
+  }
+}
